@@ -1,0 +1,175 @@
+// content/content.js - Main coordinator for LinkedIn content script
+(function () {
+  var MSG = LINKSUITE.MSG;
+  var currentSkills = [];
+
+  /**
+   * Initialize or re-initialize when navigating to/from skills page.
+   */
+  function initialize() {
+    var isSkillsPage = LINKSUITE.NavigationWatcher.isSkillsPage();
+
+    // Notify about page status
+    chrome.runtime.sendMessage({
+      type: MSG.PAGE_STATUS,
+      data: { isSkillsPage: isSkillsPage, url: location.href },
+    });
+
+    if (!isSkillsPage) {
+      currentSkills = [];
+      return;
+    }
+
+    console.log('[LinkSuite] Skills page detected, initializing...');
+
+    // Wait for DOM to settle after SPA navigation
+    setTimeout(function () {
+      refreshSkills();
+    }, LINKSUITE.CONSTANTS.NAV_SETTLE_DELAY);
+  }
+
+  /**
+   * Extract skills from the page and store/broadcast the data.
+   */
+  function refreshSkills() {
+    LINKSUITE.SkillsExtractor.extractSkills().then(function (result) {
+      var profileName = LINKSUITE.Selectors.getProfileName();
+      var skills = result.skills;
+      var isOwnProfile = result.isOwnProfile;
+      var canEndorse = result.canEndorse;
+
+      currentSkills = skills;
+
+      // Serialize skills data (strip DOM elements for messaging)
+      var skillsData = skills.map(function (s) {
+        return {
+          id: s.id,
+          name: s.name,
+          endorsementCount: s.endorsementCount,
+          isEndorsed: s.isEndorsed,
+          hasButton: s.hasButton,
+        };
+      });
+
+      // Store in chrome.storage for popup access
+      chrome.storage.local.set({
+        currentProfile: profileName,
+        currentSkills: skillsData,
+        isOwnProfile: isOwnProfile,
+        canEndorse: canEndorse,
+        lastUpdated: Date.now(),
+        pageUrl: location.href,
+      });
+
+      // Broadcast via messaging for immediate popup update
+      chrome.runtime.sendMessage({
+        type: MSG.SKILLS_DATA,
+        data: {
+          profileName: profileName,
+          skills: skillsData,
+          isOwnProfile: isOwnProfile,
+          canEndorse: canEndorse,
+        },
+      });
+
+      console.log('[LinkSuite] Skills data updated: ' + skills.length + ' skills for ' + profileName +
+                  ' (ownProfile=' + isOwnProfile + ', canEndorse=' + canEndorse + ')');
+    }).catch(function (e) {
+      console.error('[LinkSuite] Failed to extract skills:', e);
+      chrome.runtime.sendMessage({
+        type: MSG.SELECTOR_FAILURE,
+        data: { error: e.message, url: location.href },
+      });
+    });
+  }
+
+  /**
+   * Handle messages from popup and service worker.
+   */
+  chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+    switch (message.type) {
+      case MSG.REQUEST_SKILLS:
+        refreshSkills();
+        sendResponse({ success: true });
+        break;
+
+      case MSG.GET_PAGE_STATUS:
+        sendResponse({
+          isSkillsPage: LINKSUITE.NavigationWatcher.isSkillsPage(),
+          url: location.href,
+        });
+        break;
+
+      case MSG.ENDORSE_SKILL: {
+        var skill = currentSkills.find(function (s) {
+          return s.id === message.data.skillId;
+        });
+        if (skill && skill.buttonElement) {
+          LINKSUITE.Endorser.endorseSingle(skill.buttonElement).then(function (success) {
+            // Re-extract to get updated state
+            setTimeout(refreshSkills, 500);
+            sendResponse({ success: success });
+          });
+          return true; // Keep channel open for async response
+        }
+        sendResponse({ success: false, error: 'Skill not found or no button available' });
+        break;
+      }
+
+      case MSG.ENDORSE_ALL: {
+        var unendorsed = currentSkills.filter(function (s) {
+          return !s.isEndorsed && s.buttonElement;
+        });
+
+        if (unendorsed.length === 0) {
+          sendResponse({ success: true, message: 'All skills already endorsed' });
+          break;
+        }
+
+        LINKSUITE.Endorser.endorseMultiple(unendorsed, function (current, total, name) {
+          chrome.runtime.sendMessage({
+            type: MSG.ENDORSEMENT_PROGRESS,
+            data: { current: current, total: total, skillName: name },
+          });
+        }).then(function (results) {
+          chrome.runtime.sendMessage({
+            type: MSG.ENDORSEMENT_COMPLETE,
+            data: results,
+          });
+          // Refresh skills to get updated endorsement statuses
+          setTimeout(refreshSkills, 1000);
+        });
+
+        sendResponse({ success: true, message: 'Endorsement started' });
+        break;
+      }
+
+      case MSG.ABORT_ENDORSE:
+        LINKSUITE.Endorser.abort();
+        sendResponse({ success: true });
+        break;
+
+      case 'linksuite:scroll-skills':
+        LINKSUITE.SkillsExtractor.scrollToLoadAll().then(function () {
+          refreshSkills();
+          sendResponse({ success: true });
+        });
+        return true; // async response
+
+      case MSG.PING:
+        sendResponse({ type: MSG.PONG });
+        break;
+    }
+  });
+
+  // Start navigation watcher
+  LINKSUITE.NavigationWatcher.start(function (newUrl) {
+    console.log('[LinkSuite] Navigation detected:', newUrl);
+    initialize();
+  });
+
+  // Initial check
+  initialize();
+
+  console.log('[LinkSuite] Content script loaded');
+})();

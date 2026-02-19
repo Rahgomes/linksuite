@@ -1,0 +1,672 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1d2226;
+  background: #fff;
+}
+
+#app {
+  padding: 16px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header h1 {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a66c2;
+}
+
+.version {
+  font-size: 11px;
+  color: #999;
+  margin-right: auto;
+}
+
+/* Header settings button */
+.header-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.header-btn:hover {
+  color: #0a66c2;
+  background: #e8f0fe;
+}
+
+/* Back button */
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #0a66c2;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+
+.back-btn:hover {
+  background: #e8f0fe;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+/* ===== Home Screen ===== */
+.feature-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.feature-card:hover {
+  background: #e8f0fe;
+  border-color: #0a66c2;
+}
+
+.feature-card--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.feature-card--disabled:hover {
+  background: #f8f9fa;
+  border-color: #e0e0e0;
+}
+
+.feature-icon {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d2226;
+  margin-bottom: 2px;
+}
+
+.feature-info p {
+  font-size: 12px;
+  color: #666;
+}
+
+.feature-arrow {
+  font-size: 16px;
+  color: #999;
+  flex-shrink: 0;
+}
+
+/* Language switcher */
+.language-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lang-btn {
+  padding: 5px 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 16px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+.lang-btn.active {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #fff;
+}
+
+/* ===== Message boxes (loading, error, not-on-page) ===== */
+.message-box {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.message-box p {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.message-box.error p {
+  color: #cc1016;
+}
+
+.icon-large {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+  margin-top: 4px !important;
+}
+
+/* Spinner */
+.spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 12px;
+  border: 3px solid #e0e0e0;
+  border-top: 3px solid #0a66c2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Profile info ===== */
+#profile-info {
+  margin-bottom: 12px;
+}
+
+#profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d2226;
+}
+
+#skills-summary {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ===== Actions bar ===== */
+#actions-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  flex: 1;
+  padding: 8px 16px;
+  background: #0a66c2;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #004182;
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: #f3f6f8;
+  color: #0a66c2;
+  border: 1px solid #0a66c2;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e8f0fe;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #f3f6f8;
+  color: #666;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.btn-danger {
+  padding: 6px 12px;
+  background: #cc1016;
+  color: #fff;
+  font-size: 12px;
+}
+
+.btn-danger:hover {
+  background: #a00d12;
+}
+
+.btn-small {
+  border-radius: 12px;
+}
+
+.btn-scroll {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ===== Notice box (own profile, non-connection warnings) ===== */
+.notice-box {
+  background: #fff8e1;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5d4037;
+}
+
+.notice-box.notice-info {
+  background: #e3f2fd;
+  border-color: #90caf9;
+  color: #1565c0;
+}
+
+/* ===== Progress ===== */
+#progress-section {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #0a66c2;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+#progress-text {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* ===== Skills list ===== */
+#skills-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 8px;
+}
+
+.skill-item:last-child {
+  border-bottom: none;
+}
+
+.skill-name {
+  flex: 1;
+  font-size: 13px;
+  color: #1d2226;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skill-count {
+  font-size: 11px;
+  color: #999;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Endorse buttons in skill list */
+.btn-endorse {
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-to-endorse {
+  background: #0a66c2;
+  color: #fff;
+}
+
+.btn-to-endorse:hover {
+  background: #004182;
+}
+
+.btn-endorsed {
+  background: #e8f5e9;
+  color: #2e7d32;
+  cursor: default;
+}
+
+/* Scrollbar styling */
+#skills-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#skills-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#skills-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 2px;
+}
+
+/* ===== AI Advisor Button ===== */
+.btn-ai {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-size: 16px;
+}
+
+.btn-ai:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a6fd6 0%, #6a4294 100%);
+}
+
+/* ===== AI Advisor Panel ===== */
+#ai-results {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+#ai-results::-webkit-scrollbar {
+  width: 4px;
+}
+
+#ai-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#ai-results::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 2px;
+}
+
+.ai-section {
+  margin-bottom: 14px;
+}
+
+.ai-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0a66c2;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* AI Summary Card */
+.ai-summary-card {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ai-summary-row {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.ai-label {
+  font-weight: 600;
+  color: #555;
+}
+
+/* AI Lists (strengths, improvements, observations) */
+.ai-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ai-list li {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 4px 0 4px 16px;
+  position: relative;
+  color: #444;
+}
+
+.ai-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #999;
+}
+
+.ai-list--success li::before {
+  background: #2e7d32;
+}
+
+.ai-list--warning li::before {
+  background: #e65100;
+}
+
+/* AI Skill Recommendation Cards */
+.ai-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-skill-card {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafbfc;
+  transition: border-color 0.15s ease;
+}
+
+.ai-skill-card:hover {
+  border-color: #0a66c2;
+}
+
+.ai-skill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.ai-skill-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2226;
+}
+
+.ai-skill-badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ai-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.priority-high {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.priority-medium {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.priority-low {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.ai-badge-type {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.ai-badge-exists {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.ai-skill-reason {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ===== Settings Panel ===== */
+.settings-group {
+  margin-bottom: 16px;
+}
+
+.settings-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2226;
+  margin-bottom: 6px;
+}
+
+.settings-group input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.settings-group input:focus {
+  outline: none;
+  border-color: #0a66c2;
+}
+
+.settings-hint {
+  margin-top: 6px;
+}
+
+.settings-hint a {
+  font-size: 11px;
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.settings-hint a:hover {
+  text-decoration: underline;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-status {
+  font-size: 12px;
+  color: #2e7d32;
+  font-weight: 600;
+}
