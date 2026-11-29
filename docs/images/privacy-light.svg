@@ -1,0 +1,219 @@
+<svg id="estatico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" data-duracao="15">
+  <title>Your data stays with you</title>
+  <style>
+    svg > rect:first-of-type { fill:url(#cena-fundo); } svg > text:first-of-type { display:none; } .t { fill:#4a5560; } text { font-family:"Avenir Next",Futura,"Century Gothic",system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    text { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; } text.codigo { font-family:ui-monospace,"DejaVu Sans Mono",monospace; } @media print { * { animation:none !important; } .m,.t { display:none !important; } .d { stroke-dashoffset:0 !important;opacity:1 !important; } }
+    @keyframes a1 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 10.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 13.333% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a2 { 0.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 26.667% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 32.0% { transform:translate(-32px,5px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 33.333% { transform:translate(-30px,7px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 35.333% { transform:translate(-32px,5px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 40.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a3 { 0.0% { opacity:0;transform:translate(-28px,-12px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 53.333% { opacity:0;transform:translate(-28px,-12px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 56.0% { opacity:1;transform:translate(-28px,-12px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 62.0% { opacity:1;transform:translate(21px,-12px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 64.667% { opacity:1;transform:translate(21px,12px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 72.0% { opacity:1;transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a4 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 72.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 75.333% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a5 { 0.0% { opacity:0; transform:translate(144px,372px); animation-timing-function:linear; } 25.333% { opacity:0; transform:translate(144px,372px); animation-timing-function:linear; } 26.667% { opacity:1; transform:translate(144px,372px); animation-timing-function:linear; } 32.0% { opacity:1; transform:translate(400px,372px); animation-timing-function:linear; } 33.333% { opacity:0; transform:translate(400px,372px); animation-timing-function:linear; } 100.0% { opacity:0; transform:translate(400px,372px); animation-timing-function:linear; } }
+    @keyframes a6 { 0.0% { opacity:0; transform:translate(400px,372px); animation-timing-function:linear; } 52.0% { opacity:0; transform:translate(400px,372px); animation-timing-function:linear; } 53.333% { opacity:1; transform:translate(400px,372px); animation-timing-function:linear; } 58.667% { opacity:1; transform:translate(656px,372px); animation-timing-function:linear; } 60.0% { opacity:0; transform:translate(656px,372px); animation-timing-function:linear; } 100.0% { opacity:0; transform:translate(656px,372px); animation-timing-function:linear; } }
+    @keyframes a7 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 26.667% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a8 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 26.667% { opacity:1; animation-timing-function:steps(1, end); } 53.333% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a9 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 53.333% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    .m, .d, .t { will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; } .m, .t { display:none !important; } .d { stroke-dashoffset:0 !important; opacity:1 !important; } }
+    #estatico:target, #estatico:target * { animation: none !important; }
+    #estatico:target .m, #estatico:target .t { display:none !important; }
+    #estatico:target .d { stroke-dashoffset:0 !important; opacity:1 !important; }
+  </style>
+  <defs><linearGradient id="cena-fundo" x2="1" y2="1"><stop stop-color="#f3f6f8"/><stop offset="1" stop-color="#e6eef6"/></linearGradient><radialGradient id="cena-glow"><stop stop-color="#2e7d32" stop-opacity=".22"/><stop offset="1" stop-color="#2e7d32" stop-opacity="0"/></radialGradient><symbol id="cena-componente" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-13" width="32" height="26" rx="4"/><path d="M-16-5H16 M-8 0L-12 4L-8 8 M8 0L12 4L8 8 M2-1L-2 9"/></g></symbol><symbol id="cena-arvore" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-10V-2 M-12 8V-2H12V8"/><circle cy="-12" r="4"/><circle cx="-12" cy="11" r="4"/><circle cy="11" r="4"/><circle cx="12" cy="11" r="4"/><path d="M0-2V7"/></g></symbol><symbol id="cena-sinal" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 2H-11L-6-10L1 12L7-3H18"/><circle cx="7" cy="-3" r="3" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-leitores" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-10" r="5"/><path d="M0-5V2 M-12 9V2H12V9"/><rect x="-17" y="9" width="10" height="8" rx="2"/><rect x="7" y="9" width="10" height="8" rx="2"/></g></symbol><symbol id="cena-dom" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12-16H6L14-8V16H-12Z M6-16V-8H14 M-4-2L-8 2L-4 6 M5-2L9 2L5 6 M-5 11H7"/></g></symbol><symbol id="cena-raio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3-18L-12 3H-1L-4 18L13-5H2Z" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-relogio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="2" r="14"/><path d="M-4-18H4 M0-18V-12 M10-10L14-14 M0-6V2L6 6"/></g></symbol><symbol id="cena-pacote" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16L16-8V10L0 18L-16 10V-8Z M-16-8L0 0L16-8 M0 0V18 M-8-12L8-4V2"/></g></symbol><symbol id="cena-time" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="5"/><circle cx="-12" cy="-4" r="4"/><circle cx="12" cy="-4" r="4"/><path d="M-8 14V8Q-8 1 0 1Q8 1 8 8V14Z M-8 3Q-18 1-18 10V12H-12 M8 3Q18 1 18 10V12H12"/></g></symbol><symbol id="cena-predio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-17" width="24" height="34" rx="2"/><path d="M-5 17V9H5V17 M-6-10H-4 M4-10H6 M-6-3H-4 M4-3H6 M-18 17H18"/></g></symbol><symbol id="cena-ia" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-10" width="20" height="20" rx="4"/><path d="M-12-15V-10 M-5-15V-10 M-12 10V15 M-5 10V15 M-22-5H-17 M-22 3H-17 M-12 3L-7-4L-2 3"/><rect x="8" y="-16" width="13" height="32" rx="3"/><path d="M12 11H17"/></g></symbol><symbol id="cena-migracao" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-7H15L8-14 M15-7L8 0 M16 8H-15L-8 1 M-15 8L-8 15"/></g></symbol><symbol id="cena-usuario" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-9" r="7"/><path d="M-15 17V12a15 15 0 0 1 30 0v5Z"/></g></symbol><symbol id="cena-banco" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12V12a16 6 0 0 0 32 0V-12 M-16 0a16 6 0 0 0 32 0"/></g></symbol><symbol id="cena-servidor" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-16" width="34" height="13" rx="3"/><rect x="-17" y="3" width="34" height="13" rx="3"/><path d="M-11-10H-9 M-11 10H-9 M-3-10H11 M-3 10H11"/></g></symbol><symbol id="cena-api" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-9L-18 0L-9 9 M9-9L18 0L9 9 M4-16L-4 16"/></g></symbol><symbol id="cena-nuvem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 12a10 10 0 0 1-2-20a13 13 0 0 1 24-2a11 11 0 0 1 3 22Z"/></g></symbol><symbol id="cena-cadeado" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-2" width="28" height="21" rx="3"/><path d="M-9-2V-9a9 9 0 0 1 18 0v7 M0 6V12"/></g></symbol><symbol id="cena-alerta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L20 17H-20Z M0-6V5 M0 11V12"/></g></symbol><symbol id="cena-check" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 0L-4 11L17-13"/></g></symbol><symbol id="cena-x" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-13L13 13 M13-13L-13 13"/></g></symbol><symbol id="cena-engrenagem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M-5-19H5L7-13L12-10L18-11L22-3L17 2L15 7L17 13L10 19L4 16H-4L-10 19L-17 13L-15 7L-17 2L-22-3L-18-11L-12-10L-7-13Z"/></g></symbol><symbol id="cena-documento" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-18H5L15-8V18H-13Z M5-18V-8H15 M-6-1H8 M-6 6H8 M-6 12H3"/></g></symbol><symbol id="cena-grafico" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-17V17H19 M-10 10V2 M0 10V-7 M10 10V-14"/></g></symbol><symbol id="cena-celular" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-19" width="22" height="38" rx="4"/><path d="M-4-14H4 M-3 13H3"/></g></symbol><symbol id="cena-seta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 0H18 M7-11L18 0L7 11"/></g></symbol><linearGradient id="painel" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient><pattern id="grille" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#4a5560" opacity=".15"/></pattern></defs>
+  <rect x="0.5" y="0.5" width="799" height="469" rx="16" fill="#f3f6f8" stroke="#c9d6e2"/>
+  <text x="400.0" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#1d2226">Your data stays with you</text>
+  <desc>Three panels: data stored only in the browser, endorsements only on your click, AI analysis sent to Groq with your own key.</desc>
+  <text x="400" y="44" text-anchor="middle" font-size="32" font-weight="850" fill="#1d2226">Your data stays <tspan fill="#0a66c2">with you</tspan></text>
+  <g data-text-box="32,60,736,24">
+  <text x="400.0" y="76.88" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="500" fill="#4a5560">No server of ours, no tracking, no account</text>
+  </g>
+  <rect x="25" y="104" width="240" height="250" rx="15" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="24" y="100" width="240" height="250" rx="15" fill="url(#painel)" stroke="#0a66c2" stroke-width="1.5" />
+  <path d="M39 100H249Q264 100 264 115V140H24V115Q24 100 39 100Z" fill="#0a66c2" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".15"/>
+  <circle cx="48" cy="120" r="13" fill="#0a66c2"/>
+  <g data-text-box="35,108,26,24">
+  <text x="48.0" y="123.9" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="850" fill="#ffffff">01</text>
+  </g>
+  <g data-text-box="71,104,178,32">
+  <text x="71" y="125.53" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="#1d2226">Your browser</text>
+  </g>
+  <rect x="33" y="148" width="222" height="130" rx="7" fill="url(#grille)" stroke="none" stroke-width="1.5" />
+  <path d="M38 312H250" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="36,315,216,31">
+  <text x="144.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">Skills, history and</text>
+  <text x="144.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">your key stay local</text>
+  </g>
+  <path d="M144 350v22" fill="none" stroke="#0a66c2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+  <rect x="281" y="104" width="240" height="250" rx="15" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="280" y="100" width="240" height="250" rx="15" fill="url(#painel)" stroke="#1565c0" stroke-width="1.5" />
+  <path d="M295 100H505Q520 100 520 115V140H280V115Q280 100 295 100Z" fill="#1565c0" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".15"/>
+  <circle cx="304" cy="120" r="13" fill="#1565c0"/>
+  <g data-text-box="291,108,26,24">
+  <text x="304.0" y="123.9" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="850" fill="#ffffff">02</text>
+  </g>
+  <g data-text-box="327,104,178,32">
+  <text x="327" y="125.53" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="#1d2226">LinkedIn page</text>
+  </g>
+  <rect x="289" y="148" width="222" height="130" rx="7" fill="url(#grille)" stroke="none" stroke-width="1.5" />
+  <path d="M294 312H506" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="292,315,216,31">
+  <text x="400.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">Clicks you start,</text>
+  <text x="400.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">at a human pace</text>
+  </g>
+  <path d="M400 350v22" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+  <rect x="537" y="104" width="240" height="250" rx="15" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="536" y="100" width="240" height="250" rx="15" fill="url(#painel)" stroke="#6a4fd6" stroke-width="1.5" />
+  <path d="M551 100H761Q776 100 776 115V140H536V115Q536 100 551 100Z" fill="#6a4fd6" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".15"/>
+  <circle cx="560" cy="120" r="13" fill="#6a4fd6"/>
+  <g data-text-box="547,108,26,24">
+  <text x="560.0" y="123.9" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="850" fill="#ffffff">03</text>
+  </g>
+  <g data-text-box="583,104,178,32">
+  <text x="583" y="125.53" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="#1d2226">Groq API</text>
+  </g>
+  <rect x="545" y="148" width="222" height="130" rx="7" fill="url(#grille)" stroke="none" stroke-width="1.5" />
+  <path d="M550 312H762" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="548,315,216,31">
+  <text x="656.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">Only when you ask,</text>
+  <text x="656.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">with your own key</text>
+  </g>
+  <path d="M656 350v22" fill="none" stroke="#6a4fd6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+  <ellipse cx="143" cy="270" rx="98" ry="6" fill="#000000" opacity=".12"/>
+  <rect x="40" y="158" width="150" height="104" rx="9" fill="#ffffff" stroke="#0a66c2" stroke-width="1.5" />
+  <rect x="41" y="159" width="148" height="22" rx="8" fill="#0a66c2" stroke="none" stroke-width="1.5" fill-opacity=".13"/>
+  <circle cx="50" cy="170" r="2" fill="#0a66c2"/>
+  <circle cx="58" cy="170" r="2" fill="#0a66c2"/>
+  <circle cx="66" cy="170" r="2" fill="#0a66c2"/>
+  <path d="M79 170h94" fill="none" stroke="#0a66c2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+  <g data-text-box="51,185,119,22">
+  <text x="51" y="200.22" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#1d2226">LinkSuite</text>
+  </g>
+  <path d="M52 215h45" fill="none" stroke="#0a66c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+  <rect x="111" y="211" width="38" height="8" rx="4" fill="#0a66c2" stroke="none" stroke-width="1.5" fill-opacity=".25"/>
+  <path d="M52 229h45" fill="none" stroke="#0a66c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+  <rect x="111" y="225" width="38" height="8" rx="4" fill="#0a66c2" stroke="none" stroke-width="1.5" fill-opacity=".25"/>
+  <path d="M52 243h45" fill="none" stroke="#0a66c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+  <rect x="111" y="239" width="38" height="8" rx="4" fill="#0a66c2" stroke="none" stroke-width="1.5" fill-opacity=".25"/>
+  <g transform="translate(216 222)">
+  <path d="M-32-19L-9-33 28-20 6-6Z" fill="#0a66c2" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".30"/>
+  <path d="M-32-19L6-6V37L-32 23Z" fill="#ffffff" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6-6L28-20V23L6 37Z" fill="#0a66c2" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".22"/>
+  <path d="M-27-10L1 0V28L-27 18Z" fill="#0a66c2" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".15"/>
+  <ellipse cx="-13" cy="9" rx="7" ry="9" fill="#ffffff" stroke="#0a66c2" stroke-width="2"/>
+  <path d="M-13 3v12 M-18 7l10 4 M12 0l10-6 M12 6l10-6" fill="none" stroke="#0a66c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(226 174) scale(0.7)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a1 15s linear infinite;"/>
+  </g>
+  <rect x="69" y="282" width="150" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="74,283,140,23">
+  <text class="codigo" x="144.0" y="298.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">chrome.storage</text>
+  </g>
+  <rect x="310" y="154" width="174" height="121" rx="9" fill="#ffffff" stroke="#1565c0" stroke-width="1.5" />
+  <rect x="311" y="155" width="172" height="31" rx="8" fill="#1565c0" stroke="none" stroke-width="1.5" fill-opacity=".14"/>
+  <circle cx="335" cy="181" r="15" fill="#ffffff" stroke="#1565c0"/><circle cx="335" cy="177" r="5" fill="#1565c0" fill-opacity=".45"/>
+  <path d="M326 190q0-11 9-11t9 11" fill="#1565c0" stroke="#1565c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".2"/>
+  <path d="M360 177h77 M360 185h46" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+  <g data-text-box="322,201,100,20">
+  <text x="322" y="214.9" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="750" fill="#1d2226">Skills</text>
+  </g>
+  <g data-text-box="322,218,77,20">
+  <text x="322" y="231.57" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">React</text>
+  </g>
+  <rect x="403" y="221" width="65" height="16" rx="8" fill="#1565c0" stroke="none" stroke-width="1.5" fill-opacity=".16"/>
+  <path d="M429 229h12 M435 223v12" fill="none" stroke="#1565c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="322,241,77,20">
+  <text x="322" y="254.57" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">Next.js</text>
+  </g>
+  <rect x="403" y="244" width="65" height="16" rx="8" fill="#1565c0" stroke="none" stroke-width="1.5" fill-opacity=".16"/>
+  <path d="M429 252h12 M435 246v12" fill="none" stroke="#1565c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <g transform="translate(486 227)"><g style="animation:a2 15s linear infinite;">
+  <path d="M1 2L3 32 11 25 17 38 24 34 18 22 29 21Z" fill="#152b44" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6 10L7 24 11 20 19 20Z" fill="#5aa7f0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+  </g></g>
+  <rect x="326" y="282" width="148" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="331,283,138,23">
+  <text class="codigo" x="400.0" y="298.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">User-initiated</text>
+  </g>
+  <g data-text-box="557,151,195,21">
+  <text class="codigo" x="654.5" y="165.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">PUBLIC PROFILE TEXT</text>
+  </g>
+  <ellipse cx="602" cy="260" rx="40" ry="6" fill="#000000" opacity=".12"/>
+  <rect x="573" y="189" width="64" height="63" rx="10" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <rect x="569" y="184" width="64" height="63" rx="10" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <rect x="577" y="192" width="48" height="47" rx="6" fill="#6a4fd6" stroke="none" stroke-width="1.5" fill-opacity=".18"/>
+  <path d="M563 195h6 M633 195h6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M563 208h6 M633 208h6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M563 221h6 M633 221h6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M563 234h6 M633 234h6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M582 178v6 M582 247v6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M595 178v6 M595 247v6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M608 178v6 M608 247v6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M621 178v6 M621 247v6" fill="none" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M604 197L591 216H600L597 232 612 210H603Z" fill="#6a4fd6" stroke="#6a4fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".75"/>
+  <path d="M647 209H744 M744 239H647" fill="none" stroke="#6a4fd6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5" opacity=".6"/>
+  <path d="M740 205l4 4-4 4 M651 235l-4 4 4 4" fill="none" stroke="#6a4fd6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  <g style="animation:a3 15s linear infinite;">
+  <g transform="translate(702 223)">
+  <rect x="-25" y="-17" width="50" height="35" rx="5" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <path d="M-24-15L0 3 24-15 M-24 16L-7 0 M24 16L7 0" fill="none" stroke="#6a4fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cy="4" r="7" fill="#6a4fd6"/>
+  <path d="M-3 4l2 2 4-5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  </g>
+  <g transform="translate(746 264) scale(0.55)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a4 15s linear infinite;"/>
+  </g>
+  <rect x="581" y="282" width="150" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="586,283,140,23">
+  <text class="codigo" x="656.0" y="298.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Your API key</text>
+  </g>
+  <path d="M144 372H400" fill="none" stroke="#1565c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" opacity=".6"/>
+  <g class="m" opacity="0" style="animation:a5 15s linear infinite;">
+  <circle cx="-20" r="1.5" fill="#1565c0" opacity="0.2"/>
+  <circle cx="-13" r="2.5" fill="#1565c0" opacity="0.35"/>
+  <circle cx="-7" r="3.5" fill="#1565c0" opacity="0.5"/>
+  <circle cx="0" r="5" fill="#1565c0" opacity="1"/>
+  </g>
+  <path d="M400 372H656" fill="none" stroke="#6a4fd6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" opacity=".6"/>
+  <g class="m" opacity="0" style="animation:a6 15s linear infinite;">
+  <circle cx="-20" r="1.5" fill="#6a4fd6" opacity="0.2"/>
+  <circle cx="-13" r="2.5" fill="#6a4fd6" opacity="0.35"/>
+  <circle cx="-7" r="3.5" fill="#6a4fd6" opacity="0.5"/>
+  <circle cx="0" r="5" fill="#6a4fd6" opacity="1"/>
+  </g>
+  <circle cx="144" cy="372" r="5" fill="#f3f6f8" stroke="#0a66c2"/><circle cx="144" cy="372" r="2" fill="#0a66c2"/>
+  <circle cx="400" cy="372" r="5" fill="#f3f6f8" stroke="#1565c0"/><circle cx="400" cy="372" r="2" fill="#1565c0"/>
+  <circle cx="656" cy="372" r="5" fill="#f3f6f8" stroke="#6a4fd6"/><circle cx="656" cy="372" r="2" fill="#6a4fd6"/>
+  <rect x="25" y="399" width="750" height="54" rx="12" fill="#000000" stroke="none" stroke-width="1.5" opacity=".08"/>
+  <rect x="24" y="396" width="752" height="54" rx="12" fill="#ffffff" stroke="#c9d6e2" stroke-width="1.5" />
+  <g class="t" opacity="0" style="animation:a7 15s linear infinite;">
+  <rect x="24" y="408" width="3" height="30" rx="1" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="34,403,43,40">
+  <text x="55.5" y="431.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">01</text>
+  </g>
+  <path d="M87 409v28" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="103,403,658,40">
+  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#1d2226">Everything is stored in your browser only</text>
+  </g>
+  </g>
+  <g class="t" opacity="0" style="animation:a8 15s linear infinite;">
+  <rect x="24" y="408" width="3" height="30" rx="1" fill="#1565c0" stroke="none" stroke-width="1.5" />
+  <g data-text-box="34,403,43,40">
+  <text x="55.5" y="431.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">02</text>
+  </g>
+  <path d="M87 409v28" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="103,403,658,40">
+  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#1d2226">Endorsements run only when you click, with random delays</text>
+  </g>
+  </g>
+  <g class="caption-final" opacity="1" style="animation:a9 15s linear infinite;">
+  <rect x="24" y="408" width="3" height="30" rx="1" fill="#6a4fd6" stroke="none" stroke-width="1.5" />
+  <g data-text-box="34,403,43,40">
+  <text x="55.5" y="431.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">03</text>
+  </g>
+  <path d="M87 409v28" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="103,403,658,40">
+  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#1d2226">AI analysis sends public profile text to Groq, with your key</text>
+  </g>
+  </g>
+</svg>

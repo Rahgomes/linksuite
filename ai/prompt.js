@@ -92,6 +92,7 @@ export var AI_SYSTEM_PROMPT = [
   '  }',
   '}',
   '',
+  '- Escreva todos os VALORES de texto no idioma do campo idioma_resposta ("en" = ingles, "pt-BR" = portugues do Brasil). As CHAVES do JSON e os valores de tipo e prioridade ficam exatamente como no modelo acima.',
   '- Use no maximo 20 skills_recomendadas.',
   '- Evite jargao desnecessario; seja direto e util.',
   '- Se tiver pouca informacao, deixe claro nas explicacoes, mas AINDA ASSIM faca o melhor esforco para sugerir algo razoavel.',

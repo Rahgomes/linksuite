@@ -3,8 +3,8 @@
   // ===== i18n System =====
   var STRINGS = {
     en: {
-      home_skills_title: 'Skills Recommender',
-      home_skills_desc: 'Endorse skills automatically',
+      home_skills_title: 'Skill Endorser',
+      home_skills_desc: 'Endorse a connection’s skills in one click',
       home_coming_soon: 'Coming soon...',
       nav_skills_page: 'Navigate to the <strong>Skills</strong> page of a LinkedIn profile.',
       nav_skills_hint: 'linkedin.com/in/name/details/skills/',
@@ -25,6 +25,9 @@
       scroll_down: 'Scroll Down',
       scrolling: 'Scrolling...',
       unknown_profile: 'Unknown Profile',
+      prio_ALTA: 'HIGH',
+      prio_MEDIA: 'MEDIUM',
+      prio_BAIXA: 'LOW',
       // AI Advisor
       ai_advisor: 'AI Advisor',
       ai_loading: 'Analyzing profile with AI...',
@@ -51,8 +54,8 @@
       settings_saved: 'Saved!',
     },
     'pt-BR': {
-      home_skills_title: 'Skills Recommender',
-      home_skills_desc: 'Recomendar competências automaticamente',
+      home_skills_title: 'Recomendar competências',
+      home_skills_desc: 'Recomende as competências de uma conexão com um clique',
       home_coming_soon: 'Em breve...',
       nav_skills_page: 'Navegue para a página de <strong>Competências</strong> de um perfil do LinkedIn.',
       nav_skills_hint: 'linkedin.com/in/nome/details/skills/',
@@ -101,6 +104,8 @@
   };
 
   var currentLang = 'en';
+  var versionEl = document.getElementById('app-version');
+  if (versionEl) versionEl.textContent = 'v' + chrome.runtime.getManifest().version;
 
   /**
    * Get translated string with interpolation.
@@ -431,6 +436,7 @@
         pageUrl: currentSkillsData.pageUrl || '',
         skills: currentSkillsData.skills,
         profileName: currentSkillsData.profileName || '',
+        lang: currentLang,
       },
     }, function (response) {
       if (chrome.runtime.lastError) {
@@ -528,7 +534,7 @@
 
         var priorityBadge = document.createElement('span');
         priorityBadge.className = 'ai-badge ' + priorityClass;
-        priorityBadge.textContent = skill.prioridade;
+        priorityBadge.textContent = currentLang === 'pt-BR' ? skill.prioridade : t('prio_' + skill.prioridade);
 
         // Type badge
         var typeBadge = document.createElement('span');
@@ -625,6 +631,27 @@
     });
   }
 
+  /**
+   * Flip one row to "Endorsed" as soon as the content script confirms it (live progress).
+   */
+  function markRowEndorsed(skillId) {
+    var li = document.querySelector('#skills-list li[data-skill-id="' + CSS.escape(String(skillId)) + '"]');
+    if (!li || li.classList.contains('skill-item--endorsed')) return;
+    var btn = li.querySelector('button');
+    if (btn) {
+      btn.className = 'btn-endorse btn-endorsed';
+      btn.textContent = t('endorsed_btn');
+      btn.disabled = true;
+    }
+    var count = li.querySelector('.skill-count');
+    if (count) count.textContent = (parseInt(count.textContent, 10) || 0) + 1;
+    li.classList.add('skill-item--endorsed');
+    var rows = document.querySelectorAll('#skills-list li');
+    var done = document.querySelectorAll('#skills-list li.skill-item--endorsed').length;
+    var open = document.querySelectorAll('#skills-list li:not(.skill-item--endorsed) .btn-to-endorse').length;
+    $('skills-summary').textContent = t('skills_summary', { total: rows.length, endorsed: done, remaining: open });
+  }
+
   // ===== Message Listeners =====
   chrome.runtime.onMessage.addListener(function (message) {
     if (message.type === 'linksuite:endorsement-progress') {
@@ -636,6 +663,10 @@
         total: d.total,
         name: d.skillName,
       });
+    }
+
+    if (message.type === 'linksuite:skill-endorsed') {
+      markRowEndorsed(message.data.skillId);
     }
 
     if (message.type === 'linksuite:endorsement-complete') {

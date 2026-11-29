@@ -131,6 +131,8 @@
             type: MSG.ENDORSEMENT_PROGRESS,
             data: { current: current, total: total, skillName: name },
           });
+        }, function (skill) {
+          chrome.runtime.sendMessage({ type: MSG.SKILL_ENDORSED, data: { skillId: skill.id } });
         }).then(function (results) {
           chrome.runtime.sendMessage({
             type: MSG.ENDORSEMENT_COMPLETE,

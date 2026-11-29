@@ -5,7 +5,8 @@ import { AI_SYSTEM_PROMPT } from '../ai/prompt.js';
 import { parseProfileHTML } from '../ai/profile-parser.js';
 
 var GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-var GROQ_MODEL = 'llama-3.3-70b-versatile';
+// Groq retires models without notice: try each in order and skip the ones that no longer exist.
+var GROQ_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 
 // Badge and tab management
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
@@ -111,6 +112,7 @@ async function handleAIAnalyze(data, sendResponse) {
     var pageUrl = data.pageUrl || '';
     var skills = data.skills || [];
     var profileName = data.profileName || '';
+    var lang = data.lang === 'pt-BR' ? 'pt-BR' : 'en';
 
     // Extract username from URL
     var usernameMatch = pageUrl.match(/linkedin\.com\/in\/([^/]+)/);
@@ -118,9 +120,10 @@ async function handleAIAnalyze(data, sendResponse) {
     var profileUrl = username ? 'https://www.linkedin.com/in/' + username + '/' : '';
 
     // Check cache first
-    var cacheResult = await checkAICache(profileUrl);
+    var cacheKey = profileUrl ? profileUrl + '|' + lang : '';
+    var cacheResult = await checkAICache(cacheKey);
     if (cacheResult) {
-      console.log('[LinkSuite SW] AI cache hit for', profileUrl);
+      console.log('[LinkSuite SW] AI cache hit for', cacheKey);
       sendResponse({ success: true, data: cacheResult });
       return;
     }
@@ -142,6 +145,7 @@ async function handleAIAnalyze(data, sendResponse) {
       cargo_atual: '',
       cargos_anteriores: [],
       skills_atual: skills.map(function (s) { return s.name || s; }),
+      idioma_resposta: lang,
     };
 
     if (profileUrl) {
@@ -166,23 +170,30 @@ async function handleAIAnalyze(data, sendResponse) {
 
     console.log('[LinkSuite SW] Calling Groq API for', profileName);
 
-    // Call Groq API
-    var groqResponse = await fetch(GROQ_API_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + apiKey,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: [
-          { role: 'system', content: AI_SYSTEM_PROMPT },
-          { role: 'user', content: JSON.stringify(profileData, null, 2) },
-        ],
-        temperature: 0.7,
-        response_format: { type: 'json_object' },
-      }),
-    });
+    // Call Groq API (falls back to the next model if one was retired)
+    var groqResponse = null;
+    for (var m = 0; m < GROQ_MODELS.length; m++) {
+      groqResponse = await fetch(GROQ_API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + apiKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: GROQ_MODELS[m],
+          messages: [
+            { role: 'system', content: AI_SYSTEM_PROMPT },
+            { role: 'user', content: JSON.stringify(profileData, null, 2) },
+          ],
+          temperature: 0.4,
+          response_format: { type: 'json_object' },
+        }),
+      });
+      if (groqResponse.status !== 404 && groqResponse.status !== 400) break;
+      var probe = await groqResponse.clone().text();
+      if (probe.indexOf('model_not_found') === -1 && probe.indexOf('decommissioned') === -1) break;
+      console.warn('[LinkSuite SW] Model unavailable, trying next:', GROQ_MODELS[m]);
+    }
 
     if (!groqResponse.ok) {
       var errorBody = await groqResponse.text();
@@ -203,7 +214,7 @@ async function handleAIAnalyze(data, sendResponse) {
     var aiResult = JSON.parse(aiContent);
 
     // Cache the result
-    await saveAICache(profileUrl, aiResult);
+    await saveAICache(cacheKey, aiResult);
 
     console.log('[LinkSuite SW] AI analysis complete for', profileName);
     sendResponse({ success: true, data: aiResult });

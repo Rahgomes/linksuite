@@ -1,0 +1,272 @@
+<svg id="estatico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" data-duracao="15">
+  <title>LinkSuite</title>
+  <style>
+    svg > rect:first-of-type { fill:url(#cena-fundo); } svg > text:first-of-type { display:none; } .t { fill:#4a5560; } text { font-family:"Avenir Next",Futura,"Century Gothic",system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    text { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; } text.codigo { font-family:ui-monospace,"DejaVu Sans Mono",monospace; } @media print { * { animation:none !important; } .m,.t { display:none !important; } .d { stroke-dashoffset:0 !important;opacity:1 !important; } }
+    @keyframes a1 { 0.0% { opacity:0;transform:translate(0px,5px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 0.667% { opacity:0;transform:translate(0px,5px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 5.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a2 { 0.0% { opacity:0;transform:translate(0px,12px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 4.0% { opacity:0;transform:translate(0px,12px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 8.333% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a3 { 0.0% { transform:scale(1); animation-timing-function:ease-in-out; } 53.333% { transform:scale(1); animation-timing-function:ease-in-out; } 56.0% { transform:scale(1.14); animation-timing-function:ease-in-out; } 58.667% { transform:scale(1); animation-timing-function:ease-in-out; } 100.0% { transform:scale(1); animation-timing-function:ease-in-out; } }
+    @keyframes a4 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 24.0% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a5 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 24.0% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    @keyframes a6 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 24.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 27.333% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a7 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 31.667% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a8 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 31.667% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    @keyframes a9 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 31.667% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 35.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a10 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 39.333% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a11 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 39.333% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    @keyframes a12 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 39.333% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 42.667% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a13 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 47.0% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a14 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 47.0% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    @keyframes a15 { 0.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 47.0% { stroke-dashoffset:32; animation-timing-function:cubic-bezier(.22,1,.36,1); } 50.333% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a16 { 0.0% { opacity:0;transform:translate(10px,6px) rotate(5deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 57.333% { opacity:0;transform:translate(10px,6px) rotate(5deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 61.667% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a17 { 0.0% { opacity:0;transform:translate(0px,6px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 62.667% { opacity:0;transform:translate(0px,6px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 67.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a18 { 0.0% { opacity:0;transform:translate(-10px,6px) rotate(-5deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 68.0% { opacity:0;transform:translate(-10px,6px) rotate(-5deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 72.333% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { opacity:1;transform:translate(0px,0px) rotate(0deg); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a19 { 0.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 16.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 20.667% { transform:translate(167px,-69px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 21.667% { transform:translate(169px,-67px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 23.0% { transform:translate(167px,-69px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 26.667% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } 100.0% { transform:translate(0px,0px); animation-timing-function:cubic-bezier(.22,1,.36,1); } }
+    @keyframes a20 { 0.0% { opacity:1; animation-timing-function:steps(1, end); } 20.0% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a21 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 20.0% { opacity:1; animation-timing-function:steps(1, end); } 53.333% { opacity:0; animation-timing-function:steps(1, end); } 100.0% { opacity:0; animation-timing-function:steps(1, end); } }
+    @keyframes a22 { 0.0% { opacity:0; animation-timing-function:steps(1, end); } 53.333% { opacity:1; animation-timing-function:steps(1, end); } 100.0% { opacity:1; animation-timing-function:steps(1, end); } }
+    .m, .d, .t { will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; } .m, .t { display:none !important; } .d { stroke-dashoffset:0 !important; opacity:1 !important; } }
+    #estatico:target, #estatico:target * { animation: none !important; }
+    #estatico:target .m, #estatico:target .t { display:none !important; }
+    #estatico:target .d { stroke-dashoffset:0 !important; opacity:1 !important; }
+  </style>
+  <defs><linearGradient id="cena-fundo" x2="1" y2="1"><stop stop-color="#f3f6f8"/><stop offset="1" stop-color="#e6eef6"/></linearGradient><radialGradient id="cena-glow"><stop stop-color="#2e7d32" stop-opacity=".22"/><stop offset="1" stop-color="#2e7d32" stop-opacity="0"/></radialGradient><symbol id="cena-componente" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-13" width="32" height="26" rx="4"/><path d="M-16-5H16 M-8 0L-12 4L-8 8 M8 0L12 4L8 8 M2-1L-2 9"/></g></symbol><symbol id="cena-arvore" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-10V-2 M-12 8V-2H12V8"/><circle cy="-12" r="4"/><circle cx="-12" cy="11" r="4"/><circle cy="11" r="4"/><circle cx="12" cy="11" r="4"/><path d="M0-2V7"/></g></symbol><symbol id="cena-sinal" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 2H-11L-6-10L1 12L7-3H18"/><circle cx="7" cy="-3" r="3" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-leitores" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-10" r="5"/><path d="M0-5V2 M-12 9V2H12V9"/><rect x="-17" y="9" width="10" height="8" rx="2"/><rect x="7" y="9" width="10" height="8" rx="2"/></g></symbol><symbol id="cena-dom" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12-16H6L14-8V16H-12Z M6-16V-8H14 M-4-2L-8 2L-4 6 M5-2L9 2L5 6 M-5 11H7"/></g></symbol><symbol id="cena-raio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3-18L-12 3H-1L-4 18L13-5H2Z" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-relogio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="2" r="14"/><path d="M-4-18H4 M0-18V-12 M10-10L14-14 M0-6V2L6 6"/></g></symbol><symbol id="cena-pacote" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16L16-8V10L0 18L-16 10V-8Z M-16-8L0 0L16-8 M0 0V18 M-8-12L8-4V2"/></g></symbol><symbol id="cena-time" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="5"/><circle cx="-12" cy="-4" r="4"/><circle cx="12" cy="-4" r="4"/><path d="M-8 14V8Q-8 1 0 1Q8 1 8 8V14Z M-8 3Q-18 1-18 10V12H-12 M8 3Q18 1 18 10V12H12"/></g></symbol><symbol id="cena-predio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-17" width="24" height="34" rx="2"/><path d="M-5 17V9H5V17 M-6-10H-4 M4-10H6 M-6-3H-4 M4-3H6 M-18 17H18"/></g></symbol><symbol id="cena-ia" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-10" width="20" height="20" rx="4"/><path d="M-12-15V-10 M-5-15V-10 M-12 10V15 M-5 10V15 M-22-5H-17 M-22 3H-17 M-12 3L-7-4L-2 3"/><rect x="8" y="-16" width="13" height="32" rx="3"/><path d="M12 11H17"/></g></symbol><symbol id="cena-migracao" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-7H15L8-14 M15-7L8 0 M16 8H-15L-8 1 M-15 8L-8 15"/></g></symbol><symbol id="cena-usuario" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-9" r="7"/><path d="M-15 17V12a15 15 0 0 1 30 0v5Z"/></g></symbol><symbol id="cena-banco" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12V12a16 6 0 0 0 32 0V-12 M-16 0a16 6 0 0 0 32 0"/></g></symbol><symbol id="cena-servidor" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-16" width="34" height="13" rx="3"/><rect x="-17" y="3" width="34" height="13" rx="3"/><path d="M-11-10H-9 M-11 10H-9 M-3-10H11 M-3 10H11"/></g></symbol><symbol id="cena-api" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-9L-18 0L-9 9 M9-9L18 0L9 9 M4-16L-4 16"/></g></symbol><symbol id="cena-nuvem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 12a10 10 0 0 1-2-20a13 13 0 0 1 24-2a11 11 0 0 1 3 22Z"/></g></symbol><symbol id="cena-cadeado" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-2" width="28" height="21" rx="3"/><path d="M-9-2V-9a9 9 0 0 1 18 0v7 M0 6V12"/></g></symbol><symbol id="cena-alerta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L20 17H-20Z M0-6V5 M0 11V12"/></g></symbol><symbol id="cena-check" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 0L-4 11L17-13"/></g></symbol><symbol id="cena-x" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-13L13 13 M13-13L-13 13"/></g></symbol><symbol id="cena-engrenagem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M-5-19H5L7-13L12-10L18-11L22-3L17 2L15 7L17 13L10 19L4 16H-4L-10 19L-17 13L-15 7L-17 2L-22-3L-18-11L-12-10L-7-13Z"/></g></symbol><symbol id="cena-documento" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-18H5L15-8V18H-13Z M5-18V-8H15 M-6-1H8 M-6 6H8 M-6 12H3"/></g></symbol><symbol id="cena-grafico" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-17V17H19 M-10 10V2 M0 10V-7 M10 10V-14"/></g></symbol><symbol id="cena-celular" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-19" width="22" height="38" rx="4"/><path d="M-4-14H4 M-3 13H3"/></g></symbol><symbol id="cena-seta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 0H18 M7-11L18 0L7 11"/></g></symbol><linearGradient id="painel" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient><pattern id="grille" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#4a5560" opacity=".15"/></pattern></defs>
+  <rect x="0.5" y="0.5" width="799" height="339" rx="16" fill="#f3f6f8" stroke="#c9d6e2"/>
+  <text x="400.0" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#1d2226">LinkSuite</text>
+  <desc>LinkSuite banner: a Chrome extension popup endorsing four LinkedIn skills and showing three AI skill recommendations.</desc>
+  <g style="animation:a1 15s linear infinite;">
+  <g data-text-box="32,23,340,21">
+  <text class="codigo" x="32" y="37.08" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#4a5560">BROWSER TOOLKIT</text>
+  </g>
+  <g transform="translate(34 69)">
+  <rect x="0" y="0" width="30" height="40" rx="12" fill="#0a66c2" stroke="none" stroke-width="1.5" fill-opacity=".18"/>
+  <rect x="3" y="0" width="22" height="34" rx="10" fill="none" stroke="#0a66c2" stroke-width="1.5" />
+  <rect x="3" y="24" width="22" height="34" rx="10" fill="none" stroke="#0a66c2" stroke-width="1.5" />
+  <rect x="17" y="36" width="36" height="22" rx="10" fill="#ffffff" stroke="#0a66c2" stroke-width="1.5" />
+  <path d="M25 47h18" fill="none" stroke="#1565c0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="102" y="114" font-size="49" font-weight="850" fill="#1d2226">Link<tspan fill="#0a66c2">Suite</tspan></text>
+  <g data-text-box="32,141,365,46">
+  <text x="32" y="158.4" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="500" fill="#4a5560">Your LinkedIn toolkit,</text>
+  <text x="32" y="180.0" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="500" fill="#4a5560">right in the browser</text>
+  </g>
+  <rect x="32" y="201" width="92" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="37,202,82,23">
+  <text class="codigo" x="78.0" y="217.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Chrome MV3</text>
+  </g>
+  <rect x="132" y="201" width="80" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="137,202,70,23">
+  <text class="codigo" x="172.0" y="217.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Groq AI</text>
+  </g>
+  <rect x="220" y="201" width="111" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="225,202,101,23">
+  <text class="codigo" x="275.5" y="217.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">EN · PT-BR</text>
+  </g>
+  </g>
+  <g style="animation:a2 15s linear infinite;">
+  <rect x="435" y="23" width="342" height="230" rx="15" fill="#000000" stroke="none" stroke-width="1.5" opacity=".12"/>
+  <rect x="432" y="20" width="344" height="230" rx="15" fill="#ffffff" stroke="#c9d6e2" stroke-width="1.5" />
+  <rect x="433" y="21" width="342" height="36" rx="14" fill="#edf5fd" stroke="none" stroke-width="1.5" />
+  <path d="M448 39h10 M448 39l4-4 M448 39l4 4" fill="none" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="469,24,144,28">
+  <text x="469" y="43.85" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="800" fill="#0a66c2">LinkSuite</text>
+  </g>
+  <g data-text-box="709,28,54,21">
+  <text x="736.0" y="42.08" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">v1.5.0</text>
+  </g>
+  <path d="M448 57H760" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="448,61,175,24">
+  <text x="448" y="78.2" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="800" fill="#1d2226">Ana Souza</text>
+  </g>
+  <g data-text-box="448,84,286,18">
+  <text x="448" y="96.58" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="500" fill="#4a5560">4 skills · one click</text>
+  </g>
+  <rect x="448" y="108" width="139" height="28" rx="14" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="453,109,129,26">
+  <text x="517.5" y="125.58" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">Endorse All (4)</text>
+  </g>
+  <g transform="translate(608 122)">
+  <g style="animation:a3 15s linear infinite;">
+  <circle r="15" fill="#6a4fd6"/>
+  <path d="M0-9L2.5-3 9-3 4 1 6 8 0 4-6 8-4 1-9-3-2.5-3Z" fill="#ffffff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+  </g></g>
+  <rect x="630" y="108" width="101" height="28" rx="14" fill="#f3f6f8" stroke="#0a66c2" stroke-width="1.5" />
+  <g data-text-box="635,109,91,26">
+  <text x="680.5" y="125.58" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#0a66c2">Scroll Down</text>
+  </g>
+  <circle cx="748" cy="122" r="13" fill="#f3f6f8"/>
+  <path d="M753 119a6 6 0 1 1-8-2 M744 115v5h5" fill="none" stroke="#4a5560" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="448,143,143,25">
+  <text x="448" y="159.72" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#1d2226">React</text>
+  </g>
+  <path d="M448 169H760" fill="none" stroke="#e6eef6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g class="t" opacity="0" style="animation:a4 15s linear infinite;">
+  <g data-text-box="596,143,33,25">
+  <text class="codigo" x="612.5" y="159.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">41</text>
+  </g>
+  <rect x="640" y="146" width="120" height="20" rx="10" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="645,146,110,20">
+  <text x="700.0" y="159.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">Endorse</text>
+  </g>
+  </g>
+  <g class="endorsed" opacity="1" style="animation:a5 15s linear infinite;">
+  <g data-text-box="596,143,33,25">
+  <text class="codigo" x="612.5" y="159.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">42</text>
+  </g>
+  <rect x="640" y="146" width="120" height="20" rx="10" fill="#edf7ef" stroke="#2e7d32" stroke-width="1.5" />
+  <g data-text-box="661,146,93,20">
+  <text x="707.5" y="159.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#2e7d32">Endorsed</text>
+  </g>
+  <g transform="translate(653 156) scale(0.4)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a6 15s linear infinite;"/>
+  </g>
+  </g>
+  <g data-text-box="448,169,143,25">
+  <text x="448" y="185.72" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#1d2226">TypeScript</text>
+  </g>
+  <path d="M448 195H760" fill="none" stroke="#e6eef6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g class="t" opacity="0" style="animation:a7 15s linear infinite;">
+  <g data-text-box="596,169,33,25">
+  <text class="codigo" x="612.5" y="185.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">33</text>
+  </g>
+  <rect x="640" y="172" width="120" height="20" rx="10" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="645,172,110,20">
+  <text x="700.0" y="185.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">Endorse</text>
+  </g>
+  </g>
+  <g class="endorsed" opacity="1" style="animation:a8 15s linear infinite;">
+  <g data-text-box="596,169,33,25">
+  <text class="codigo" x="612.5" y="185.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">34</text>
+  </g>
+  <rect x="640" y="172" width="120" height="20" rx="10" fill="#edf7ef" stroke="#2e7d32" stroke-width="1.5" />
+  <g data-text-box="661,172,93,20">
+  <text x="707.5" y="185.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#2e7d32">Endorsed</text>
+  </g>
+  <g transform="translate(653 182) scale(0.4)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a9 15s linear infinite;"/>
+  </g>
+  </g>
+  <g data-text-box="448,195,143,25">
+  <text x="448" y="211.72" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#1d2226">Node.js</text>
+  </g>
+  <path d="M448 221H760" fill="none" stroke="#e6eef6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g class="t" opacity="0" style="animation:a10 15s linear infinite;">
+  <g data-text-box="596,195,33,25">
+  <text class="codigo" x="612.5" y="211.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">27</text>
+  </g>
+  <rect x="640" y="198" width="120" height="20" rx="10" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="645,198,110,20">
+  <text x="700.0" y="211.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">Endorse</text>
+  </g>
+  </g>
+  <g class="endorsed" opacity="1" style="animation:a11 15s linear infinite;">
+  <g data-text-box="596,195,33,25">
+  <text class="codigo" x="612.5" y="211.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">28</text>
+  </g>
+  <rect x="640" y="198" width="120" height="20" rx="10" fill="#edf7ef" stroke="#2e7d32" stroke-width="1.5" />
+  <g data-text-box="661,198,93,20">
+  <text x="707.5" y="211.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#2e7d32">Endorsed</text>
+  </g>
+  <g transform="translate(653 208) scale(0.4)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a12 15s linear infinite;"/>
+  </g>
+  </g>
+  <g data-text-box="448,221,143,25">
+  <text x="448" y="237.72" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#1d2226">Next.js</text>
+  </g>
+  <g class="t" opacity="0" style="animation:a13 15s linear infinite;">
+  <g data-text-box="596,221,33,25">
+  <text class="codigo" x="612.5" y="237.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">19</text>
+  </g>
+  <rect x="640" y="224" width="120" height="20" rx="10" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="645,224,110,20">
+  <text x="700.0" y="237.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">Endorse</text>
+  </g>
+  </g>
+  <g class="endorsed" opacity="1" style="animation:a14 15s linear infinite;">
+  <g data-text-box="596,221,33,25">
+  <text class="codigo" x="612.5" y="237.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4a5560">20</text>
+  </g>
+  <rect x="640" y="224" width="120" height="20" rx="10" fill="#edf7ef" stroke="#2e7d32" stroke-width="1.5" />
+  <g data-text-box="661,224,93,20">
+  <text x="707.5" y="237.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#2e7d32">Endorsed</text>
+  </g>
+  <g transform="translate(653 234) scale(0.4)">
+  <path d="M-10 0l7 7L11-9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a15 15s linear infinite;"/>
+  </g>
+  </g>
+  </g>
+  <g transform="translate(488 302) rotate(-5)"><g style="animation:a16 15s linear infinite;">
+  <rect x="-50" y="-25" width="100" height="52" rx="9" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="-51" y="-28" width="102" height="52" rx="9" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <rect x="-43" y="-21" width="43" height="16" rx="5" fill="#6a4fd6" stroke="none" stroke-width="1.5" />
+  <g data-text-box="-41,-21,39,16">
+  <text x="-21.5" y="-9.43" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">HIGH</text>
+  </g>
+  <path d="M32-21v9 M28-16h8" fill="none" stroke="#6a4fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="-42,0,85,19">
+  <text x="0.5" y="13.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#1d2226">Testing</text>
+  </g>
+  </g></g>
+  <g transform="translate(604 292) rotate(0)"><g style="animation:a17 15s linear infinite;">
+  <rect x="-50" y="-25" width="100" height="52" rx="9" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="-51" y="-28" width="102" height="52" rx="9" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <rect x="-43" y="-21" width="43" height="16" rx="5" fill="#6a4fd6" stroke="none" stroke-width="1.5" />
+  <g data-text-box="-41,-21,39,16">
+  <text x="-21.5" y="-9.43" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">HIGH</text>
+  </g>
+  <path d="M32-21v9 M28-16h8" fill="none" stroke="#6a4fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="-42,0,85,19">
+  <text x="0.5" y="13.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#1d2226">GraphQL</text>
+  </g>
+  </g></g>
+  <g transform="translate(720 302) rotate(5)"><g style="animation:a18 15s linear infinite;">
+  <rect x="-50" y="-25" width="100" height="52" rx="9" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
+  <rect x="-51" y="-28" width="102" height="52" rx="9" fill="#ffffff" stroke="#6a4fd6" stroke-width="1.5" />
+  <rect x="-43" y="-21" width="43" height="16" rx="5" fill="#6a4fd6" stroke="none" stroke-width="1.5" />
+  <g data-text-box="-41,-21,39,16">
+  <text x="-21.5" y="-9.43" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="750" fill="#ffffff">HIGH</text>
+  </g>
+  <path d="M32-21v9 M28-16h8" fill="none" stroke="#6a4fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="-42,0,85,19">
+  <text x="0.5" y="13.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#1d2226">CI/CD</text>
+  </g>
+  </g></g>
+  <g transform="translate(399 195)"><g style="animation:a19 15s linear infinite;">
+  <path d="M1 2L3 32 11 25 17 38 24 34 18 22 29 21Z" fill="#152b44" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6 10L7 24 11 20 19 20Z" fill="#5aa7f0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+  </g></g>
+  <rect x="33" y="255" width="363" height="64" rx="12" fill="#000000" stroke="none" stroke-width="1.5" opacity=".08"/>
+  <rect x="32" y="252" width="365" height="64" rx="12" fill="#ffffff" stroke="#c9d6e2" stroke-width="1.5" />
+  <g class="t" opacity="0" style="animation:a20 15s linear infinite;">
+  <rect x="32" y="264" width="3" height="40" rx="1" fill="#0a66c2" stroke="none" stroke-width="1.5" />
+  <g data-text-box="42,259,43,50">
+  <text x="63.5" y="292.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">01</text>
+  </g>
+  <path d="M95 265v38" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="111,259,271,50">
+  <text x="111" y="288.23" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="650" fill="#1d2226">Your toolkit, one click away</text>
+  </g>
+  </g>
+  <g class="t" opacity="0" style="animation:a21 15s linear infinite;">
+  <rect x="32" y="264" width="3" height="40" rx="1" fill="#2e7d32" stroke="none" stroke-width="1.5" />
+  <g data-text-box="42,259,43,50">
+  <text x="63.5" y="292.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">02</text>
+  </g>
+  <path d="M95 265v38" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="111,259,271,50">
+  <text x="111" y="288.23" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="650" fill="#1d2226">Endorse skills at your pace</text>
+  </g>
+  </g>
+  <g class="caption-final" opacity="1" style="animation:a22 15s linear infinite;">
+  <rect x="32" y="264" width="3" height="40" rx="1" fill="#6a4fd6" stroke="none" stroke-width="1.5" />
+  <g data-text-box="42,259,43,50">
+  <text x="63.5" y="292.45" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" font-weight="850" fill="#1d2226">03</text>
+  </g>
+  <path d="M95 265v38" fill="none" stroke="#c9d6e2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-text-box="111,259,271,50">
+  <text x="111" y="288.23" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="650" fill="#1d2226">Discover your next skill</text>
+  </g>
+  </g>
+</svg>

@@ -45,9 +45,10 @@ LINKSUITE.Endorser = {
    * Endorse multiple skills sequentially with random delays.
    * @param {Array} skills - Array of skill objects from SkillsExtractor
    * @param {Function} onProgress - Called with (current, total, skillName)
+   * @param {Function} [onEndorsed] - Called with the skill object right after it is endorsed
    * @returns {Promise<{endorsed: number, skipped: number, failed: number}>}
    */
-  endorseMultiple: function (skills, onProgress) {
+  endorseMultiple: function (skills, onProgress, onEndorsed) {
     var self = this;
     self._isRunning = true;
     self._abortRequested = false;
@@ -71,6 +72,7 @@ LINKSUITE.Endorser = {
         self.endorseSingle(skill.buttonElement).then(function (success) {
           if (success) {
             results.endorsed++;
+            if (onEndorsed) onEndorsed(skill);
           } else {
             results.skipped++;
           }
