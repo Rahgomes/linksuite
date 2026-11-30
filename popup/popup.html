@@ -1,171 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LinkSuite</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-  <div id="app">
-    <header>
-      <button id="btn-back" class="back-btn hidden">&larr;</button>
-      <h1>LinkSuite</h1>
-      <span class="version" id="app-version"></span>
-      <button id="btn-settings" class="header-btn" title="Settings">&#9881;</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LinkSuite</title>
+    <link rel="stylesheet" href="../ui/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="row grow" id="brand"><h1>LinkSuite</h1></div>
+      <div id="header-actions" class="actions"></div>
     </header>
-
-    <!-- Home Screen -->
-    <section id="home-screen">
-      <div class="feature-cards">
-        <div class="feature-card" data-feature="skills-recommender">
-          <div class="feature-icon">&#11088;</div>
-          <div class="feature-info">
-            <h3 data-i18n="home_skills_title">Skill Endorser</h3>
-            <p data-i18n="home_skills_desc">Endorse a connection’s skills in one click</p>
-          </div>
-          <span class="feature-arrow">&rarr;</span>
-        </div>
-        <div class="feature-card feature-card--disabled">
-          <div class="feature-icon">&#128284;</div>
-          <div class="feature-info">
-            <h3 data-i18n="home_coming_soon">Coming soon...</h3>
-          </div>
-        </div>
-      </div>
-      <div class="language-switcher">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="pt-BR">PT-BR</button>
-      </div>
-    </section>
-
-    <!-- State: Not on skills page -->
-    <section id="not-skills-page" class="state-panel hidden">
-      <div class="message-box">
-        <div class="icon-large">&#128279;</div>
-        <p data-i18n="nav_skills_page">Navigate to the <strong>Skills</strong> page of a LinkedIn profile.</p>
-        <p class="hint" data-i18n="nav_skills_hint">linkedin.com/in/name/details/skills/</p>
-      </div>
-    </section>
-
-    <!-- State: Loading -->
-    <section id="loading" class="state-panel hidden">
-      <div class="message-box">
-        <div class="spinner"></div>
-        <p id="loading-text" data-i18n="loading">Loading skills...</p>
-      </div>
-    </section>
-
-    <!-- State: Error -->
-    <section id="error-panel" class="state-panel hidden">
-      <div class="message-box error">
-        <div class="icon-large">&#9888;</div>
-        <p id="error-message">Something went wrong.</p>
-        <button id="btn-retry" class="btn btn-secondary" data-i18n="retry">Retry</button>
-      </div>
-    </section>
-
-    <!-- State: Skills loaded -->
-    <section id="skills-panel" class="state-panel hidden">
-      <div id="profile-info">
-        <h2 id="profile-name">--</h2>
-        <p id="skills-summary">--</p>
-      </div>
-
-      <!-- Notice box for own profile or non-connection -->
-      <div id="notice-box" class="notice-box hidden"></div>
-
-      <div id="actions-bar">
-        <button id="btn-endorse-all" class="btn btn-primary">
-          Endorse All
-        </button>
-        <button id="btn-ai-advisor" class="btn btn-icon btn-ai" title="AI Skills Advisor">
-          &#9733;
-        </button>
-        <button id="btn-scroll" class="btn btn-secondary btn-scroll" data-i18n="scroll_down">
-          &#8595; Scroll Down
-        </button>
-        <button id="btn-refresh" class="btn btn-icon" title="Refresh">
-          &#x21bb;
-        </button>
-      </div>
-
-      <!-- Progress bar (hidden until endorsing) -->
-      <div id="progress-section" class="hidden">
-        <div class="progress-bar">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-        <p id="progress-text">...</p>
-        <button id="btn-abort" class="btn btn-danger btn-small" data-i18n="stop">Stop</button>
-      </div>
-
-      <ul id="skills-list">
-        <!-- Dynamically populated -->
-      </ul>
-    </section>
-
-    <!-- State: AI Advisor results -->
-    <section id="ai-panel" class="state-panel hidden">
-      <!-- AI Loading -->
-      <div id="ai-loading" class="message-box">
-        <div class="spinner"></div>
-        <p data-i18n="ai_loading">Analyzing profile with AI...</p>
-        <p class="hint" data-i18n="ai_loading_hint">This may take a few seconds</p>
-      </div>
-
-      <!-- AI Results -->
-      <div id="ai-results" class="hidden">
-        <div class="ai-section">
-          <h3 data-i18n="ai_profile_summary">Profile Summary</h3>
-          <div id="ai-profile-summary" class="ai-summary-card"></div>
-        </div>
-
-        <div class="ai-section">
-          <h3 data-i18n="ai_strengths">Strengths</h3>
-          <ul id="ai-strengths" class="ai-list ai-list--success"></ul>
-        </div>
-
-        <div class="ai-section">
-          <h3 data-i18n="ai_improvements">To Improve</h3>
-          <ul id="ai-improvements" class="ai-list ai-list--warning"></ul>
-        </div>
-
-        <div class="ai-section">
-          <h3 data-i18n="ai_recommended_skills">Recommended Skills</h3>
-          <div id="ai-skills-list" class="ai-skills-list"></div>
-        </div>
-
-        <div class="ai-section">
-          <h3 data-i18n="ai_observations">Observations</h3>
-          <ul id="ai-observations" class="ai-list"></ul>
-        </div>
-      </div>
-
-      <!-- AI Error -->
-      <div id="ai-error" class="message-box error hidden">
-        <div class="icon-large">&#9888;</div>
-        <p id="ai-error-message"></p>
-        <button id="btn-ai-retry" class="btn btn-secondary" data-i18n="retry">Retry</button>
-      </div>
-    </section>
-
-    <!-- Settings Panel -->
-    <section id="settings-panel" class="state-panel hidden">
-      <div class="settings-group">
-        <label data-i18n="settings_api_key">Groq API Key</label>
-        <input type="password" id="input-api-key" placeholder="gsk_...">
-        <p class="settings-hint">
-          <a href="https://console.groq.com/keys" target="_blank" data-i18n="settings_get_key">Get free key at console.groq.com</a>
-        </p>
-      </div>
-      <div class="settings-actions">
-        <button id="btn-save-settings" class="btn btn-primary" data-i18n="settings_save">Save</button>
-        <span id="settings-status" class="settings-status hidden"></span>
-      </div>
-    </section>
-  </div>
-
-  <script src="../storage/storage-manager.js"></script>
-  <script src="popup.js"></script>
-</body>
+    <div id="profile-chip" hidden></div>
+    <nav id="tabs" role="tablist" hidden></nav>
+    <div id="partial" class="notice" hidden></div>
+    <main id="content">
+      <div id="global"></div>
+      <div id="panels" hidden></div>
+    </main>
+    <div id="toasts" class="toast-region" role="status" aria-live="polite"></div>
+    <script src="../lib/text.js"></script>
+    <script src="../lib/terms.js"></script>
+    <script src="../lib/profile.js"></script>
+    <script src="../lib/score.js"></script>
+    <script src="../lib/keywords.js"></script>
+    <script src="../lib/jobmatch.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="../ui/i18n.js"></script>
+    <script src="../ui/icons.js"></script>
+    <script src="../ui/ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
 </html>

@@ -134,6 +134,11 @@ Popup 400 × up to 600 px. Header with logo, profile chip and settings. Tabs: Ov
 | 4 | F7 + F8 | report printed to PDF; endorse demo recorded |
 | 5 | README, GIFs, store assets, PRIVACY update | release 2.0.0 tagged |
 
+## 6.1 Store checklist (lot 5)
+
+- Chrome Web Store: single purpose "LinkedIn profile optimizer"; justify each host permission (AI providers are called only with the user's own key); privacy policy URL = PRIVACY.md; screenshots 1280×800 from the demo harness.
+- Firefox Add-ons: `web-ext lint` passes with 0 errors. Before submitting, declare `browser_specific_settings.gecko.data_collection_permissions` (profile text goes to the AI provider the user configures; decide between `optional` + runtime consent or `required`). Validation notes: `background.service_worker` warning is expected (Chromium key).
+
 ## 7. Risks
 
 | Risk | Mitigation |

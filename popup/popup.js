@@ -1,776 +1,1166 @@
-// popup/popup.js - LinkSuite popup logic with i18n, home screen, AI advisor, and settings
+// popup/popup.js - Local profile tools, optional AI and live skill endorsements.
 (function () {
-  // ===== i18n System =====
-  var STRINGS = {
-    en: {
-      home_skills_title: 'Skill Endorser',
-      home_skills_desc: 'Endorse a connection’s skills in one click',
-      home_coming_soon: 'Coming soon...',
-      nav_skills_page: 'Navigate to the <strong>Skills</strong> page of a LinkedIn profile.',
-      nav_skills_hint: 'linkedin.com/in/name/details/skills/',
-      loading: 'Loading skills...',
-      error_default: 'Something went wrong.',
-      retry: 'Retry',
-      no_skills: 'No skills found. Make sure you are on the skills page.',
-      own_profile: 'This is your profile. You cannot endorse your own skills.',
-      not_connection: 'You need to be a 1st-degree connection to endorse this profile\'s skills.',
-      skills_summary: '{total} skills | {endorsed} endorsed | {remaining} remaining',
-      skills_listed: '{total} skills listed',
-      endorse_all: 'Endorse All ({count})',
-      all_endorsed: 'All Endorsed!',
-      endorsed_btn: 'Endorsed',
-      endorse_btn: 'Endorse',
-      endorsing_progress: 'Endorsing {current} / {total}: {name}',
-      stop: 'Stop',
-      scroll_down: 'Scroll Down',
-      scrolling: 'Scrolling...',
-      unknown_profile: 'Unknown Profile',
-      prio_ALTA: 'HIGH',
-      prio_MEDIA: 'MEDIUM',
-      prio_BAIXA: 'LOW',
-      // AI Advisor
-      ai_advisor: 'AI Advisor',
-      ai_loading: 'Analyzing profile with AI...',
-      ai_loading_hint: 'This may take a few seconds',
-      ai_error_generic: 'Failed to analyze. Please try again.',
-      ai_error_no_key: 'Please configure your Groq API key in settings first.',
-      ai_error_invalid_key: 'Invalid API key. Check your Groq key in settings.',
-      ai_error_rate_limit: 'Rate limit reached. Please wait a minute and try again.',
-      ai_error_parse: 'Failed to parse AI response. Please try again.',
-      ai_recommended_skills: 'Recommended Skills',
-      ai_profile_summary: 'Profile Summary',
-      ai_strengths: 'Strengths',
-      ai_improvements: 'To Improve',
-      ai_observations: 'Observations',
-      ai_area: 'Area',
-      ai_seniority: 'Seniority',
-      ai_focus: 'Focus',
-      ai_no_data: 'No data available',
-      // Settings
-      settings_title: 'Settings',
-      settings_api_key: 'Groq API Key',
-      settings_get_key: 'Get free key at console.groq.com',
-      settings_save: 'Save',
-      settings_saved: 'Saved!',
-    },
-    'pt-BR': {
-      home_skills_title: 'Recomendar competências',
-      home_skills_desc: 'Recomende as competências de uma conexão com um clique',
-      home_coming_soon: 'Em breve...',
-      nav_skills_page: 'Navegue para a página de <strong>Competências</strong> de um perfil do LinkedIn.',
-      nav_skills_hint: 'linkedin.com/in/nome/details/skills/',
-      loading: 'Carregando competências...',
-      error_default: 'Algo deu errado.',
-      retry: 'Tentar novamente',
-      no_skills: 'Nenhuma competência encontrada. Verifique se está na página de competências.',
-      own_profile: 'Este é o seu perfil. Você não pode recomendar suas próprias competências.',
-      not_connection: 'Você precisa ser uma conexão de 1º grau para recomendar competências deste perfil.',
-      skills_summary: '{total} competências | {endorsed} recomendadas | {remaining} pendentes',
-      skills_listed: '{total} competências listadas',
-      endorse_all: 'Recomendar Todas ({count})',
-      all_endorsed: 'Todas Recomendadas!',
-      endorsed_btn: 'Recomendada',
-      endorse_btn: 'Recomendar',
-      endorsing_progress: 'Recomendando {current} / {total}: {name}',
-      stop: 'Parar',
-      scroll_down: 'Carregar Mais',
-      scrolling: 'Carregando...',
-      unknown_profile: 'Perfil Desconhecido',
-      // AI Advisor
-      ai_advisor: 'Consultor IA',
-      ai_loading: 'Analisando perfil com IA...',
-      ai_loading_hint: 'Isso pode levar alguns segundos',
-      ai_error_generic: 'Falha na análise. Tente novamente.',
-      ai_error_no_key: 'Configure sua Groq API key nas configurações primeiro.',
-      ai_error_invalid_key: 'API key inválida. Verifique sua key do Groq nas configurações.',
-      ai_error_rate_limit: 'Limite de requisições atingido. Aguarde um minuto e tente novamente.',
-      ai_error_parse: 'Falha ao processar resposta da IA. Tente novamente.',
-      ai_recommended_skills: 'Skills Recomendadas',
-      ai_profile_summary: 'Resumo do Perfil',
-      ai_strengths: 'Pontos Fortes',
-      ai_improvements: 'A Melhorar',
-      ai_observations: 'Observações',
-      ai_area: 'Área',
-      ai_seniority: 'Senioridade',
-      ai_focus: 'Foco',
-      ai_no_data: 'Sem dados disponíveis',
-      // Settings
-      settings_title: 'Configurações',
-      settings_api_key: 'Groq API Key',
-      settings_get_key: 'Obter key gratuita em console.groq.com',
-      settings_save: 'Salvar',
-      settings_saved: 'Salvo!',
-    },
+  'use strict';
+  var LS = window.LinkSuite,
+    U = LS.ui,
+    el = U.el,
+    t = LS.i18n.t;
+  var $ = function (id) {
+    return document.getElementById(id);
   };
+  var state = {
+    tab: null,
+    context: null,
+    profile: null,
+    settings: null,
+    selected: 'overview',
+    score: null,
+    keywords: null,
+    job: null,
+    skills: null,
+    quota: null,
+    running: false,
+    single: false,
+    progress: null,
+    providers: [],
+    version: 0,
+    ai: {},
+    highlightVersion: 0,
+  };
+  var save = U.saver();
+  var tabs = ['overview', 'keywords', 'job', 'ai', 'endorse'];
+  var tabIcons = ['gauge', 'key', 'briefcase', 'sparkles', 'users'];
+  var requestVersion = 0;
+  var restoringAI = Promise.resolve();
 
-  var currentLang = 'en';
-  var versionEl = document.getElementById('app-version');
-  if (versionEl) versionEl.textContent = 'v' + chrome.runtime.getManifest().version;
-
-  /**
-   * Get translated string with interpolation.
-   */
-  function t(key, params) {
-    var str = (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.en[key] || key;
-    if (params) {
-      Object.keys(params).forEach(function (k) {
-        str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), params[k]);
+  function fail(error) {
+    U.toast(U.errorText(error), 'error');
+  }
+  async function flush() {
+    await save.flush();
+  }
+  async function openOptions() {
+    try {
+      await flush();
+      await chrome.runtime.openOptionsPage();
+    } catch (e) {
+      fail(e);
+    }
+  }
+  function iconButton(key, icon, handler) {
+    var node = U.button('', icon, handler, 'icon-button');
+    node.setAttribute('aria-label', t(key));
+    node.title = t(key);
+    return node;
+  }
+  function setGlobal(node) {
+    $('global').replaceChildren(node);
+    $('global').hidden = false;
+    $('panels').hidden = true;
+    $('tabs').hidden = true;
+    $('profile-chip').hidden = true;
+    $('partial').hidden = true;
+  }
+  function showReload() {
+    setGlobal(
+      U.empty(
+        'refresh',
+        t('reload'),
+        t('reloadHint'),
+        U.button(
+          t('reloadButton'),
+          'refresh',
+          async function () {
+            try {
+              await flush();
+              await chrome.tabs.reload(state.tab.id);
+              window.close();
+            } catch (e) {
+              fail(e);
+            }
+          },
+          'primary',
+        ),
+      ),
+    );
+  }
+  /** Missing content scripts get a dedicated reload action, never a silent failure. */
+  async function content(type, data) {
+    try {
+      var response = await chrome.tabs.sendMessage(state.tab.id, { type: type, data: data || {} });
+      if (!response) throw new Error('missing');
+      return response;
+    } catch (_) {
+      showReload();
+      throw { code: 'network' };
+    }
+  }
+  async function openSkills() {
+    try {
+      await flush();
+      await chrome.tabs.update(state.tab.id, {
+        url: 'https://www.linkedin.com/in/' + encodeURIComponent(state.context.slug) + '/details/skills/',
       });
-    }
-    return str;
-  }
-
-  /**
-   * Apply current language to all data-i18n elements.
-   */
-  function applyLanguage() {
-    var elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      var translated = t(key);
-      if (translated.indexOf('<') !== -1) {
-        el.innerHTML = translated;
-      } else {
-        el.textContent = translated;
-      }
-    });
-
-    document.querySelectorAll('.lang-btn').forEach(function (btn) {
-      btn.classList.toggle('active', btn.dataset.lang === currentLang);
-    });
-  }
-
-  /**
-   * Set language and persist.
-   */
-  function setLanguage(lang) {
-    currentLang = lang;
-    StorageManager.setLanguage(lang);
-    applyLanguage();
-  }
-
-  /**
-   * Load saved language preference.
-   */
-  function loadLanguage() {
-    return StorageManager.getLanguage().then(function (lang) {
-      currentLang = lang || 'en';
-      applyLanguage();
-    });
-  }
-
-  // ===== DOM Helpers =====
-  function $(id) { return document.getElementById(id); }
-
-  var panels = {
-    home: $('home-screen'),
-    notSkillsPage: $('not-skills-page'),
-    loading: $('loading'),
-    error: $('error-panel'),
-    skills: $('skills-panel'),
-    ai: $('ai-panel'),
-    settings: $('settings-panel'),
-  };
-
-  // Track previous panel for back navigation
-  var previousPanel = 'home';
-
-  /**
-   * Show a specific panel, hiding all others.
-   */
-  function showPanel(name) {
-    Object.keys(panels).forEach(function (key) {
-      panels[key].classList.add('hidden');
-    });
-    if (panels[name]) panels[name].classList.remove('hidden');
-
-    // Show back button when not on home
-    var backBtn = $('btn-back');
-    var settingsBtn = $('btn-settings');
-    if (name === 'home') {
-      backBtn.classList.add('hidden');
-      settingsBtn.classList.remove('hidden');
-    } else {
-      backBtn.classList.remove('hidden');
-      settingsBtn.classList.add('hidden');
+      window.close();
+    } catch (e) {
+      fail(e);
     }
   }
-
-  /**
-   * Show error panel with a message.
-   */
-  function showError(msg) {
-    showPanel('error');
-    $('error-message').textContent = msg;
+  function selectTab(name) {
+    state.selected = name;
+    tabs.forEach(function (key) {
+      $('tab-' + key).setAttribute('aria-selected', String(key === name));
+      $('tab-' + key).tabIndex = key === name ? 0 : -1;
+      $('panel-' + key).hidden = key !== name;
+    });
+    $('content').scrollTop = 0;
   }
-
-  // ===== Home Screen =====
-  function showHome() {
-    previousPanel = 'home';
-    showPanel('home');
+  function setupShell() {
+    $('brand').prepend(LS.iconNode('logo', 28));
+    $('header-actions').append(
+      iconButton('refresh', 'refresh', function () {
+        readProfile(true);
+      }),
+      iconButton('settings', 'settings', openOptions),
+    );
+    $('tabs').setAttribute('aria-label', 'LinkSuite');
+    tabs.forEach(function (key, index) {
+      var button = U.button(t('tab.' + key), tabIcons[index], function () {
+        selectTab(key);
+      });
+      button.id = 'tab-' + key;
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', 'panel-' + key);
+      button.addEventListener('keydown', function (event) {
+        var next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectTab(tabs[next]);
+        $('tab-' + tabs[next]).focus();
+      });
+      $('tabs').append(button);
+      $('panels').append(
+        el('section', {
+          id: 'panel-' + key,
+          role: 'tabpanel',
+          'aria-labelledby': 'tab-' + key,
+          tabindex: '0',
+        }),
+      );
+    });
+    setupKeywords();
+    setupJob();
+    setupAI();
   }
-
-  /**
-   * Navigate to a feature.
-   */
-  function openFeature(featureName) {
-    if (featureName === 'skills-recommender') {
-      initSkillsRecommender();
-    }
-  }
-
-  // ===== Skills Recommender Feature =====
-  function initSkillsRecommender() {
-    previousPanel = 'skills';
-    showPanel('loading');
-
-    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      var tab = tabs[0];
-
-      if (!tab || !tab.url || !/linkedin\.com\/in\//.test(tab.url)) {
-        showPanel('notSkillsPage');
+  async function initialize() {
+    try {
+      state.settings = await LS.settings.load();
+      var lang = LS.settings.resolveLang(state.settings, navigator.language);
+      LS.i18n.setLanguage(lang);
+      document.documentElement.lang = lang;
+      U.applyTheme(state.settings.theme);
+      setupShell();
+      setGlobal(U.skeleton());
+      var active = await chrome.tabs.query({ active: true, currentWindow: true });
+      state.tab = active[0];
+      var url = state.tab && state.tab.url ? new URL(state.tab.url) : null;
+      if (!url || url.hostname !== 'www.linkedin.com' || !LS.profile.slugFromUrl(url.href)) {
+        setGlobal(
+          U.empty(
+            'user',
+            t('openProfile'),
+            t('openProfileHint'),
+            U.button(
+              t('openLinkedIn'),
+              'external',
+              function () {
+                chrome.tabs.create({ url: 'https://www.linkedin.com/in/me/' }).catch(fail);
+              },
+              'primary',
+            ),
+          ),
+        );
         return;
       }
-
-      chrome.tabs.sendMessage(tab.id, { type: 'linksuite:get-page-status' }, function (response) {
-        if (chrome.runtime.lastError || !response) {
-          showPanel('notSkillsPage');
-          return;
-        }
-
-        if (!response.isSkillsPage) {
-          showPanel('notSkillsPage');
-          return;
-        }
-
-        chrome.tabs.sendMessage(tab.id, { type: 'linksuite:request-skills' });
-        loadSkillsFromStorage();
-      });
-    });
-  }
-
-  /**
-   * Load skills from chrome.storage, with retry.
-   */
-  function loadSkillsFromStorage() {
-    StorageManager.getSkillsData().then(function (data) {
-      if (!data.skills || data.skills.length === 0) {
-        setTimeout(function () {
-          StorageManager.getSkillsData().then(function (retryData) {
-            if (!retryData.skills || retryData.skills.length === 0) {
-              showError(t('no_skills'));
-              return;
-            }
-            renderSkills(retryData);
-          });
-        }, 2500);
-      } else {
-        renderSkills(data);
+      var granted = await chrome.permissions.contains({ origins: ['https://www.linkedin.com/*'] });
+      if (!granted) {
+        setGlobal(
+          U.empty(
+            'lock',
+            t('allow'),
+            t('allowHint'),
+            U.button(
+              t('allowButton'),
+              'shield',
+              async function () {
+                try {
+                  var allowed = await chrome.permissions.request({ origins: ['https://www.linkedin.com/*'] });
+                  if (allowed) await readProfile(false);
+                  else U.toast(t('denied'));
+                } catch (e) {
+                  fail(e);
+                }
+              },
+              'primary',
+            ),
+          ),
+        );
+        return;
       }
-    });
-  }
-
-  // Store current skills data for AI advisor
-  var currentSkillsData = null;
-
-  /**
-   * Render the skills list in the popup.
-   */
-  function renderSkills(data) {
-    previousPanel = 'skills';
-    showPanel('skills');
-
-    // Store for AI advisor use
-    currentSkillsData = data;
-
-    $('profile-name').textContent = data.profileName || t('unknown_profile');
-
-    var total = data.skills.length;
-    var endorsed = data.skills.filter(function (s) { return s.isEndorsed; }).length;
-    var withButton = data.skills.filter(function (s) { return s.hasButton; }).length;
-    var remaining = data.skills.filter(function (s) { return s.hasButton && !s.isEndorsed; }).length;
-
-    var isOwnProfile = data.isOwnProfile || false;
-    var canEndorse = data.canEndorse !== undefined ? data.canEndorse : (withButton > 0);
-
-    // Notice box
-    var noticeBox = $('notice-box');
-    noticeBox.classList.add('hidden');
-    noticeBox.className = 'notice-box hidden';
-
-    if (isOwnProfile) {
-      noticeBox.textContent = t('own_profile');
-      noticeBox.className = 'notice-box notice-info';
-      noticeBox.classList.remove('hidden');
-      $('skills-summary').textContent = t('skills_listed', { total: total });
-    } else if (!canEndorse && total > 0) {
-      noticeBox.textContent = t('not_connection');
-      noticeBox.className = 'notice-box';
-      noticeBox.classList.remove('hidden');
-      $('skills-summary').textContent = t('skills_listed', { total: total });
-    } else {
-      $('skills-summary').textContent = t('skills_summary', {
-        total: total,
-        endorsed: endorsed,
-        remaining: remaining,
-      });
+      await readProfile(false);
+    } catch (e) {
+      setGlobal(
+        U.empty(
+          'circle-alert',
+          t('errorTitle'),
+          U.errorText(e),
+          U.button(
+            t('reloadButton'),
+            'refresh',
+            function () {
+              location.reload();
+            },
+            'primary',
+          ),
+        ),
+      );
     }
-
-    // Actions bar
-    var endorseAllBtn = $('btn-endorse-all');
-
-    if (!canEndorse) {
-      endorseAllBtn.classList.add('hidden');
-    } else {
-      endorseAllBtn.classList.remove('hidden');
-      if (remaining > 0) {
-        endorseAllBtn.disabled = false;
-        endorseAllBtn.textContent = t('endorse_all', { count: remaining });
-      } else {
-        endorseAllBtn.disabled = true;
-        endorseAllBtn.textContent = t('all_endorsed');
+  }
+  function invalidateAI(keys) {
+    (keys || ['analysis', 'rewrite', 'jobRewrite']).forEach(function (key) {
+      state.ai[key] = { token: ((state.ai[key] && state.ai[key].token) || 0) + 1 };
+      renderAIResult(key);
+    });
+    renderAIControls();
+  }
+  async function readProfile(force) {
+    if (!state.tab) return;
+    var version = ++requestVersion;
+    setGlobal(U.skeleton());
+    try {
+      var context = await content('ls:get-context');
+      if (version !== requestVersion) return;
+      state.context = context;
+      state.running = context.endorsing;
+      if (!context.slug) {
+        setGlobal(U.empty('user', t('openProfile'), t('openProfileHint')));
+        return;
       }
+      var response = await content('ls:get-profile', { force: !!force });
+      if (version !== requestVersion) return;
+      if (!response.profile) {
+        setGlobal(
+          U.empty(
+            'circle-alert',
+            t('errorTitle'),
+            U.errorText(response.error || 'no_profile'),
+            U.button(
+              t('retry'),
+              'refresh',
+              function () {
+                readProfile(true);
+              },
+              'primary',
+            ),
+          ),
+        );
+        return;
+      }
+      state.version++;
+      state.profile = response.profile;
+      state.score = LS.score.scoreProfile(response.profile);
+      state.job = state.settings.lastJob.trim()
+        ? LS.jobmatch.match(state.profile, state.settings.lastJob)
+        : null;
+      invalidateAI();
+      restoreAI();
+      $('global').hidden = true;
+      $('panels').hidden = false;
+      $('tabs').hidden = false;
+      $('profile-chip').hidden = false;
+      var name = state.profile.name || state.profile.slug;
+      $('profile-chip').replaceChildren(
+        el('span', {
+          class: 'avatar',
+          text: name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(function (part) {
+              return part[0];
+            })
+            .join(''),
+        }),
+        el('span', { class: 'identity', title: name + ' · ' + state.profile.headline }, [
+          el('strong', { text: name }),
+          ' · ' + state.profile.headline,
+        ]),
+      );
+      $('partial').hidden = !response.partial;
+      $('partial').replaceChildren(
+        el('span', { text: t('partial') }),
+        ' ',
+        U.button(
+          t('retry'),
+          null,
+          function () {
+            readProfile(true);
+          },
+          'link',
+        ),
+      );
+      renderOverview();
+      renderKeywords();
+      renderJob();
+      renderEndorse();
+      selectTab(state.selected);
+      U.request('ls:ai-providers')
+        .then(function (r) {
+          state.providers = r.providers;
+          renderAIControls();
+        })
+        .catch(fail);
+      refreshQuota().catch(fail);
+      if (context.isSkillsPage) {
+        state.skills = null;
+        renderEndorse();
+        await content('linksuite:request-skills');
+        await loadSkillsFromStorage();
+      }
+    } catch (e) {
+      if (version === requestVersion) fail(e);
     }
-
-    // Render skills list
-    var list = $('skills-list');
-    list.innerHTML = '';
-
-    data.skills.forEach(function (skill) {
-      var li = document.createElement('li');
-      li.className = 'skill-item';
-      li.dataset.skillId = skill.id;
-
-      var nameSpan = document.createElement('span');
-      nameSpan.className = 'skill-name';
-      nameSpan.textContent = skill.name;
-      nameSpan.title = skill.name;
-
-      var countSpan = document.createElement('span');
-      countSpan.className = 'skill-count';
-      countSpan.textContent = skill.endorsementCount > 0 ? skill.endorsementCount : '';
-
-      li.appendChild(nameSpan);
-      li.appendChild(countSpan);
-
-      if (canEndorse && skill.hasButton) {
-        var btn = document.createElement('button');
-        btn.dataset.skillId = skill.id;
-
-        if (skill.isEndorsed) {
-          btn.className = 'btn-endorse btn-endorsed';
-          btn.textContent = t('endorsed_btn');
-          btn.disabled = true;
-          li.className += ' skill-item--endorsed';
-        } else {
-          btn.className = 'btn-endorse btn-to-endorse';
-          btn.textContent = t('endorse_btn');
-          btn.addEventListener('click', function () {
-            endorseSingle(skill.id, btn);
-          });
-        }
-
-        li.appendChild(btn);
+  }
+  function renderOverview() {
+    var s = state.score;
+    var colors = {
+      allstar: 'var(--success)',
+      strong: 'var(--primary)',
+      good: 'var(--warning)',
+      weak: 'var(--danger)',
+    };
+    var ring = el('div', {
+      class: 'score-ring',
+      role: 'img',
+      'aria-label': t('score') + ': ' + s.score + '/100',
+    });
+    ring.style.color = colors[s.grade];
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 108 108');
+    svg.setAttribute('aria-hidden', 'true');
+    ['track', 'value'].forEach(function (cls) {
+      var c = document.createElementNS(svg.namespaceURI, 'circle');
+      c.setAttribute('cx', '54');
+      c.setAttribute('cy', '54');
+      c.setAttribute('r', '48');
+      c.setAttribute('class', cls);
+      if (cls === 'value') c.setAttribute('stroke-dasharray', (s.score / 100) * 302 + ' 302');
+      svg.append(c);
+    });
+    ring.append(svg, el('strong', { text: s.score }));
+    var next = s.score < 55 ? 'good' : s.score < 75 ? 'strong' : 'allstar';
+    var target = s.score < 55 ? 55 : s.score < 75 ? 75 : 90;
+    var max = s.checks
+      .filter(function (c) {
+        return c.status !== 'unknown';
+      })
+      .reduce(function (sum, c) {
+        return sum + c.weight;
+      }, 0);
+    var points = s.checks.reduce(function (sum, c) {
+        return sum + c.points;
+      }, 0),
+      fixes = 0;
+    s.checks.forEach(function (c) {
+      if (max && (points / max) * 100 < target && (c.status === 'missing' || c.status === 'improve')) {
+        points += c.weight - c.points;
+        fixes++;
       }
-
-      list.appendChild(li);
     });
+    var panel = $('panel-overview');
+    panel.replaceChildren(
+      U.title('score'),
+      el('div', { class: 'card score-card' }, [
+        ring,
+        el('div', { class: 'score-copy' }, [
+          el('h3', { text: t('grade.' + s.grade) }),
+          el('p', {
+            text: s.score >= 90 ? t('completeScore') : t('fixes', { n: fixes, grade: t('grade.' + next) }),
+          }),
+        ]),
+      ]),
+      el('h3', { text: t('checklist') }),
+      U.checklist(s),
+    );
+    if (state.profile.skillsTotal > state.profile.skills.length)
+      panel.append(
+        el('div', { class: 'notice stack' }, [
+          t('readSkills', { n: state.profile.skills.length, total: state.profile.skillsTotal }),
+          U.button(t('readAll'), 'external', openSkills, 'link'),
+        ]),
+      );
+    panel.append(U.button(t('export'), 'download', exportReport));
   }
-
-  /**
-   * Endorse a single skill.
-   */
-  function endorseSingle(skillId, btnElement) {
-    btnElement.disabled = true;
-    btnElement.textContent = '...';
-
-    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      chrome.tabs.sendMessage(tabs[0].id, {
-        type: 'linksuite:endorse-skill',
-        data: { skillId: skillId },
-      }, function (response) {
-        if (response && response.success) {
-          btnElement.className = 'btn-endorse btn-endorsed';
-          btnElement.textContent = t('endorsed_btn');
-          setTimeout(loadSkillsFromStorage, 1000);
-        } else {
-          btnElement.disabled = false;
-          btnElement.textContent = t('endorse_btn');
-        }
+  async function exportReport() {
+    try {
+      await flush();
+      await restoringAI;
+      var rewrites = ['rewrite', 'jobRewrite']
+        .map(function (key) {
+          var entry = state.ai[key];
+          return entry && entry.response
+            ? Object.assign({ context: key === 'jobRewrite' ? 'job' : 'general' }, entry.response)
+            : null;
+        })
+        .filter(Boolean)
+        .sort(function (a, b) {
+          return a.at - b.at;
+        });
+      await chrome.storage.local.set({
+        ls_report: {
+          profile: state.profile,
+          score: state.score,
+          keywords: state.keywords,
+          job: state.job,
+          ai: (state.ai.analysis && state.ai.analysis.response) || null,
+          rewrites: rewrites,
+          lang: document.documentElement.lang,
+          createdAt: Date.now(),
+        },
       });
-    });
+      await chrome.tabs.create({ url: chrome.runtime.getURL('report/report.html') });
+    } catch (e) {
+      fail(e);
+    }
   }
 
-  /**
-   * Endorse all unendorsed skills.
-   */
-  function endorseAll() {
-    $('progress-section').classList.remove('hidden');
-    $('btn-endorse-all').disabled = true;
-
-    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      chrome.tabs.sendMessage(tabs[0].id, { type: 'linksuite:endorse-all' });
+  // ---------- Keywords: stable input; only chips and results are replaced ----------
+  function setupKeywords() {
+    var input = el('input', { id: 'keyword-input', placeholder: t('keywordInput'), autocomplete: 'off' });
+    function commit(value) {
+      addKeywords(value);
+      input.value = '';
+    }
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ',') {
+        event.preventDefault();
+        commit(input.value);
+      }
     });
+    input.addEventListener('paste', function (event) {
+      var text = event.clipboardData.getData('text');
+      if (/[,;\n]/.test(text)) {
+        event.preventDefault();
+        commit(input.value + text);
+      }
+    });
+    input.addEventListener('blur', function () {
+      if (input.value.trim()) commit(input.value);
+    });
+    $('panel-keywords').append(
+      U.title('keywords'),
+      el('div', { class: 'stack' }, [
+        el('label', { for: 'keyword-input', text: t('keywordInput') }),
+        input,
+        el('small', { text: t('keywordHint') }),
+        el('div', { id: 'keyword-chips', class: 'chips' }),
+      ]),
+      el('div', { id: 'keyword-suggestions', class: 'stack' }),
+      el('div', { id: 'keyword-results', class: 'keyword-results' }),
+      el('div', { id: 'highlight-controls', class: 'stack' }),
+    );
   }
-
-  // ===== AI Advisor Feature =====
-
-  /**
-   * Start AI analysis for the current profile.
-   */
-  function startAIAnalysis() {
-    if (!currentSkillsData || !currentSkillsData.skills || currentSkillsData.skills.length === 0) {
-      showAIError(t('ai_error_generic'));
+  function addKeywords(value) {
+    state.settings.keywords = LS.keywords.parseInput(
+      state.settings.keywords.concat(LS.keywords.parseInput(value)).join(','),
+    );
+    save.save({ keywords: state.settings.keywords });
+    renderKeywords();
+    if (state.context && state.context.highlightActive) updateHighlight(true);
+  }
+  function renderKeywords() {
+    if (!state.profile) return;
+    var words = state.settings.keywords;
+    state.keywords = LS.keywords.analyze(state.profile, words);
+    $('keyword-chips').replaceChildren.apply(
+      $('keyword-chips'),
+      words.map(function (word) {
+        var remove = iconButton('remove', 'x', function () {
+          state.settings.keywords = words.filter(function (w) {
+            return w !== word;
+          });
+          save.save({ keywords: state.settings.keywords });
+          renderKeywords();
+          $('keyword-input').focus();
+          if (state.context.highlightActive) updateHighlight(true);
+        });
+        remove.setAttribute('aria-label', t('remove', { name: word }));
+        remove.title = t('remove', { name: word });
+        return el('span', { class: 'chip' }, [word, remove]);
+      }),
+    );
+    var candidates = (
+      state.job
+        ? state.job.missing.map(function (x) {
+            return x.name;
+          })
+        : []
+    ).concat(
+      state.settings.careerGoal.split(/[,;\s]+/).filter(function (x) {
+        return x.length > 2;
+      }),
+      state.profile.skills,
+    );
+    var suggestions = LS.keywords
+      .parseInput(candidates.join(','))
+      .filter(function (word) {
+        return !words.some(function (w) {
+          return w.toLowerCase() === word.toLowerCase();
+        });
+      })
+      .slice(0, 8);
+    $('keyword-suggestions').replaceChildren(
+      el('small', { text: t('suggestions') }),
+      el(
+        'div',
+        { class: 'chips' },
+        suggestions.map(function (word) {
+          return U.button(
+            word,
+            'plus',
+            function () {
+              addKeywords(word);
+            },
+            'small',
+          );
+        }),
+      ),
+    );
+    if (!words.length) {
+      var examples = LS.keywords.parseInput(state.profile.headline.replace(/[|·•]/g, ',')).slice(0, 3);
+      $('keyword-results').replaceChildren(
+        U.empty(
+          'key',
+          t('keywordEmpty'),
+          t('keywordEmptyHint'),
+          el(
+            'div',
+            { class: 'chips' },
+            examples.map(function (word) {
+              return U.button(
+                word,
+                'plus',
+                function () {
+                  addKeywords(word);
+                },
+                'small',
+              );
+            }),
+          ),
+        ),
+      );
+    } else $('keyword-results').replaceChildren(U.keywordMatrix(state.keywords));
+    renderHighlight();
+  }
+  function renderHighlight() {
+    if (!state.context) return;
+    if (!state.context.highlightSupported) {
+      $('highlight-controls').replaceChildren(el('small', { text: t('noHighlight') }));
       return;
     }
-
-    previousPanel = 'skills';
-    showPanel('ai');
-    $('ai-loading').classList.remove('hidden');
-    $('ai-results').classList.add('hidden');
-    $('ai-error').classList.add('hidden');
-
-    chrome.runtime.sendMessage({
-      type: 'linksuite:ai-analyze',
-      data: {
-        pageUrl: currentSkillsData.pageUrl || '',
-        skills: currentSkillsData.skills,
-        profileName: currentSkillsData.profileName || '',
-        lang: currentLang,
+    var button = U.button(
+      t(state.context.highlightActive ? 'clearHighlight' : 'highlight'),
+      'highlighter',
+      function () {
+        updateHighlight(!state.context.highlightActive);
       },
-    }, function (response) {
-      if (chrome.runtime.lastError) {
-        showAIError(t('ai_error_generic'));
-        return;
-      }
+    );
+    button.disabled = !state.settings.keywords.length && !state.context.highlightActive;
+    button.setAttribute('aria-pressed', String(state.context.highlightActive));
+    $('highlight-controls').replaceChildren(button);
+    if (state.highlightCount != null && state.context.highlightActive)
+      $('highlight-controls').append(el('small', { text: t('highlightCount', { n: state.highlightCount }) }));
+  }
+  async function updateHighlight(active) {
+    var version = ++state.highlightVersion;
+    try {
+      var result = await content(active ? 'ls:highlight' : 'ls:clear-highlight', {
+        keywords: state.settings.keywords,
+      });
+      if (version !== state.highlightVersion) return;
+      state.context.highlightActive = active && result.supported;
+      state.highlightCount = result.count;
+      renderHighlight();
+    } catch (e) {
+      fail(e);
+    }
+  }
 
-      if (!response || !response.success) {
-        var errorKey = 'ai_error_generic';
-        if (response && response.error === 'no_key') errorKey = 'ai_error_no_key';
-        if (response && response.error === 'invalid_key') errorKey = 'ai_error_invalid_key';
-        if (response && response.error === 'rate_limit') errorKey = 'ai_error_rate_limit';
-        if (response && response.error === 'parse_error') errorKey = 'ai_error_parse';
-        showAIError(t(errorKey));
-        return;
-      }
-
-      renderAIResults(response.data);
+  // ---------- Job match and optional writing suggestions ----------
+  function setupJob() {
+    var input = el('textarea', {
+      id: 'job-input',
+      rows: '6',
+      placeholder: t('jobInput'),
+      value: state.settings.lastJob,
     });
+    input.addEventListener('input', function () {
+      state.settings.lastJob = input.value;
+      state.job = null;
+      save.save({ lastJob: input.value });
+      invalidateAI(['jobRewrite']);
+      renderJob();
+      renderKeywords();
+    });
+    $('panel-job').append(
+      U.title('job', ['LOCAL', 'AI']),
+      el('label', { for: 'job-input', text: t('jobInput') }),
+      input,
+      el('small', { id: 'job-count' }),
+      el('div', { class: 'actions' }, [
+        U.button(
+          t('compare'),
+          'briefcase',
+          function () {
+            if (!input.value.trim()) return;
+            state.job = LS.jobmatch.match(state.profile, input.value);
+            renderJob();
+            renderKeywords();
+          },
+          'primary',
+        ),
+        U.button(t('clear'), 'x', function () {
+          input.value = '';
+          input.dispatchEvent(new Event('input'));
+        }),
+      ]),
+      el('div', { id: 'job-results', class: 'stack' }),
+      el('div', { class: 'card ai-card stack' }, [
+        el('div', { id: 'job-ai-controls' }),
+        el('div', { id: 'ai-jobRewrite', class: 'ai-results' }),
+      ]),
+    );
   }
-
-  /**
-   * Show AI error state.
-   */
-  function showAIError(message) {
-    $('ai-loading').classList.add('hidden');
-    $('ai-results').classList.add('hidden');
-    $('ai-error').classList.remove('hidden');
-    $('ai-error-message').textContent = message;
+  function renderJob() {
+    $('job-count').textContent = t('characters', { n: state.settings.lastJob.length });
+    var root = $('job-results');
+    root.replaceChildren();
+    if (!state.job) root.append(U.empty('briefcase', t('jobEmpty'), t('jobEmptyHint')));
+    else {
+      var result = state.job;
+      root.append(
+        el('div', { class: 'card stack' }, [
+          el('div', { class: 'row' }, [
+            el('strong', { class: 'job-score grow', text: result.score + '%' }),
+            el('small', { text: t('terms', { n: result.matched.length, total: result.total }) }),
+          ]),
+          el('progress', { max: '100', value: result.score, 'aria-label': t('match') }),
+        ]),
+      );
+      ['missing', 'matched'].forEach(function (group) {
+        var items = result[group].slice().sort(function (a, b) {
+          return Number(b.required) - Number(a.required);
+        });
+        root.append(
+          el('h3', { text: t(group + 'Terms') }),
+          el(
+            'ul',
+            { class: 'list' },
+            items.length
+              ? items.map(function (term) {
+                  var row = el('li', { class: 'row wrap' }, [
+                    el('strong', { class: 'grow', text: term.name }),
+                  ]);
+                  if (term.required) row.append(el('span', { class: 'pill danger', text: t('required') }));
+                  if (term.bonus) row.append(el('span', { class: 'pill', text: t('bonus') }));
+                  if (group === 'missing') {
+                    var button = iconButton('add', 'plus', function () {
+                      addKeywords(term.name);
+                      U.toast(t('saved'));
+                    });
+                    button.setAttribute('aria-label', t('add', { name: term.name }));
+                    row.append(button);
+                  } else
+                    row.append(
+                      el(
+                        'span',
+                        { class: 'chips' },
+                        term.where.map(function (key) {
+                          return el('small', { class: 'pill', text: t('section.' + key) });
+                        }),
+                      ),
+                    );
+                  return row;
+                })
+              : [el('li', { class: 'muted', text: t('noTerms') })],
+          ),
+        );
+      });
+    }
+    renderAIControls();
   }
-
-  /**
-   * Render AI analysis results.
-   */
-  function renderAIResults(data) {
-    $('ai-loading').classList.add('hidden');
-    $('ai-error').classList.add('hidden');
-    $('ai-results').classList.remove('hidden');
-
-    // Profile Summary
-    var summaryDiv = $('ai-profile-summary');
-    summaryDiv.innerHTML = '';
-    if (data.perfil_resumido) {
-      var ps = data.perfil_resumido;
-      summaryDiv.innerHTML =
-        '<div class="ai-summary-row"><span class="ai-label">' + t('ai_area') + ':</span> ' + escapeHtml(ps.area_principal || t('ai_no_data')) + '</div>' +
-        '<div class="ai-summary-row"><span class="ai-label">' + t('ai_seniority') + ':</span> ' + escapeHtml(ps.senioridade_aproximada || t('ai_no_data')) + '</div>' +
-        '<div class="ai-summary-row"><span class="ai-label">' + t('ai_focus') + ':</span> ' + escapeHtml(ps.foco_sugerido || t('ai_no_data')) + '</div>';
-    }
-
-    // Strengths
-    var strengthsList = $('ai-strengths');
-    strengthsList.innerHTML = '';
-    if (data.analise_geral && data.analise_geral.forcas_atual) {
-      data.analise_geral.forcas_atual.forEach(function (item) {
-        var li = document.createElement('li');
-        li.textContent = item;
-        strengthsList.appendChild(li);
-      });
-    }
-
-    // Improvements
-    var improvementsList = $('ai-improvements');
-    improvementsList.innerHTML = '';
-    if (data.analise_geral && data.analise_geral.pontos_a_melhorar) {
-      data.analise_geral.pontos_a_melhorar.forEach(function (item) {
-        var li = document.createElement('li');
-        li.textContent = item;
-        improvementsList.appendChild(li);
-      });
-    }
-
-    // Recommended Skills
-    var skillsContainer = $('ai-skills-list');
-    skillsContainer.innerHTML = '';
-    if (data.skills_recomendadas && data.skills_recomendadas.length > 0) {
-      data.skills_recomendadas.forEach(function (skill) {
-        var card = document.createElement('div');
-        card.className = 'ai-skill-card';
-
-        var header = document.createElement('div');
-        header.className = 'ai-skill-header';
-
-        var name = document.createElement('span');
-        name.className = 'ai-skill-name';
-        name.textContent = skill.nome_da_skill;
-
-        var badges = document.createElement('span');
-        badges.className = 'ai-skill-badges';
-
-        // Priority badge
-        var priorityClass = 'priority-low';
-        if (skill.prioridade === 'ALTA') priorityClass = 'priority-high';
-        else if (skill.prioridade === 'MEDIA') priorityClass = 'priority-medium';
-
-        var priorityBadge = document.createElement('span');
-        priorityBadge.className = 'ai-badge ' + priorityClass;
-        priorityBadge.textContent = currentLang === 'pt-BR' ? skill.prioridade : t('prio_' + skill.prioridade);
-
-        // Type badge
-        var typeBadge = document.createElement('span');
-        typeBadge.className = 'ai-badge ai-badge-type';
-        typeBadge.textContent = formatType(skill.tipo);
-
-        badges.appendChild(priorityBadge);
-        badges.appendChild(typeBadge);
-
-        if (skill.ja_existe_no_perfil) {
-          var existsTag = document.createElement('span');
-          existsTag.className = 'ai-badge ai-badge-exists';
-          existsTag.textContent = currentLang === 'pt-BR' ? 'Já no perfil' : 'Already in profile';
-          badges.appendChild(existsTag);
-        }
-
-        header.appendChild(name);
-        header.appendChild(badges);
-
-        var reason = document.createElement('p');
-        reason.className = 'ai-skill-reason';
-        reason.textContent = skill.motivo_curto;
-
-        card.appendChild(header);
-        card.appendChild(reason);
-        skillsContainer.appendChild(card);
-      });
-    }
-
-    // Observations
-    var obsList = $('ai-observations');
-    obsList.innerHTML = '';
-    if (data.observacoes && data.observacoes.comentarios_sobre_skills_existentes) {
-      data.observacoes.comentarios_sobre_skills_existentes.forEach(function (item) {
-        var li = document.createElement('li');
-        li.textContent = item;
-        obsList.appendChild(li);
-      });
-    }
+  function setupAI() {
+    var goal = el('input', {
+      id: 'career-goal',
+      value: state.settings.careerGoal,
+      placeholder: t('goalPlaceholder'),
+    });
+    goal.addEventListener('input', function () {
+      state.settings.careerGoal = goal.value;
+      save.save({ careerGoal: goal.value });
+      invalidateAI();
+      renderKeywords();
+    });
+    $('panel-ai').append(
+      U.title('ai', ['AI']),
+      el('label', { for: 'career-goal', text: t('careerGoal') }),
+      goal,
+      el('div', { id: 'ai-controls', class: 'stack' }),
+      el('div', { id: 'ai-analysis', class: 'ai-results' }),
+      el('div', { id: 'ai-rewrite', class: 'ai-results' }),
+    );
   }
-
-  /**
-   * Format skill type for display badge.
-   */
-  function formatType(tipo) {
-    var typeMap = {
-      tecnica: 'Tech',
-      ferramenta: 'Tool',
-      soft_skill: 'Soft',
-      idioma: 'Lang',
-      negocio: 'Biz',
-      metodologia: 'Method',
-      outro: 'Other',
+  function configured() {
+    var id = state.settings.ai.provider,
+      provider = state.providers.find(function (p) {
+        return p.id === id;
+      });
+    return !!(provider && (provider.keyOptional || (state.settings.ai.providers[id] || {}).key));
+  }
+  function renderAIControls() {
+    if (!state.settings) return;
+    var ai = $('ai-controls'),
+      job = $('job-ai-controls');
+    if (!configured()) {
+      ai.replaceChildren(
+        U.empty(
+          'sparkles',
+          t('aiWelcome'),
+          t('aiWelcomeHint'),
+          U.button(t('setupAI'), 'settings', openOptions, 'ai-button'),
+        ),
+        el('small', { text: t('freeProviders') }),
+      );
+      job.replaceChildren(
+        el('p', { text: t('setupHint') }),
+        U.button(t('setupAI'), 'settings', openOptions, 'ai-button'),
+      );
+      return;
+    }
+    var buttons = ['analysis', 'rewrite'].map(function (key) {
+      var b = U.button(
+        t(key === 'analysis' ? 'analyze' : 'rewrite'),
+        'sparkles',
+        function () {
+          runAI(key, false);
+        },
+        'ai-button',
+      );
+      b.disabled = !!(state.ai[key] && state.ai[key].loading);
+      return b;
+    });
+    ai.replaceChildren(el('div', { class: 'actions' }, buttons));
+    var jobButton = U.button(
+      t('jobRewrite'),
+      'sparkles',
+      function () {
+        runAI('jobRewrite', false);
+      },
+      'ai-button',
+    );
+    jobButton.disabled =
+      !state.settings.lastJob.trim() || !!(state.ai.jobRewrite && state.ai.jobRewrite.loading);
+    job.replaceChildren(jobButton);
+  }
+  function restoreAI() {
+    var keys = ['analysis', 'rewrite'];
+    if (state.settings.lastJob.trim()) keys.push('jobRewrite');
+    restoringAI = Promise.all(
+      keys.map(function (key) {
+        return runAI(key, false, true);
+      }),
+    );
+  }
+  async function runAI(key, force, cacheOnly) {
+    var token = ((state.ai[key] && state.ai[key].token) || 0) + 1;
+    state.ai[key] = { token: token, loading: !cacheOnly };
+    renderAIResult(key);
+    renderAIControls();
+    var profileVersion = state.version;
+    var data = {
+      profile: state.profile,
+      goal: state.settings.careerGoal,
+      lang: document.documentElement.lang,
+      force: !!force,
+      cacheOnly: !!cacheOnly,
     };
-    return typeMap[tipo] || tipo || '';
-  }
-
-  /**
-   * Escape HTML to prevent XSS from AI-generated content.
-   */
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  // ===== Settings =====
-
-  /**
-   * Show settings panel and load current key.
-   */
-  function showSettings() {
-    showPanel('settings');
-
-    StorageManager.getApiKey().then(function (key) {
-      $('input-api-key').value = key || '';
-    });
-
-    $('settings-status').classList.add('hidden');
-  }
-
-  /**
-   * Save settings (API key).
-   */
-  function saveSettings() {
-    var key = $('input-api-key').value.trim();
-    StorageManager.setApiKey(key).then(function () {
-      var status = $('settings-status');
-      status.textContent = t('settings_saved');
-      status.classList.remove('hidden');
-      setTimeout(function () {
-        status.classList.add('hidden');
-      }, 2000);
-    });
-  }
-
-  /**
-   * Flip one row to "Endorsed" as soon as the content script confirms it (live progress).
-   */
-  function markRowEndorsed(skillId) {
-    var li = document.querySelector('#skills-list li[data-skill-id="' + CSS.escape(String(skillId)) + '"]');
-    if (!li || li.classList.contains('skill-item--endorsed')) return;
-    var btn = li.querySelector('button');
-    if (btn) {
-      btn.className = 'btn-endorse btn-endorsed';
-      btn.textContent = t('endorsed_btn');
-      btn.disabled = true;
-    }
-    var count = li.querySelector('.skill-count');
-    if (count) count.textContent = (parseInt(count.textContent, 10) || 0) + 1;
-    li.classList.add('skill-item--endorsed');
-    var rows = document.querySelectorAll('#skills-list li');
-    var done = document.querySelectorAll('#skills-list li.skill-item--endorsed').length;
-    var open = document.querySelectorAll('#skills-list li:not(.skill-item--endorsed) .btn-to-endorse').length;
-    $('skills-summary').textContent = t('skills_summary', { total: rows.length, endorsed: done, remaining: open });
-  }
-
-  // ===== Message Listeners =====
-  chrome.runtime.onMessage.addListener(function (message) {
-    if (message.type === 'linksuite:endorsement-progress') {
-      var d = message.data;
-      var pct = Math.round((d.current / d.total) * 100);
-      $('progress-fill').style.width = pct + '%';
-      $('progress-text').textContent = t('endorsing_progress', {
-        current: d.current,
-        total: d.total,
-        name: d.skillName,
+    if (key === 'jobRewrite') {
+      data.job = state.settings.lastJob;
+      data.missing = LS.jobmatch.match(state.profile, data.job).missing.map(function (term) {
+        return term.name;
       });
     }
-
-    if (message.type === 'linksuite:skill-endorsed') {
-      markRowEndorsed(message.data.skillId);
+    try {
+      await flush();
+      var response = await U.request(key === 'analysis' ? 'ls:ai-analyze' : 'ls:ai-rewrite', data);
+      if (state.version !== profileVersion || state.ai[key].token !== token) return;
+      state.ai[key] = { token: token, response: response.result ? response : null };
+    } catch (e) {
+      if (state.version !== profileVersion || state.ai[key].token !== token) return;
+      state.ai[key] = { token: token, error: cacheOnly && e.code === 'no_key' ? null : e };
     }
-
-    if (message.type === 'linksuite:endorsement-complete') {
-      $('progress-section').classList.add('hidden');
-      $('progress-fill').style.width = '0%';
-      setTimeout(loadSkillsFromStorage, 1000);
+    renderAIResult(key);
+    renderAIControls();
+  }
+  function renderAIResult(key) {
+    var root = $('ai-' + key);
+    if (!root) return;
+    root.replaceChildren();
+    var entry = state.ai[key];
+    if (!entry) return;
+    if (entry.loading) {
+      root.append(
+        el('p', {
+          role: 'status',
+          text: t('asking', {
+            provider:
+              (
+                state.providers.find(function (p) {
+                  return p.id === state.settings.ai.provider;
+                }) || {}
+              ).label || t('provider'),
+          }),
+        }),
+        U.skeleton(),
+      );
+      return;
     }
-
-    if (message.type === 'linksuite:skills-data') {
-      renderSkills({
-        profileName: message.data.profileName,
-        skills: message.data.skills,
-        isOwnProfile: message.data.isOwnProfile,
-        canEndorse: message.data.canEndorse,
-      });
+    if (entry.error) {
+      root.append(
+        el('div', { class: 'notice', role: 'status', text: U.errorText(entry.error) }),
+        el('div', { class: 'actions' }, [
+          U.button(t('settings'), 'settings', openOptions),
+          U.button(t('retry'), 'refresh', function () {
+            runAI(key, true);
+          }),
+        ]),
+      );
+      return;
     }
-  });
+    if (!entry.response) return;
+    var r = entry.response;
+    root.append(
+      el('div', { class: 'metadata' }, [
+        U.aiMetadata(r),
+        ' ',
+        U.button(
+          t('refresh'),
+          'refresh',
+          function () {
+            runAI(key, true);
+          },
+          'link',
+        ),
+      ]),
+    );
+    if (key !== 'analysis')
+      root.append(el('h3', { text: t(key === 'jobRewrite' ? 'jobContext' : 'generalContext') }));
+    root.append(key === 'analysis' ? U.analysis(r.result) : U.rewrite(r.result));
+  }
 
-  // ===== Event Handlers =====
-  $('btn-endorse-all').addEventListener('click', endorseAll);
-
-  $('btn-abort').addEventListener('click', function () {
-    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      chrome.tabs.sendMessage(tabs[0].id, { type: 'linksuite:abort-endorse' });
+  // ---------- Endorsements: maintain both the data and the live row ----------
+  async function refreshQuota() {
+    state.quota = await U.request('ls:endorse-quota');
+    renderEndorse();
+    return state.quota;
+  }
+  async function loadSkillsFromStorage() {
+    var stored = await chrome.storage.local.get([
+      'currentSkills',
+      'currentProfile',
+      'isOwnProfile',
+      'canEndorse',
+      'pageUrl',
+    ]);
+    if (!state.context || LS.profile.slugFromUrl(stored.pageUrl) !== state.context.slug || state.skills)
+      return;
+    acceptSkills({
+      skills: stored.currentSkills || [],
+      profileName: stored.currentProfile,
+      isOwnProfile: stored.isOwnProfile,
+      canEndorse: stored.canEndorse,
     });
-    $('progress-section').classList.add('hidden');
-    $('progress-fill').style.width = '0%';
-  });
-
-  $('btn-scroll').addEventListener('click', function () {
-    var btn = $('btn-scroll');
-    btn.disabled = true;
-    btn.textContent = t('scrolling');
-
-    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      chrome.tabs.sendMessage(tabs[0].id, { type: 'linksuite:scroll-skills' }, function () {
-        btn.disabled = false;
-        btn.textContent = t('scroll_down');
-      });
-    });
-  });
-
-  $('btn-refresh').addEventListener('click', function () {
-    initSkillsRecommender();
-  });
-
-  $('btn-retry').addEventListener('click', function () {
-    initSkillsRecommender();
-  });
-
-  $('btn-back').addEventListener('click', function () {
-    if (previousPanel === 'skills' && !panels.skills.classList.contains('hidden')) {
-      // We're on skills panel, go to home
-      showHome();
-    } else if (previousPanel === 'skills') {
-      // We came from skills (AI or settings), go back to skills
-      showPanel('skills');
-    } else {
-      showHome();
-    }
-  });
-
-  // AI Advisor button
-  $('btn-ai-advisor').addEventListener('click', function () {
-    StorageManager.getApiKey().then(function (key) {
-      if (!key) {
-        previousPanel = 'skills';
-        showSettings();
-        return;
+  }
+  function acceptSkills(data) {
+    if (!Array.isArray(data.skills)) return;
+    state.skills = data;
+    if (state.profile) {
+      var before = state.profile.skills.length;
+      LS.profile.mergeSkills(
+        state.profile,
+        data.skills.map(function (skill) {
+          return skill.name;
+        }),
+      );
+      if (state.profile.skills.length !== before) {
+        state.version++;
+        state.score = LS.score.scoreProfile(state.profile);
+        invalidateAI();
+        restoreAI();
+        if (state.job) state.job = LS.jobmatch.match(state.profile, state.settings.lastJob);
+        renderOverview();
+        renderKeywords();
+        renderJob();
       }
-      startAIAnalysis();
+    }
+    renderEndorse();
+  }
+  function remainingSkills() {
+    return state.skills
+      ? state.skills.skills.filter(function (s) {
+          return s.hasButton && !s.isEndorsed;
+        })
+      : [];
+  }
+  function canEndorse() {
+    return (
+      state.skills &&
+      !state.skills.isOwnProfile &&
+      (state.skills.canEndorse !== undefined ? state.skills.canEndorse : remainingSkills().length > 0)
+    );
+  }
+  function summaryText() {
+    var skills = state.skills.skills;
+    return t('skillsSummary', {
+      total: skills.length,
+      endorsed: skills.filter(function (s) {
+        return s.isEndorsed;
+      }).length,
+      remaining: remainingSkills().length,
     });
-  });
-
-  // AI retry button
-  $('btn-ai-retry').addEventListener('click', function () {
-    startAIAnalysis();
-  });
-
-  // Settings button (gear icon in header)
-  $('btn-settings').addEventListener('click', function () {
-    showSettings();
-  });
-
-  // Save settings button
-  $('btn-save-settings').addEventListener('click', saveSettings);
-
-  // Feature card clicks
-  document.querySelectorAll('.feature-card:not(.feature-card--disabled)').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var feature = card.dataset.feature;
-      if (feature) openFeature(feature);
+  }
+  function renderEndorse() {
+    var root = $('panel-endorse');
+    root.replaceChildren(U.title('endorse'));
+    if (!state.context || !state.context.isSkillsPage) {
+      root.append(
+        U.empty(
+          'users',
+          t('endorsements'),
+          t('endorseHint'),
+          U.button(t('openSkills'), 'external', openSkills, 'primary'),
+        ),
+      );
+      return;
+    }
+    var q = state.quota;
+    if (q) root.append(el('small', { text: t('quota', { n: q.today, cap: q.cap }) }));
+    if (!state.skills) root.append(U.skeleton());
+    else {
+      root.append(el('p', { id: 'skills-summary', class: 'muted', text: summaryText() }));
+      if (state.skills.isOwnProfile) root.append(el('div', { class: 'notice', text: t('ownProfile') }));
+      else if (!canEndorse() && remainingSkills().length)
+        root.append(el('div', { class: 'notice', text: t('notConnection') }));
+      var all = U.button(
+        state.running || state.single
+          ? t('endorsing')
+          : !remainingSkills().length
+            ? t('allEndorsed')
+            : t('endorseAll', { n: Math.min(remainingSkills().length, q ? q.remaining : 0) }),
+        'check',
+        endorseAll,
+        'primary',
+      );
+      all.disabled =
+        !q || !q.remaining || !remainingSkills().length || !canEndorse() || state.running || state.single;
+      var scroll = U.button(t('loadAll'), 'arrow-down', async function () {
+        scroll.disabled = true;
+        try {
+          var r = await content('linksuite:scroll-skills');
+          if (!r.success) throw { code: 'error' };
+        } catch (e) {
+          fail(e);
+        } finally {
+          scroll.disabled = false;
+        }
+      });
+      scroll.disabled = state.running || state.single;
+      root.append(el('div', { class: 'actions' }, [all, scroll]));
+      if (q && !q.remaining) root.append(el('div', { class: 'notice', text: t('capReached') }));
+      root.append(el('div', { id: 'endorse-progress', class: 'stack', 'aria-live': 'polite' }));
+      renderProgress();
+      if (!state.skills.skills.length) root.append(el('p', { class: 'muted', text: t('noSkills') }));
+      root.append(
+        el(
+          'ul',
+          { id: 'skills-list', class: 'list' },
+          state.skills.skills.map(function (skill) {
+            var row = el(
+              'li',
+              {
+                class: 'skill-item' + (skill.isEndorsed ? ' skill-item--endorsed' : ''),
+                'data-skill-id': skill.id,
+              },
+              [
+                el('span', { class: 'skill-name', text: skill.name }),
+                el('span', { class: 'skill-count', text: skill.endorsementCount || '' }),
+              ],
+            );
+            if (canEndorse() && skill.hasButton) {
+              var b = U.button(
+                t(skill.isEndorsed ? 'endorsed' : 'endorseOne'),
+                skill.isEndorsed ? 'check' : null,
+                function () {
+                  endorseSingle(skill.id);
+                },
+                'small btn-endorse ' + (skill.isEndorsed ? 'btn-endorsed' : 'btn-to-endorse'),
+              );
+              b.disabled = skill.isEndorsed || state.running || state.single || !q || !q.remaining;
+              row.append(b);
+            }
+            return row;
+          }),
+        ),
+      );
+    }
+    root.append(
+      el('p', { class: 'endorse-note' }, [
+        t('responsible'),
+        ' ',
+        el('a', {
+          href: 'https://github.com/Rahgomes/linksuite#use-it-responsibly',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: t('learnMore'),
+        }),
+      ]),
+    );
+  }
+  function renderProgress() {
+    var root = $('endorse-progress');
+    if (!root) return;
+    root.replaceChildren();
+    if (!state.running) return;
+    var p = state.progress;
+    root.append(
+      el('progress', { max: (p && p.total) || 1, value: (p && p.current) || 0, 'aria-label': t('running') }),
+      el('small', {
+        text: p ? t('progress', { current: p.current, total: p.total, name: p.skillName }) : t('running'),
+      }),
+      U.button(t('stop'), 'square', async function () {
+        try {
+          var r = await content('linksuite:abort-endorse');
+          if (!r.success) throw { code: 'error' };
+        } catch (e) {
+          fail(e);
+        }
+      }),
+    );
+  }
+  function markRowEndorsed(skillId) {
+    if (!state.skills) return;
+    var skill = state.skills.skills.find(function (s) {
+      return String(s.id) === String(skillId);
     });
-  });
+    if (skill && !skill.isEndorsed) {
+      skill.isEndorsed = true;
+      skill.endorsementCount = (skill.endorsementCount || 0) + 1;
+      if (state.quota) {
+        state.quota.today++;
+        state.quota.remaining = Math.max(0, state.quota.cap - state.quota.today);
+      }
+    }
+    renderEndorse();
+  }
 
-  // Language switcher
-  document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setLanguage(btn.dataset.lang);
-    });
+  async function endorseSingle(skillId) {
+    if (state.running || state.single || !canEndorse()) return;
+    state.single = true;
+    renderEndorse();
+    try {
+      var q = await refreshQuota();
+      if (!q.remaining) return;
+      var response = await content('linksuite:endorse-skill', { skillId: skillId });
+      if (!response.success) throw { code: 'error' };
+      markRowEndorsed(skillId);
+      await refreshQuota();
+    } catch (e) {
+      fail(e);
+    } finally {
+      state.single = false;
+      renderEndorse();
+    }
+  }
+  async function endorseAll() {
+    if (state.running || state.single || !canEndorse()) return;
+    state.single = true;
+    renderEndorse();
+    try {
+      var q = await refreshQuota(),
+        n = Math.min(q.remaining, remainingSkills().length);
+      if (!n) return;
+      if (
+        q.confirmBulk &&
+        !(await U.confirmSheet(
+          t('bulkConfirm', {
+            n: n,
+            name: state.skills.profileName || state.profile.name || state.context.slug,
+          }),
+        ))
+      )
+        return;
+      q = await refreshQuota();
+      n = Math.min(q.remaining, remainingSkills().length);
+      if (!n) return;
+      state.running = true;
+      state.progress = null;
+      renderEndorse();
+      var response = await content('linksuite:endorse-all', {
+        limit: n,
+        delayMin: q.delayMin,
+        delayMax: q.delayMax,
+      });
+      if (!response.success) {
+        state.running = false;
+        throw { code: 'error' };
+      }
+    } catch (e) {
+      state.running = false;
+      fail(e);
+    } finally {
+      state.single = false;
+      renderEndorse();
+    }
+  }
+  chrome.runtime.onMessage.addListener(function (message, sender) {
+    if (!state.tab || !sender.tab || sender.tab.id !== state.tab.id || !state.context) return;
+    if (sender.url && LS.profile.slugFromUrl(sender.url) !== state.context.slug) return;
+    var data = message.data || {};
+    if (message.type === 'linksuite:skills-data') acceptSkills(data);
+    if (message.type === 'linksuite:skill-endorsed') markRowEndorsed(data.skillId);
+    if (message.type === 'linksuite:endorsement-progress') {
+      state.running = true;
+      state.progress = data;
+      renderEndorse();
+    }
+    if (message.type === 'linksuite:endorsement-complete') {
+      state.running = false;
+      state.progress = null;
+      renderEndorse();
+      U.toast(
+        t('finished', { endorsed: data.endorsed || 0, failed: data.failed || 0, skipped: data.skipped || 0 }),
+      );
+      // The background records the same event asynchronously; read its final counter afterward.
+      setTimeout(function () {
+        refreshQuota().catch(fail);
+      }, 1000);
+    }
   });
-
-  // ===== Initialize =====
-  loadLanguage().then(function () {
-    showHome();
+  document.addEventListener('focusout', function () {
+    flush().catch(fail);
   });
+  initialize();
 })();

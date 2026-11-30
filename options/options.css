@@ -1,0 +1,152 @@
+/* A calm, readable settings page with persistent field positions. */
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+#brand {
+  gap: 10px;
+  color: var(--primary);
+}
+#brand h1 {
+  color: var(--text);
+}
+.page-header > p {
+  font-size: 14px;
+  color: var(--text-2);
+}
+#options {
+  gap: 20px;
+}
+#options > .card {
+  padding: 24px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-heading .step {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.section-heading h2 {
+  flex: 1;
+  margin: 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.key-row {
+  display: flex;
+  gap: 8px;
+}
+.key-row input {
+  flex: 1;
+  min-width: 0;
+}
+.feature-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.feature-comparison > div {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.feature-comparison p {
+  margin-top: 8px;
+  color: var(--text-2);
+}
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.segmented button {
+  flex: 1;
+  background: transparent;
+  border-color: transparent;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--primary);
+}
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.history-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+}
+.history-row a {
+  overflow-wrap: anywhere;
+}
+#footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.status {
+  font-size: 12px;
+  min-height: 20px;
+  color: var(--text-2);
+}
+@media (max-width: 540px) {
+  body {
+    padding: 20px 12px;
+  }
+  .form-grid,
+  .feature-comparison {
+    grid-template-columns: 1fr;
+  }
+  #options > .card {
+    padding: 16px;
+  }
+  .history-row {
+    grid-template-columns: 1fr auto;
+  }
+  .history-row time {
+    grid-column: 1/-1;
+  }
+  .segmented button {
+    padding: 8px;
+  }
+  .page-header {
+    gap: 8px;
+  }
+}

@@ -141,6 +141,7 @@
         }, function (skill) {
           chrome.runtime.sendMessage({ type: MSG.SKILL_ENDORSED, data: { skillId: skill.id } });
         }).then(function (results) {
+          results.profileName = LINKSUITE.Selectors.getProfileName();
           chrome.runtime.sendMessage({
             type: MSG.ENDORSEMENT_COMPLETE,
             data: results,

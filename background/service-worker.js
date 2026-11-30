@@ -115,8 +115,10 @@ async function runAI(kind, data) {
 
   if (!data.force) {
     var cached = await readCache(key);
-    if (cached) return { result: cached.result, model: cached.model, provider: id, cached: true, at: cached.at };
+    if (cached) return { result: cached.result, model: cached.model, provider: id, providerLabel: PROVIDERS[id].label, cached: true, at: cached.at };
   }
+  // cacheOnly: the popup restores the last answer on open without spending a request.
+  if (data.cacheOnly) return { result: null, provider: id, providerLabel: PROVIDERS[id].label };
 
   var prompt = kind === 'analyze'
     ? analysisPrompt(profile, { lang: lang, goal: goal })
@@ -129,7 +131,7 @@ async function runAI(kind, data) {
   });
   var entry = { result: sanitize(kind, result), model: cfg.model, at: Date.now() };
   await writeCache(key, entry);
-  return { result: entry.result, model: entry.model, provider: id, cached: false, at: entry.at };
+  return { result: entry.result, model: entry.model, provider: id, providerLabel: PROVIDERS[id].label, cached: false, at: entry.at };
 }
 
 /** Keep only the expected shape, as plain strings. The popup renders with textContent, this is a second fence. */
