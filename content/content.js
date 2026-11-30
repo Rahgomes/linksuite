@@ -6,6 +6,8 @@
   /**
    * Initialize or re-initialize when navigating to/from skills page.
    */
+  var lastSkillsData = null;
+
   function initialize() {
     var isSkillsPage = LINKSUITE.NavigationWatcher.isSkillsPage();
 
@@ -52,15 +54,14 @@
         };
       });
 
-      // Store in chrome.storage for popup access
-      chrome.storage.local.set({
-        currentProfile: profileName,
-        currentSkills: skillsData,
+      // Kept only in this tab's memory; the popup asks for it with ls:get-skills.
+      lastSkillsData = {
+        profileName: profileName,
+        skills: skillsData,
         isOwnProfile: isOwnProfile,
         canEndorse: canEndorse,
-        lastUpdated: Date.now(),
-        pageUrl: location.href,
-      });
+        url: location.href,
+      };
 
       // Broadcast via messaging for immediate popup update
       chrome.runtime.sendMessage({
@@ -92,6 +93,10 @@
       case MSG.REQUEST_SKILLS:
         refreshSkills();
         sendResponse({ success: true });
+        break;
+
+      case 'ls:get-skills':
+        sendResponse(lastSkillsData && lastSkillsData.url === location.href ? lastSkillsData : { skills: null });
         break;
 
       case MSG.GET_PAGE_STATUS:

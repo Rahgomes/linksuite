@@ -29,6 +29,8 @@ function updateBadge(tabId, url) {
 // ---------- Install and update: defaults and migration from 1.x ----------
 chrome.runtime.onInstalled.addListener(function (details) {
   Settings.load().catch(function (e) { console.warn('[LinkSuite] settings migration failed', e); });
+  // 1.x kept the last skills page on disk; 2.0 keeps it only in the tab.
+  chrome.storage.local.remove(['currentSkills', 'currentProfile', 'isOwnProfile', 'canEndorse', 'lastUpdated', 'pageUrl']);
   if (details.reason === 'install') {
     chrome.storage.local.set({ endorsementHistory: [] });
   }
@@ -111,7 +113,9 @@ async function runAI(kind, data) {
   if (!profile) { var e2 = new Error('Profile not loaded.'); e2.code = 'no_profile'; throw e2; }
   var lang = data.lang === 'pt-BR' ? 'pt-BR' : 'en';
   var goal = (data.goal != null ? data.goal : s.careerGoal) || '';
-  var key = [kind, profile.slug, lang, id, cfg.model || '', hash(goal + '|' + (data.job || '') + '|' + profile.headline + profile.about.length + profile.skills.length)].join('|');
+  // Any change in what the model would read (profile, goal, job, missing terms) is a new answer.
+  var fingerprint = JSON.stringify([goal, data.job || '', data.missing || [], profile]);
+  var key = [kind, profile.slug, lang, id, cfg.model || '', hash(fingerprint)].join('|');
 
   if (!data.force) {
     var cached = await readCache(key);
@@ -139,15 +143,17 @@ function sanitize(kind, r) {
   function str(v, max) { return typeof v === 'string' ? v.slice(0, max || 600) : ''; }
   function strs(v, n, max) { return Array.isArray(v) ? v.map(function (x) { return str(x, max); }).filter(Boolean).slice(0, n) : []; }
   if (kind === 'rewrite') {
+    r = r && typeof r === 'object' ? r : {};
     return { headlines: strs(r.headlines, 3, 260), about: str(r.about, 2600), keywords_used: strs(r.keywords_used, 20, 60), notes: strs(r.notes, 3, 300) };
   }
-  var sum = r.summary || {};
+  r = r && typeof r === 'object' ? r : {};
+  var sum = r.summary && typeof r.summary === 'object' ? r.summary : {};
   var priorities = { high: 1, medium: 1, low: 1 };
   return {
     summary: { area: str(sum.area, 120), seniority: str(sum.seniority, 80), focus: str(sum.focus, 300) },
     strengths: strs(r.strengths, 6, 300),
     gaps: strs(r.gaps, 6, 300),
-    skills: (Array.isArray(r.skills) ? r.skills : []).slice(0, 20).map(function (k) {
+    skills: (Array.isArray(r.skills) ? r.skills : []).filter(function (k) { return k && typeof k === 'object'; }).slice(0, 20).map(function (k) {
       var p = String(k.priority || '').toLowerCase();
       return { name: str(k.name, 80), type: str(k.type, 20).toLowerCase() || 'other', priority: priorities[p] ? p : 'medium', reason: str(k.reason, 300) };
     }).filter(function (k) { return k.name; }),
@@ -155,14 +161,26 @@ function sanitize(kind, r) {
   };
 }
 
+/** Drop expired answers from disk, not only from reads: the policy promises 6 hours. */
+function prune(all) {
+  var now = Date.now();
+  Object.keys(all).forEach(function (k) { if (!all[k] || now - all[k].at >= CACHE_TTL) delete all[k]; });
+  return all;
+}
+
 async function readCache(key) {
-  var all = (await chrome.storage.local.get(CACHE_KEY))[CACHE_KEY] || {};
-  var e = all[key];
-  return e && Date.now() - e.at < CACHE_TTL ? e : null;
+  var stored = (await chrome.storage.local.get(CACHE_KEY))[CACHE_KEY] || {};
+  var count = Object.keys(stored).length;
+  var all = prune(stored);
+  if (Object.keys(all).length !== count) {
+    var save = {}; save[CACHE_KEY] = all;
+    await chrome.storage.local.set(save);
+  }
+  return all[key] || null;
 }
 
 async function writeCache(key, entry) {
-  var all = (await chrome.storage.local.get(CACHE_KEY))[CACHE_KEY] || {};
+  var all = prune((await chrome.storage.local.get(CACHE_KEY))[CACHE_KEY] || {});
   all[key] = entry;
   var keys = Object.keys(all).sort(function (a, b) { return all[a].at - all[b].at; });
   while (keys.length > CACHE_MAX) delete all[keys.shift()];

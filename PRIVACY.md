@@ -4,13 +4,13 @@ LinkSuite has no server, no account and no analytics. This policy covers version
 
 ## What the extension reads
 
-Only when you open the popup on a LinkedIn profile:
+Only on LinkedIn profile pages (`linkedin.com/in/*`):
 
 - **The profile you are viewing**: name, headline, About, location, industry, positions, skills, education, certifications, languages and projects. LinkSuite asks LinkedIn for it with the same request the profile page itself makes, using the session already open in your browser. If that fails, it reads what the page shows.
-- **On a Skills page** (`/in/<name>/details/skills/`): skill names, endorsement counts and endorse buttons, to run the endorser.
+- **On a Skills page** (`/in/<name>/details/skills/`): when the page loads, the profile name, skill names, endorsement counts and endorse buttons, so the endorser is ready when you open the popup. This stays in the memory of that tab and is gone when you leave the page.
 - **What you type**: keywords, career goal and job descriptions you paste.
 
-Nothing is read in the background, and nothing is read from pages you do not open.
+Profile data is requested only when you open the popup. Nothing is read from pages you do not open.
 
 ## Where it is stored
 
@@ -21,8 +21,8 @@ Everything stays in `chrome.storage.local` on your computer:
 | Profile data of the open profile | in memory for 10 minutes, never written to disk |
 | Settings: keywords, career goal, last job post, language, theme, endorsement limits | until you change them or remove the extension |
 | Your AI provider keys and chosen models | until you remove them or the extension |
-| AI answers | 6 hours, up to 20 answers |
-| Endorsement history (last 100 runs) and daily counters (30 days) | until you remove the extension |
+| AI answers | 6 hours (expired answers are deleted), up to 20 |
+| Endorsement history (last 100 runs: date, page address, profile name, skills endorsed) and daily counters (30 days) | until you remove the extension |
 | Last exported report, with the data of that profile | until the next export |
 
 ## What leaves your browser

@@ -878,21 +878,15 @@
     return state.quota;
   }
   async function loadSkillsFromStorage() {
-    var stored = await chrome.storage.local.get([
-      'currentSkills',
-      'currentProfile',
-      'isOwnProfile',
-      'canEndorse',
-      'pageUrl',
-    ]);
-    if (!state.context || LS.profile.slugFromUrl(stored.pageUrl) !== state.context.slug || state.skills)
+    var stored = await content('ls:get-skills');
+    if (
+      !state.context ||
+      !stored.skills ||
+      LS.profile.slugFromUrl(stored.url) !== state.context.slug ||
+      state.skills
+    )
       return;
-    acceptSkills({
-      skills: stored.currentSkills || [],
-      profileName: stored.currentProfile,
-      isOwnProfile: stored.isOwnProfile,
-      canEndorse: stored.canEndorse,
-    });
+    acceptSkills(stored);
   }
   function acceptSkills(data) {
     if (!Array.isArray(data.skills)) return;

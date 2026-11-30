@@ -94,7 +94,7 @@ Custom endpoints ask for permission to that address only when you save them.
   <img alt="Three panels: data stored only in the browser, LinkedIn read only when you open LinkSuite, AI optional and sent only to the provider you chose with your own key." src="docs/images/privacy-light.svg" width="100%">
 </picture>
 
-- The profile is read only when you open the popup, with the same request the profile page makes. It is kept in memory for 10 minutes.
+- The profile is read only when you open the popup, with the same request the profile page makes, and kept in memory for 10 minutes. On a Skills page, the skill list is read when the page loads and stays in that tab.
 - Settings, keywords, keys, AI answers (6 hours) and history live in `chrome.storage.local`, on your computer.
 - Profile text goes to an AI provider only when you click an AI button, and only to the one you chose, with your key.
 - No analytics, no tracking, no remote code, no server of ours. Full policy: [PRIVACY.md](PRIVACY.md).
