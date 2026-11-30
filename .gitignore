@@ -10,3 +10,4 @@ desktop.ini
 # Chrome Extension dev
 *.crx
 *.pem
+*.har

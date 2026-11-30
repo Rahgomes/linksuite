@@ -127,8 +127,8 @@ LINKSUITE.Endorser = {
    * @returns {number} Delay in milliseconds
    */
   _randomDelay: function () {
-    var min = LINKSUITE.CONSTANTS.ENDORSE_DELAY_MIN;
-    var max = LINKSUITE.CONSTANTS.ENDORSE_DELAY_MAX;
+    var min = Math.max(300, this.delayMin || LINKSUITE.CONSTANTS.ENDORSE_DELAY_MIN);
+    var max = Math.max(min, this.delayMax || LINKSUITE.CONSTANTS.ENDORSE_DELAY_MAX);
     return Math.floor(Math.random() * (max - min) + min);
   },
 };

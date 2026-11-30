@@ -39,6 +39,7 @@
       var canEndorse = result.canEndorse;
 
       currentSkills = skills;
+      LINKSUITE.ProfileReader.addSkills(skills.map(function (s) { return s.name; }));
 
       // Serialize skills data (strip DOM elements for messaging)
       var skillsData = skills.map(function (s) {
@@ -106,6 +107,7 @@
         });
         if (skill && skill.buttonElement) {
           LINKSUITE.Endorser.endorseSingle(skill.buttonElement).then(function (success) {
+            if (success) chrome.runtime.sendMessage({ type: 'ls:endorsed-one', data: { skillId: skill.id } });
             // Re-extract to get updated state
             setTimeout(refreshSkills, 500);
             sendResponse({ success: success });
@@ -117,9 +119,14 @@
       }
 
       case MSG.ENDORSE_ALL: {
+        var opts = message.data || {};
         var unendorsed = currentSkills.filter(function (s) {
           return !s.isEndorsed && s.buttonElement;
         });
+        // Daily cap: the popup sends how many are still allowed today.
+        if (typeof opts.limit === 'number') unendorsed = unendorsed.slice(0, Math.max(0, opts.limit));
+        LINKSUITE.Endorser.delayMin = opts.delayMin;
+        LINKSUITE.Endorser.delayMax = opts.delayMax;
 
         if (unendorsed.length === 0) {
           sendResponse({ success: true, message: 'All skills already endorsed' });
@@ -158,6 +165,32 @@
         });
         return true; // async response
 
+      case 'ls:get-context':
+        sendResponse({
+          url: location.href,
+          slug: LINKSUITE.ProfileReader.currentSlug(),
+          isSkillsPage: LINKSUITE.NavigationWatcher.isSkillsPage(),
+          highlightSupported: LINKSUITE.Highlighter.supported(),
+          highlightActive: LINKSUITE.Highlighter.isActive(),
+          endorsing: LINKSUITE.Endorser.isRunning(),
+        });
+        break;
+
+      case 'ls:get-profile':
+        LINKSUITE.ProfileReader.read(!!(message.data && message.data.force)).then(sendResponse, function (e) {
+          sendResponse({ profile: null, partial: false, error: 'reader_failed: ' + e.message });
+        });
+        return true;
+
+      case 'ls:highlight':
+        sendResponse(LINKSUITE.Highlighter.start((message.data && message.data.keywords) || []));
+        break;
+
+      case 'ls:clear-highlight':
+        LINKSUITE.Highlighter.stop();
+        sendResponse({ ok: true });
+        break;
+
       case MSG.PING:
         sendResponse({ type: MSG.PONG });
         break;
@@ -167,6 +200,7 @@
   // Start navigation watcher
   LINKSUITE.NavigationWatcher.start(function (newUrl) {
     console.log('[LinkSuite] Navigation detected:', newUrl);
+    LINKSUITE.Highlighter.stop();
     initialize();
   });
 
