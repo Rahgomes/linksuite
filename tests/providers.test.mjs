@@ -71,3 +71,19 @@ test('chat: errors are classified', async () => {
   await assert.rejects(chat('openai', { key: 'k', model: 'm' }, { system: 's', user: 'u' }), { code: 'quota' });
   await assert.rejects(chat('openai', { key: '', model: 'm' }, { system: 's', user: 'u' }), { code: 'no_key' });
 });
+
+test('chat: per-minute limit is rate_limit, not quota, and short waits are retried', async () => {
+  let n = 0;
+  mockFetch(() => (++n === 1
+    ? { status: 429, body: { error: { message: 'Rate limit reached on tokens per minute (TPM). Please try again in 0.01s. Upgrade to Dev Tier at billing' } } }
+    : { body: { choices: [{ message: { content: '{"ok":1}' } }] } }));
+  assert.deepEqual(await chat('groq', { key: 'k', model: 'm' }, { system: 's', user: 'u', json: true }), { ok: 1 });
+  mockFetch(() => ({ status: 429, body: { error: { message: 'Rate limit reached for tokens per day (TPD). Please try again in 7m12s.' } } }));
+  await assert.rejects(chat('groq', { key: 'k', model: 'm' }, { system: 's', user: 'u' }), { code: 'rate_limit' });
+});
+
+test('chat: broken JSON gets one silent retry', async () => {
+  let n = 0;
+  mockFetch(() => ({ body: { choices: [{ message: { content: ++n === 1 ? '{"a":' : '{"a":2}' } }] } }));
+  assert.deepEqual(await chat('groq', { key: 'k', model: 'm' }, { system: 's', user: 'u', json: true }), { a: 2 });
+});

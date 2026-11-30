@@ -21,7 +21,7 @@
   <defs><linearGradient id="cena-fundo" x2="1" y2="1"><stop stop-color="#0b1624"/><stop offset="1" stop-color="#11243a"/></linearGradient><radialGradient id="cena-glow"><stop stop-color="#57c785" stop-opacity=".22"/><stop offset="1" stop-color="#57c785" stop-opacity="0"/></radialGradient><symbol id="cena-componente" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-13" width="32" height="26" rx="4"/><path d="M-16-5H16 M-8 0L-12 4L-8 8 M8 0L12 4L8 8 M2-1L-2 9"/></g></symbol><symbol id="cena-arvore" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-10V-2 M-12 8V-2H12V8"/><circle cy="-12" r="4"/><circle cx="-12" cy="11" r="4"/><circle cy="11" r="4"/><circle cx="12" cy="11" r="4"/><path d="M0-2V7"/></g></symbol><symbol id="cena-sinal" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 2H-11L-6-10L1 12L7-3H18"/><circle cx="7" cy="-3" r="3" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-leitores" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-10" r="5"/><path d="M0-5V2 M-12 9V2H12V9"/><rect x="-17" y="9" width="10" height="8" rx="2"/><rect x="7" y="9" width="10" height="8" rx="2"/></g></symbol><symbol id="cena-dom" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12-16H6L14-8V16H-12Z M6-16V-8H14 M-4-2L-8 2L-4 6 M5-2L9 2L5 6 M-5 11H7"/></g></symbol><symbol id="cena-raio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3-18L-12 3H-1L-4 18L13-5H2Z" fill="currentColor" stroke="none"/></g></symbol><symbol id="cena-relogio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="2" r="14"/><path d="M-4-18H4 M0-18V-12 M10-10L14-14 M0-6V2L6 6"/></g></symbol><symbol id="cena-pacote" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16L16-8V10L0 18L-16 10V-8Z M-16-8L0 0L16-8 M0 0V18 M-8-12L8-4V2"/></g></symbol><symbol id="cena-time" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="5"/><circle cx="-12" cy="-4" r="4"/><circle cx="12" cy="-4" r="4"/><path d="M-8 14V8Q-8 1 0 1Q8 1 8 8V14Z M-8 3Q-18 1-18 10V12H-12 M8 3Q18 1 18 10V12H12"/></g></symbol><symbol id="cena-predio" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-17" width="24" height="34" rx="2"/><path d="M-5 17V9H5V17 M-6-10H-4 M4-10H6 M-6-3H-4 M4-3H6 M-18 17H18"/></g></symbol><symbol id="cena-ia" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-10" width="20" height="20" rx="4"/><path d="M-12-15V-10 M-5-15V-10 M-12 10V15 M-5 10V15 M-22-5H-17 M-22 3H-17 M-12 3L-7-4L-2 3"/><rect x="8" y="-16" width="13" height="32" rx="3"/><path d="M12 11H17"/></g></symbol><symbol id="cena-migracao" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-7H15L8-14 M15-7L8 0 M16 8H-15L-8 1 M-15 8L-8 15"/></g></symbol><symbol id="cena-usuario" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cy="-9" r="7"/><path d="M-15 17V12a15 15 0 0 1 30 0v5Z"/></g></symbol><symbol id="cena-banco" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12V12a16 6 0 0 0 32 0V-12 M-16 0a16 6 0 0 0 32 0"/></g></symbol><symbol id="cena-servidor" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-16" width="34" height="13" rx="3"/><rect x="-17" y="3" width="34" height="13" rx="3"/><path d="M-11-10H-9 M-11 10H-9 M-3-10H11 M-3 10H11"/></g></symbol><symbol id="cena-api" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-9L-18 0L-9 9 M9-9L18 0L9 9 M4-16L-4 16"/></g></symbol><symbol id="cena-nuvem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 12a10 10 0 0 1-2-20a13 13 0 0 1 24-2a11 11 0 0 1 3 22Z"/></g></symbol><symbol id="cena-cadeado" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-2" width="28" height="21" rx="3"/><path d="M-9-2V-9a9 9 0 0 1 18 0v7 M0 6V12"/></g></symbol><symbol id="cena-alerta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L20 17H-20Z M0-6V5 M0 11V12"/></g></symbol><symbol id="cena-check" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 0L-4 11L17-13"/></g></symbol><symbol id="cena-x" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-13L13 13 M13-13L-13 13"/></g></symbol><symbol id="cena-engrenagem" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M-5-19H5L7-13L12-10L18-11L22-3L17 2L15 7L17 13L10 19L4 16H-4L-10 19L-17 13L-15 7L-17 2L-22-3L-18-11L-12-10L-7-13Z"/></g></symbol><symbol id="cena-documento" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-18H5L15-8V18H-13Z M5-18V-8H15 M-6-1H8 M-6 6H8 M-6 12H3"/></g></symbol><symbol id="cena-grafico" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-17V17H19 M-10 10V2 M0 10V-7 M10 10V-14"/></g></symbol><symbol id="cena-celular" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-19" width="22" height="38" rx="4"/><path d="M-4-14H4 M-3 13H3"/></g></symbol><symbol id="cena-seta" viewBox="-22 -22 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 0H18 M7-11L18 0L7 11"/></g></symbol><linearGradient id="painel" x2="0" y2="1"><stop stop-color="#152b44"/><stop offset="1" stop-color="#0b1624"/></linearGradient><pattern id="grille" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#b8c9da" opacity=".15"/></pattern></defs>
   <rect x="0.5" y="0.5" width="799" height="469" rx="16" fill="#0b1624" stroke="#2d4a68"/>
   <text x="400.0" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#f5f8fb">Your data stays with you</text>
-  <desc>Three panels: data stored only in the browser, endorsements only on your click, AI analysis sent to Groq with your own key.</desc>
+  <desc>Three panels: data stays in your browser, LinkedIn is read when you open LinkSuite, and optional AI uses your key with Groq, OpenAI, Gemini or a local provider, only on click.</desc>
   <text x="400" y="44" text-anchor="middle" font-size="32" font-weight="850" fill="#f5f8fb">Your data stays <tspan fill="#5aa7f0">with you</tspan></text>
   <g data-text-box="32,60,736,24">
   <text x="400.0" y="76.88" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="500" fill="#b8c9da">No server of ours, no tracking, no account</text>
@@ -56,8 +56,8 @@
   <rect x="289" y="148" width="222" height="130" rx="7" fill="url(#grille)" stroke="none" stroke-width="1.5" />
   <path d="M294 312H506" fill="none" stroke="#2d4a68" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
   <g data-text-box="292,315,216,31">
-  <text x="400.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">Clicks you start,</text>
-  <text x="400.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">at a human pace</text>
+  <text x="400.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">Read only when you</text>
+  <text x="400.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">open the popup</text>
   </g>
   <path d="M400 350v22" fill="none" stroke="#7cc4ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
   <rect x="537" y="104" width="240" height="250" rx="15" fill="#000000" stroke="none" stroke-width="1.5" opacity=".10"/>
@@ -68,12 +68,12 @@
   <text x="560.0" y="123.9" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="850" fill="#0b1624">03</text>
   </g>
   <g data-text-box="583,104,178,32">
-  <text x="583" y="125.53" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="#f5f8fb">Groq API</text>
+  <text x="583" y="124.88" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" fill="#f5f8fb">Your AI provider</text>
   </g>
   <rect x="545" y="148" width="222" height="130" rx="7" fill="url(#grille)" stroke="none" stroke-width="1.5" />
   <path d="M550 312H762" fill="none" stroke="#2d4a68" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
   <g data-text-box="548,315,216,31">
-  <text x="656.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">Only when you ask,</text>
+  <text x="656.0" y="326.65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">Optional, only on click,</text>
   <text x="656.0" y="341.5" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">with your own key</text>
   </g>
   <path d="M656 350v22" fill="none" stroke="#8b7cf0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
@@ -160,12 +160,23 @@
   <path d="M-3 4l2 2 4-5" fill="none" stroke="#0b1624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   </g>
-  <g transform="translate(746 264) scale(0.55)">
+  <g transform="translate(646 264) scale(0.55)">
   <path d="M-10 0l7 7L11-9" fill="none" stroke="#6fdc8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="d" stroke-dasharray="32" style="animation:a4 15s linear infinite;"/>
   </g>
-  <rect x="581" y="282" width="150" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
-  <g data-text-box="586,283,140,23">
-  <text class="codigo" x="656.0" y="298.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Your API key</text>
+  <rect x="548" y="280" width="48" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="553,281,38,23">
+  <text class="codigo" x="572.0" y="296.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Groq</text>
+  </g>
+  <rect x="602" y="280" width="70" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="607,281,60,23">
+  <text class="codigo" x="637.0" y="296.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">OpenAI</text>
+  </g>
+  <rect x="678" y="280" width="76" height="25" rx="6" fill="#152b44" stroke="#2d4a68" stroke-width="1.5" />
+  <g data-text-box="683,281,66,23">
+  <text class="codigo" x="716.0" y="296.07" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f5f8fb">Gemini</text>
+  </g>
+  <g data-text-box="663,252,88,22">
+  <text x="707.0" y="266.57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#b8c9da">or local</text>
   </g>
   <path d="M144 372H400" fill="none" stroke="#7cc4ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" opacity=".6"/>
   <g class="m" opacity="0" style="animation:a5 15s linear infinite;">
@@ -203,7 +214,7 @@
   </g>
   <path d="M87 409v28" fill="none" stroke="#2d4a68" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
   <g data-text-box="103,403,658,40">
-  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#f5f8fb">Endorsements run only when you click, with random delays</text>
+  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#f5f8fb">LinkedIn is read only when you open LinkSuite</text>
   </g>
   </g>
   <g class="caption-final" opacity="1" style="animation:a9 15s linear infinite;">
@@ -213,7 +224,7 @@
   </g>
   <path d="M87 409v28" fill="none" stroke="#2d4a68" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
   <g data-text-box="103,403,658,40">
-  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#f5f8fb">AI analysis sends public profile text to Groq, with your key</text>
+  <text x="103" y="427.55" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="650" fill="#f5f8fb">AI is optional: your key, your provider, only when you click</text>
   </g>
   </g>
 </svg>

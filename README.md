@@ -1,19 +1,21 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
-  <img alt="LinkSuite banner: a Chrome extension popup endorsing four LinkedIn skills and showing three AI skill recommendations." src="docs/images/banner-light.svg" width="100%">
+  <img alt="LinkSuite banner: the LinkSuite popup scoring a profile, counting keywords and recommending skills with AI." src="docs/images/banner-light.svg" width="100%">
 </picture>
 
 <p align="center">
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest_V3-0a66c2?style=flat-square&logo=googlechrome&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.5.0-6a4fd6?style=flat-square">
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome_·_Edge_·_Firefox-Manifest_V3-0a66c2?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.0.0-6a4fd6?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/UI-EN_·_PT--BR-2e7d32?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-1d2226?style=flat-square">
 </p>
 
-**LinkSuite** is a small Chrome extension that makes two LinkedIn chores fast: endorsing the skills of someone you know, and finding out which skills a profile is missing. No build step, no server, no account. Your data stays in your browser.
+**LinkSuite** is a browser extension that tells you how a LinkedIn profile reads to a recruiter: a score with a fix list, how often your keywords appear, and how well the profile matches a job post. All of that runs on your computer, without AI. If you want more, plug in the AI model you already use (Groq, OpenAI, Gemini, Claude, OpenRouter, a local model) for a written analysis and headline rewrites.
+
+No build step, no server, no account. Your data stays in your browser.
 
 <p align="center">
-  <img alt="Demo: the popup endorses eight skills one by one, then the AI advisor shows a profile summary, strengths, gaps and recommended skills." src="docs/images/demo.gif" width="420">
+  <img alt="Demo: profile score 71, keywords added and counted, a job post compared at 70%, then the AI advisor recommending skills." src="docs/images/demo.gif" width="420">
 </p>
 
 ## Features
@@ -23,81 +25,123 @@
 | <img alt="Skill Endorser listing eight skills with endorsement counts" src="docs/images/skills.png" width="320"> | **Skill Endorser**<br>Open a connection's *Skills* page and endorse one skill or all of them in one click. Each row turns green as it is endorsed, and you can stop at any time.<br><br>• Human pace: random 0.8 to 2.5 s between clicks<br>• Detects your own profile and non-connections<br>• Loads long, lazy-loaded skill lists with *Scroll Down* |
 | <img alt="AI Skills Advisor with profile summary, strengths and recommended skills" src="docs/images/ai-advisor.png" width="320"> | **AI Skills Advisor** ★<br>Reads the profile (headline, about, positions, current skills) and returns:<br><br>• Area, seniority and a suggested focus<br>• Strengths and gaps<br>• Up to 20 recommended skills with priority, type and the reason<br><br>Works for any field, not only tech. Answers in the language of the interface. |
 
+## Features
+
+Every feature is marked in the popup: **LOCAL** runs on your computer with no AI and no key; **AI** uses the provider you configure.
+
+| | Feature | Runs |
+|---|---|---|
+| <img alt="Overview tab with score ring 71 and a checklist" src="docs/images/overview.png" width="240"> | **Profile score**<br>A 0 to 100 score from 15 weighted checks (headline, About, role descriptions, skills, education, custom URL...), each with a one-line fix. | LOCAL |
+| <img alt="Keywords tab with chips and per-section counts" src="docs/images/keywords.png" width="240"> | **Keyword counter**<br>Type the terms you want to be found for. See how many times each appears in headline, About, experience and skills, and highlight them on the page. Knows aliases (React = ReactJS) and technical tokens (C#, .NET, Node.js). | LOCAL |
+| <img alt="Job tab with 70% match and missing terms" src="docs/images/job.png" width="240"> | **Job match**<br>Paste a job post. Get a match percentage, the terms you already cover, and the missing ones ranked by "required" and "nice to have". One click adds a term to your keywords. | LOCAL |
+| <img alt="AI tab with recommended skills, priority and type" src="docs/images/ai.png" width="240"> | **AI advisor**<br>Give a career goal ("senior front-end, remote"). Get area, seniority, strengths, gaps and up to 20 recommended skills with priority and reason. Rewrite headline and About for the goal or for the pasted job. | AI |
+| <img alt="Endorse tab with all eight skills endorsed" src="docs/images/endorse.png" width="240"> | **Skill endorser**<br>On a connection's Skills page, endorse one skill or all of them, at a human pace, with confirmation and a daily limit. | LOCAL |
+| | **Report**<br>Everything above in one page: print to PDF or download Markdown. | LOCAL |
+
+Light and dark themes follow your system. Interface in English and Portuguese.
+
+<p align="center">
+  <img alt="Endorse demo: eight skills endorsed one by one with a live progress bar" src="docs/images/demo-endorse.gif" width="360">
+</p>
+
 ## Install
 
-The Chrome Web Store listing is on the way. Until then, install from source in a minute:
+The store listings are on the way. Until then, install from source in a minute.
+
+**Chrome, Edge, Brave, Opera, Vivaldi, Arc** (version 121 or newer)
 
 1. Download this repository (**Code → Download ZIP**) and unzip it, or `git clone https://github.com/Rahgomes/linksuite.git`.
-2. Open `chrome://extensions` and turn on **Developer mode**.
+2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and pick the `linksuite` folder.
 4. Pin LinkSuite to the toolbar.
 
-Works in Chrome, Edge, Brave and other Chromium browsers.
+**Firefox** (version 128 or newer)
+
+1. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**.
+2. Pick `manifest.json` inside the `linksuite` folder.
+3. On first use, allow LinkSuite to access linkedin.com when Firefox asks. Firefox makes site access opt-in.
+
+Updating from 1.x keeps your Groq key, language and endorsement history.
 
 ## Use
 
-1. Open a LinkedIn profile and go to its skills page: `linkedin.com/in/<name>/details/skills/`. The toolbar badge shows **ON**.
-2. Open LinkSuite and choose **Skill Endorser**.
-3. Click **Endorse All**, or endorse skills one by one.
-4. Click **★** for the AI analysis.
+1. Open any LinkedIn profile, yours or someone else's. The toolbar badge shows a dot.
+2. Open LinkSuite. The **Overview** tab shows the score and what to fix first.
+3. **Keywords**: add the terms you want to rank for. **Job**: paste a job description and click **Compare**.
+4. **Export** opens the report, ready to print or save as Markdown.
+5. To endorse, open a connection's `linkedin.com/in/<name>/details/skills/` page (badge **ON**) and use the **Endorse** tab.
 
-### AI setup (once)
+### AI setup (optional)
 
-The advisor runs on [Groq](https://groq.com), which has a free tier.
+Open **Settings**, choose a provider, paste your key and click **Test connection**. LinkSuite lists the models your key can use and picks a sensible default; if a model is retired, it moves to the next one by itself.
 
-1. Create a key at [console.groq.com/keys](https://console.groq.com/keys).
-2. In LinkSuite, open **⚙ Settings**, paste the key and save.
+| Provider | Free tier | Get a key |
+|---|---|---|
+| Groq | yes | [console.groq.com/keys](https://console.groq.com/keys) |
+| Google Gemini | yes | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| OpenRouter | `:free` models | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| OpenAI | no | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
+| Anthropic Claude | no | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
+| DeepSeek, Mistral | no | provider console |
+| Custom (OpenAI-compatible, e.g. Ollama or LM Studio) | your own hardware | your URL |
 
-The extension tries `openai/gpt-oss-120b` first and falls back to other Groq models if one is retired.
+Custom endpoints ask for permission to that address only when you save them.
 
 ## Privacy
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/privacy-dark.svg">
-  <img alt="Three panels: data stored only in the browser, endorsements only on your click, AI analysis sent to Groq with your own key." src="docs/images/privacy-light.svg" width="100%">
+  <img alt="Three panels: data stored only in the browser, LinkedIn read only when you open LinkSuite, AI optional and sent only to the provider you chose with your own key." src="docs/images/privacy-light.svg" width="100%">
 </picture>
 
-- Skills, history, AI results (1 hour) and your key live in `chrome.storage.local`, on your computer.
-- Profile text goes to Groq only when you click ★, with your own key.
-- No analytics, no tracking, no server of ours. Full policy: [PRIVACY.md](PRIVACY.md).
+- The profile is read only when you open the popup, with the same request the profile page makes. It is kept in memory for 10 minutes.
+- Settings, keywords, keys, AI answers (6 hours) and history live in `chrome.storage.local`, on your computer.
+- Profile text goes to an AI provider only when you click an AI button, and only to the one you chose, with your key.
+- No analytics, no tracking, no remote code, no server of ours. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Use it responsibly
 
-Endorse people whose skills you can vouch for. Every action starts with your click and runs at a human pace, but LinkedIn's [User Agreement](https://www.linkedin.com/legal/user-agreement) limits automated activity, and heavy use is at your own risk. LinkSuite is an independent project, not affiliated with or endorsed by LinkedIn.
+Endorse people whose skills you can vouch for. Every action starts with your click and runs at a human pace, with a daily limit, but LinkedIn's [User Agreement](https://www.linkedin.com/legal/user-agreement) limits automated activity, and heavy use is at your own risk. LinkSuite is an independent project, not affiliated with or endorsed by LinkedIn.
 
 ## How it works
 
 ```
-manifest.json               Manifest V3: storage + linkedin.com and api.groq.com only
-content/                    runs on /in/* pages
-  selectors.js              multi-tier DOM selectors (data attributes, ARIA, text in 5 languages)
-  skills-extractor.js       reads skills, counts and endorse buttons
-  endorser.js               click sequence with random delays and abort
-  navigation-watcher.js     follows LinkedIn's single-page navigation
-background/service-worker.js  AI calls, cache, toolbar badge
-ai/                         prompt and profile parser for the advisor
-popup/                      interface, EN and PT-BR
+manifest.json                 Manifest V3 for Chromium and Firefox
+lib/                          shared logic, no DOM: text matching, term dictionary,
+                              profile model, score, keywords, job match, settings
+content/                      runs on linkedin.com/in/*
+  profile-reader.js           profile data (structured request, page fallback)
+  highlighter.js              keyword highlight with the CSS Custom Highlight API
+  selectors.js, endorser.js   skills page and endorse sequence
+background/service-worker.js  AI calls, answer cache, badge, daily counter
+ai/                           provider adapters and prompts
+popup/  options/  report/     interface; ui/ holds tokens, icons and translations
+tests/                        node --test tests/*.test.mjs
 ```
 
-LinkedIn changes its markup often. Selectors try several strategies in order, so most layout changes degrade to a fallback instead of breaking.
+LinkedIn changes often. Each data source has a fallback, so a change turns a feature into "partial data" instead of an error. The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Roadmap
 
-- [ ] Chrome Web Store release
-- [ ] Keyword check: how often your target keywords appear in headline, about, experience and skills
-- [ ] Profile score with a checklist (photo, banner, about length, featured, skills count)
-- [ ] Career goal field for the AI advisor ("senior front-end, remote")
-- [ ] Export the AI report
+- [x] Profile score with a checklist
+- [x] Keyword counter with page highlight
+- [x] Job match
+- [x] Career goal for the AI advisor
+- [x] Export the report
+- [x] Any AI provider, Firefox support
+- [ ] Chrome Web Store and Firefox Add-ons release
+- [ ] Score history over time
 
 Ideas and pull requests are welcome.
 
 ## Contributing
 
 1. Fork, create a branch, change the code. Plain JavaScript, no build.
-2. Reload the extension in `chrome://extensions` and test on a real skills page, in English and Portuguese.
-3. Open a pull request describing what you changed and how you tested it.
+2. Run `node --test tests/*.test.mjs`.
+3. Reload the extension and test on a real profile, in English and Portuguese, light and dark.
+4. Open a pull request describing what you changed and how you tested it.
 
-Found a selector that broke after a LinkedIn update? Open an issue with the page language and, if you can, the HTML of one skill row.
+Found something that broke after a LinkedIn update? Open an issue with the page language and what you saw.
 
 ## License
 
