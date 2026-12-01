@@ -210,8 +210,10 @@
           missing: 'circle-x',
           unknown: 'circle-help',
         };
-        return el(readOnly ? 'div' : 'details', { class: readOnly ? 'check-item' : '' }, [
-          el(readOnly ? 'div' : 'summary', { class: 'check-row' }, [
+        // Done items have nothing to expand: a plain row, no chevron.
+        var flat = readOnly || check.status === 'done';
+        return el(flat ? 'div' : 'details', { class: flat ? 'check-item' : '' }, [
+          el(flat ? 'div' : 'summary', { class: 'check-row' }, [
             el(
               'span',
               { class: check.status, role: 'img', 'aria-label': LS.i18n.t('status.' + check.status) },

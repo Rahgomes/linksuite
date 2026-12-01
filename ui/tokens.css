@@ -436,6 +436,7 @@ svg {
 }
 
 summary .grow,
+.check-row .grow,
 .list .grow,
 .skill-name {
   font-size: 14px;
@@ -454,4 +455,89 @@ summary .pill,
 .priority-medium {
   color: var(--warning);
   background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+}
+
+/* Score levels (Overview) */
+.levels {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px;
+}
+.levels li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.levels li:last-child {
+  border-bottom: 0;
+}
+.levels li .grow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.levels small {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.levels li.current {
+  background: var(--surface-2);
+  margin: 0 -16px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.levels .here {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  vertical-align: 1px;
+}
+.level-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.level-range {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* Done checklist rows: same rhythm as summaries, nothing to expand */
+.check-item {
+  border-bottom: 1px solid var(--border);
+}
+.check-item:last-child {
+  border-bottom: 0;
+}
+.check-item > .check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+.check-item > .check-row::after {
+  content: '';
+  width: 10px;
+}
+
+/* Endorse list column header */
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }

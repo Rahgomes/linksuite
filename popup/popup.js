@@ -123,6 +123,7 @@
       }),
       iconButton('settings', 'settings', openOptions),
     );
+    if (!isPanel && panelApi) $('header-actions').prepend(iconButton('openPanel', 'panel', openPanel));
     $('tabs').setAttribute('aria-label', 'LinkSuite');
     tabs.forEach(function (key, index) {
       var button = U.button(t('tab.' + key), tabIcons[index], function () {
@@ -156,6 +157,44 @@
     setupJob();
     setupAI();
   }
+  // ---------- Popup or side panel ----------
+  // Chrome closes a popup when the page navigates; the side panel (Chrome) and sidebar (Firefox) stay open.
+  var isPanel = (function () {
+    try {
+      return chrome.extension.getViews({ type: 'popup' }).indexOf(window) === -1;
+    } catch (_) {
+      return false;
+    }
+  })();
+  if (isPanel) document.documentElement.classList.add('panel');
+  var panelApi =
+    (typeof chrome !== 'undefined' && chrome.sidePanel && chrome.sidePanel.open && 'chrome') ||
+    (typeof browser !== 'undefined' && browser.sidebarAction && browser.sidebarAction.open && 'firefox') ||
+    null;
+  async function openPanel() {
+    try {
+      if (panelApi === 'chrome') await chrome.sidePanel.open({ windowId: state.tab.windowId });
+      else await browser.sidebarAction.open();
+      window.close();
+    } catch (e) {
+      fail(e);
+    }
+  }
+  function watchTabs() {
+    var timer;
+    function reload() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!state.running) loadTab();
+      }, 400);
+    }
+    chrome.tabs.onActivated.addListener(reload);
+    chrome.tabs.onUpdated.addListener(function (tabId, info) {
+      if (!state.tab || tabId !== state.tab.id) return;
+      // LinkedIn is a single-page app: react to URL changes, not to every load event.
+      if (info.url && info.url !== state.tab.url) reload();
+    });
+  }
   async function initialize() {
     try {
       state.settings = await LS.settings.load();
@@ -164,6 +203,18 @@
       document.documentElement.lang = lang;
       U.applyTheme(state.settings.theme);
       setupShell();
+      if (isPanel) watchTabs();
+      await loadTab();
+    } catch (e) {
+      showFatal(e);
+    }
+  }
+  /** Read the active tab and show what fits it. Runs on open and, in the side panel, on every navigation. */
+  async function loadTab() {
+    try {
+      requestVersion++;
+      state.context = null;
+      state.skills = null;
       setGlobal(U.skeleton());
       var active = await chrome.tabs.query({ active: true, currentWindow: true });
       state.tab = active[0];
@@ -213,22 +264,25 @@
       }
       await readProfile(false);
     } catch (e) {
-      setGlobal(
-        U.empty(
-          'circle-alert',
-          t('errorTitle'),
-          U.errorText(e),
-          U.button(
-            t('reloadButton'),
-            'refresh',
-            function () {
-              location.reload();
-            },
-            'primary',
-          ),
-        ),
-      );
+      showFatal(e);
     }
+  }
+  function showFatal(e) {
+    setGlobal(
+      U.empty(
+        'circle-alert',
+        t('errorTitle'),
+        U.errorText(e),
+        U.button(
+          t('reloadButton'),
+          'refresh',
+          function () {
+            location.reload();
+          },
+          'primary',
+        ),
+      ),
+    );
   }
   function invalidateAI(keys) {
     (keys || ['analysis', 'rewrite', 'jobRewrite']).forEach(function (key) {
@@ -334,9 +388,17 @@
       if (version === requestVersion) fail(e);
     }
   }
+  var LEVELS = [
+    { grade: 'champion', range: '100' },
+    { grade: 'allstar', range: '90-99' },
+    { grade: 'strong', range: '75-89' },
+    { grade: 'good', range: '55-74' },
+    { grade: 'weak', range: '0-54' },
+  ];
   function renderOverview() {
     var s = state.score;
     var colors = {
+      champion: 'var(--ai)',
       allstar: 'var(--success)',
       strong: 'var(--primary)',
       good: 'var(--warning)',
@@ -361,8 +423,8 @@
       svg.append(c);
     });
     ring.append(svg, el('strong', { text: s.score }));
-    var next = s.score < 55 ? 'good' : s.score < 75 ? 'strong' : 'allstar';
-    var target = s.score < 55 ? 55 : s.score < 75 ? 75 : 90;
+    var next = s.score < 55 ? 'good' : s.score < 75 ? 'strong' : s.score < 90 ? 'allstar' : 'champion';
+    var target = s.score < 55 ? 55 : s.score < 75 ? 75 : s.score < 90 ? 90 : 100;
     var max = s.checks
       .filter(function (c) {
         return c.status !== 'unknown';
@@ -375,11 +437,46 @@
       }, 0),
       fixes = 0;
     s.checks.forEach(function (c) {
-      if (max && (points / max) * 100 < target && (c.status === 'missing' || c.status === 'improve')) {
+      var below =
+        target === 100 ? c.status !== 'done' && c.status !== 'unknown' : (points / max) * 100 < target;
+      if (max && below && (c.status === 'missing' || c.status === 'improve')) {
         points += c.weight - c.points;
         fixes++;
       }
     });
+    // Levels: what each grade means and where this profile sits.
+    var levels = el(
+      'ol',
+      { id: 'score-levels', class: 'card levels', hidden: true },
+      LEVELS.map(function (level) {
+        var current = level.grade === s.grade;
+        var dot = el('span', { class: 'level-dot', 'aria-hidden': 'true' });
+        dot.style.background = colors[level.grade];
+        return el('li', { class: current ? 'current' : '', 'aria-current': current ? 'true' : null }, [
+          dot,
+          el('span', { class: 'grow' }, [
+            el('strong', {}, [
+              t('grade.' + level.grade),
+              current ? el('span', { class: 'here', text: t('youAreHere') }) : null,
+            ]),
+            el('small', { text: t('level.' + level.grade) }),
+          ]),
+          el('span', { class: 'level-range', text: level.range }),
+        ]);
+      }),
+    );
+    var levelsToggle = U.button(
+      t('seeLevels'),
+      null,
+      function () {
+        levels.hidden = !levels.hidden;
+        levelsToggle.setAttribute('aria-expanded', String(!levels.hidden));
+        levelsToggle.lastChild.textContent = t(levels.hidden ? 'seeLevels' : 'hideLevels');
+      },
+      'link small',
+    );
+    levelsToggle.setAttribute('aria-controls', 'score-levels');
+    levelsToggle.setAttribute('aria-expanded', 'false');
     var panel = $('panel-overview');
     panel.replaceChildren(
       U.title('score'),
@@ -388,10 +485,15 @@
         el('div', { class: 'score-copy' }, [
           el('h3', { text: t('grade.' + s.grade) }),
           el('p', {
-            text: s.score >= 90 ? t('completeScore') : t('fixes', { n: fixes, grade: t('grade.' + next) }),
+            text:
+              s.grade === 'champion'
+                ? t('completeScore')
+                : t('fixes', { n: fixes, grade: t('grade.' + next) }),
           }),
+          levelsToggle,
         ]),
       ]),
+      levels,
       el('h3', { text: t('checklist') }),
       U.checklist(s),
     );
@@ -987,6 +1089,13 @@
       root.append(el('div', { id: 'endorse-progress', class: 'stack', 'aria-live': 'polite' }));
       renderProgress();
       if (!state.skills.skills.length) root.append(el('p', { class: 'muted', text: t('noSkills') }));
+      if (state.skills.skills.length)
+        root.append(
+          el('div', { class: 'skill-head' + (canEndorse() ? ' with-actions' : ''), 'aria-hidden': 'true' }, [
+            el('span', { class: 'grow', text: t('skillColumn') }),
+            el('span', { text: t('endorsementsColumn') }),
+          ]),
+        );
       root.append(
         el(
           'ul',
@@ -1000,7 +1109,11 @@
               },
               [
                 el('span', { class: 'skill-name', text: skill.name }),
-                el('span', { class: 'skill-count', text: skill.endorsementCount || '' }),
+                el('span', {
+                  class: 'skill-count',
+                  text: skill.endorsementCount || '0',
+                  'aria-label': t('endorsementCount', { n: skill.endorsementCount || 0 }),
+                }),
               ],
             );
             if (canEndorse() && skill.hasButton) {

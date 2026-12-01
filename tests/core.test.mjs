@@ -116,3 +116,18 @@ test('settings: migrates 1.x storage', () => {
   assert.equal(S.migrate({ ls_settings: r.settings }).changed, false);
   assert.equal(S.resolveLang({ lang: 'auto' }, 'pt-PT'), 'pt-BR');
 });
+
+test('score: 100 and Champion only when every check is done', () => {
+  const full = ana();
+  Object.assign(full, { hasPhoto: true, hasBanner: true, about: 'x '.repeat(800), skillsTotal: 20, location: 'SP', industry: 'IT', customUrl: true });
+  full.positions = full.positions.map((x) => ({ ...x, description: 'Built and shipped '.repeat(12) }));
+  for (const k of ['education', 'certifications', 'languages', 'projects']) if (!full[k].length) full[k] = [{ name: k }];
+  const r = scoreProfile(full);
+  assert.deepEqual(r.checks.filter((c) => c.status !== 'done').map((c) => c.id), []);
+  assert.equal(r.score, 100);
+  assert.equal(r.grade, 'champion');
+  full.industry = '';
+  const almost = scoreProfile(full);
+  assert.ok(almost.score <= 99, 'score ' + almost.score);
+  assert.equal(almost.grade, 'allstar');
+});

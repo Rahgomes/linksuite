@@ -46,6 +46,7 @@
     play: '<path d="m6 3 15 9-15 9Z"/>',
     square: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
     'arrow-down': '<path d="M12 3v18m-7-7 7 7 7-7"/>',
+    panel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18M18 8h-1m1 4h-1"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     logo: '<rect width="24" height="24" rx="6" fill="currentColor" stroke="none"/><g stroke="var(--primary-ink)" stroke-width="2.2"><rect x="5" y="4" width="6" height="14" rx="3"/><rect x="5" y="15" width="14" height="6" rx="3"/></g><path d="m17 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="var(--primary-ink)" stroke="none"/>',
   };

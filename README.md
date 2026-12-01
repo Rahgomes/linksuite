@@ -31,7 +31,7 @@ Every feature is marked in the popup: **LOCAL** runs on your computer with no AI
 
 | | Feature | Runs |
 |---|---|---|
-| <img alt="Overview tab with score ring 71 and a checklist" src="docs/images/overview.png" width="240"> | **Profile score**<br>A 0 to 100 score from 15 weighted checks (headline, About, role descriptions, skills, education, custom URL...), each with a one-line fix. | LOCAL |
+| <img alt="Overview tab with score ring 71 and a checklist" src="docs/images/overview.png" width="240"> | **Profile score**<br>A 0 to 100 score from 15 weighted checks (headline, About, role descriptions, skills, education, custom URL...), each with a one-line fix. Levels: Needs work, Good (55), Strong (75), All-star (90) and Champion, reserved for 100 with every check complete. | LOCAL |
 | <img alt="Keywords tab with chips and per-section counts" src="docs/images/keywords.png" width="240"> | **Keyword counter**<br>Type the terms you want to be found for. See how many times each appears in headline, About, experience and skills, and highlight them on the page. Knows aliases (React = ReactJS) and technical tokens (C#, .NET, Node.js). | LOCAL |
 | <img alt="Job tab with 70% match and missing terms" src="docs/images/job.png" width="240"> | **Job match**<br>Paste a job post. Get a match percentage, the terms you already cover, and the missing ones ranked by "required" and "nice to have". One click adds a term to your keywords. | LOCAL |
 | <img alt="AI tab with recommended skills, priority and type" src="docs/images/ai.png" width="240"> | **AI advisor**<br>Give a career goal ("senior front-end, remote"). Get area, seniority, strengths, gaps and up to 20 recommended skills with priority and reason. Rewrite headline and About for the goal or for the pasted job. | AI |
@@ -70,6 +70,8 @@ Updating from 1.x keeps your Groq key, language and endorsement history.
 3. **Keywords**: add the terms you want to rank for. **Job**: paste a job description and click **Compare**.
 4. **Export** opens the report, ready to print or save as Markdown.
 5. To endorse, open a connection's `linkedin.com/in/<name>/details/skills/` page (badge **ON**) and use the **Endorse** tab.
+
+The popup closes when the page changes. To keep LinkSuite open while you browse LinkedIn, click the panel icon in its header: it moves to the browser's side panel (Chrome 116+, Edge) or sidebar (Firefox) and follows the tab you are on.
 
 ### AI setup (optional)
 

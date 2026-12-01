@@ -4,7 +4,11 @@
   "version": "2.0.0",
   "description": "LinkedIn profile toolkit: score, keyword counter, job match, AI advice with your own model, and one-click endorsements.",
   "minimum_chrome_version": "121",
-  "permissions": ["storage", "activeTab"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel"
+  ],
   "host_permissions": [
     "https://www.linkedin.com/*",
     "https://api.groq.com/*",
@@ -15,15 +19,23 @@
     "https://api.deepseek.com/*",
     "https://api.mistral.ai/*"
   ],
-  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
   "background": {
     "service_worker": "background/service-worker.js",
-    "scripts": ["background/service-worker.js"],
+    "scripts": [
+      "background/service-worker.js"
+    ],
     "type": "module"
   },
   "content_scripts": [
     {
-      "matches": ["https://www.linkedin.com/in/*"],
+      "matches": [
+        "https://www.linkedin.com/in/*"
+      ],
       "js": [
         "lib/text.js",
         "lib/terms.js",
@@ -44,11 +56,41 @@
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "LinkSuite",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
-  "options_ui": { "page": "options/options.html", "open_in_tab": true },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "browser_specific_settings": {
-    "gecko": { "id": "linksuite@rahgomes.github.io", "strict_min_version": "128.0" }
+    "gecko": {
+      "id": "linksuite@rahgomes.github.io",
+      "strict_min_version": "128.0"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "sidebar_action": {
+    "default_panel": "popup/popup.html",
+    "default_title": "LinkSuite",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "open_at_install": false
   }
 }

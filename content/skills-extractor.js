@@ -56,11 +56,17 @@ LINKSUITE.SkillsExtractor = {
     var isOwnProfile = LINKSUITE.Selectors.isOwnProfile();
     var canEndorse = LINKSUITE.Selectors.canEndorse(skillCards);
     var skills = [];
+    var seen = {};
 
     cardArray.forEach(function (card) {
       if (!card) return;
 
       var name = LINKSUITE.Selectors.getSkillName(card);
+      // Section headers and wrappers share the skill componentkey but have no skill name.
+      if (!name || name === 'Unknown Skill') return;
+      var dedupe = name.toLowerCase();
+      if (seen[dedupe]) return;
+      seen[dedupe] = true;
       var button = LINKSUITE.Selectors.getEndorseButton(card);
       var endorsementCount = LINKSUITE.Selectors.getEndorsementCount(card);
       var isEndorsed = LINKSUITE.Selectors.isEndorsed(button);

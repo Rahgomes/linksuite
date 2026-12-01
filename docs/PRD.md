@@ -58,7 +58,7 @@ Weighted checklist, each item with status (done, improve, missing), weight, and 
 | Location | 3 | set |
 | Industry | 2 | set |
 
-Grade: 90+ All-star, 75+ Strong, 55+ Good, below Needs work.
+Grade: 100 Champion (only when every check is done and the full profile was read), 90+ All-star, 75+ Strong, 55+ Good, below Needs work. The Overview card lists the levels on demand.
 
 ### F3 Keyword counter
 - User types keywords (chips, saved). Suggested chips come from the career goal and the last job post.
@@ -100,7 +100,7 @@ Keeps 1.5 behavior (single, bulk, live progress, stop) and adds: confirmation be
 - Keys stored only in `chrome.storage.local`; never synced.
 
 ### F10 Design
-Popup 400 × up to 600 px. Header with logo, profile chip and settings. Tabs: Overview, Keywords, Job, AI, Endorse. Each feature shows its badge. States for: not on LinkedIn, LinkedIn but not a profile, loading, partial data, error with retry. System theme with manual override. Inline SVG icon set, no emoji as UI icons. WCAG AA contrast, visible focus, keyboard navigation, `prefers-reduced-motion`.
+Popup 400 × up to 600 px, or the browser side panel (Chrome `side_panel`, Firefox `sidebar_action`), which stays open across LinkedIn navigation and follows the active tab. Header with logo, profile chip and settings. Tabs: Overview, Keywords, Job, AI, Endorse. Each feature shows its badge. States for: not on LinkedIn, LinkedIn but not a profile, loading, partial data, error with retry. System theme with manual override. Inline SVG icon set, no emoji as UI icons. WCAG AA contrast, visible focus, keyboard navigation, `prefers-reduced-motion`.
 
 ## 4. Compatibility
 
