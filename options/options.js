@@ -168,6 +168,16 @@
   async function providerOperation(kind) {
     var p = provider();
     if (!p) return;
+    // Built-in providers are optional hosts: ask for this one only, inside the click (Firefox needs that).
+    if (!p.custom && p.origin) {
+      var allowed = await chrome.permissions.request({ origins: [p.origin] }).catch(function () {
+        return false;
+      });
+      if (!allowed) {
+        $('connection-status').textContent = t('error.permission');
+        return;
+      }
+    }
     var version = providerVersion,
       operation = ++operationVersion,
       config = cfg(),

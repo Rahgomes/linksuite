@@ -22,8 +22,6 @@
       return;
     }
 
-    console.log('[LinkSuite] Skills page detected, initializing...');
-
     // Wait for DOM to settle after SPA navigation
     setTimeout(function () {
       refreshSkills();
@@ -73,14 +71,11 @@
           canEndorse: canEndorse,
         },
       });
-
-      console.log('[LinkSuite] Skills data updated: ' + skills.length + ' skills for ' + profileName +
-                  ' (ownProfile=' + isOwnProfile + ', canEndorse=' + canEndorse + ')');
     }).catch(function (e) {
       console.error('[LinkSuite] Failed to extract skills:', e);
       chrome.runtime.sendMessage({
         type: MSG.SELECTOR_FAILURE,
-        data: { error: e.message, url: location.href },
+        data: { error: e.message },
       });
     });
   }
@@ -145,6 +140,10 @@
           });
         }, function (skill) {
           chrome.runtime.sendMessage({ type: MSG.SKILL_ENDORSED, data: { skillId: skill.id } });
+          // Count it now and stop as soon as today's limit is reached (also across tabs).
+          chrome.runtime.sendMessage({ type: 'ls:endorsed-one', data: { skillId: skill.id } }).then(function (r) {
+            if (r && r.ok && r.today >= r.cap) LINKSUITE.Endorser.abort();
+          }).catch(function () {});
         }).then(function (results) {
           results.profileName = LINKSUITE.Selectors.getProfileName();
           chrome.runtime.sendMessage({
@@ -205,13 +204,10 @@
 
   // Start navigation watcher
   LINKSUITE.NavigationWatcher.start(function (newUrl) {
-    console.log('[LinkSuite] Navigation detected:', newUrl);
     LINKSUITE.Highlighter.stop();
     initialize();
   });
 
   // Initial check
   initialize();
-
-  console.log('[LinkSuite] Content script loaded');
 })();

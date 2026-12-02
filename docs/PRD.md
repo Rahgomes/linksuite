@@ -111,7 +111,7 @@ Popup 400 × up to 600 px, or the browser side panel (Chrome `side_panel`, Firef
 | Browser | Support |
 |---|---|
 | Chrome 121+, Edge 121+, Brave, Opera, Vivaldi, Arc | full |
-| Firefox 128+ | full; LinkedIn access is granted by the user on first run (Firefox makes host access opt-in) |
+| Firefox 140+ | full; LinkedIn access is granted by the user on first run (Firefox makes host access opt-in) |
 | Safari | out of scope |
 
 - Manifest declares both `background.service_worker` (Chromium) and `background.scripts` (Firefox).
@@ -125,7 +125,7 @@ Popup 400 × up to 600 px, or the browser side panel (Chrome `side_panel`, Firef
 | `storage` | settings, cache, history |
 | `activeTab` | read the current tab URL from the popup |
 | host `www.linkedin.com` | read the profile, endorse |
-| host for each listed AI provider | call the model the user configured |
+| optional host for each listed AI provider | requested on the first use of that provider; call the model the user configured |
 | optional host `https://*/*`, `http://localhost/*` | only for a custom endpoint, requested when the user saves it |
 
 ## 6. Delivery

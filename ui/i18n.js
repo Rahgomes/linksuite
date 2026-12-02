@@ -245,6 +245,12 @@
       'error.no_key': 'Set up your provider and API key in Settings.',
       'error.auth': 'The provider rejected your key. Check it in Settings.',
       'error.quota': 'Your provider quota is exhausted. Check your plan.',
+      aiSends:
+        'On click, your professional profile text (no name, no photo) and career goal go to {provider}, with your key.',
+      aiSendsJob:
+        'On click, your professional profile text (no name, no photo), career goal and the pasted job go to {provider}, with your key.',
+      'error.permission':
+        'LinkSuite needs your permission to reach this AI provider. Click again and choose Allow.',
       'error.rate_limit': 'Too many requests. Wait a moment and try again.',
       'error.model': 'This model is unavailable. Choose another in Settings.',
       'error.network': 'Could not connect. Check your connection and try again.',
@@ -543,6 +549,12 @@
       'error.no_key': 'Configure seu provedor e chave de API em Configurações.',
       'error.auth': 'O provedor recusou sua chave. Confira em Configurações.',
       'error.quota': 'A cota do provedor acabou. Confira seu plano.',
+      aiSends:
+        'Ao clicar, o texto profissional do perfil (sem nome e sem foto) e o seu objetivo vão para {provider}, com a sua chave.',
+      aiSendsJob:
+        'Ao clicar, o texto profissional do perfil (sem nome e sem foto), o seu objetivo e a vaga colada vão para {provider}, com a sua chave.',
+      'error.permission':
+        'O LinkSuite precisa da sua permissão para acessar esse provedor de IA. Clique de novo e escolha Permitir.',
       'error.rate_limit': 'Muitas solicitações. Aguarde um pouco e tente novamente.',
       'error.model': 'Este modelo está indisponível. Escolha outro em Configurações.',
       'error.network': 'Não foi possível conectar. Verifique sua conexão e tente novamente.',

@@ -909,7 +909,7 @@
       b.disabled = !!(state.ai[key] && state.ai[key].loading);
       return b;
     });
-    ai.replaceChildren(el('div', { class: 'actions' }, buttons));
+    ai.replaceChildren(el('div', { class: 'actions' }, buttons), aiDisclosure(false));
     var jobButton = U.button(
       t('jobRewrite'),
       'sparkles',
@@ -920,7 +920,19 @@
     );
     jobButton.disabled =
       !state.settings.lastJob.trim() || !!(state.ai.jobRewrite && state.ai.jobRewrite.loading);
-    job.replaceChildren(jobButton);
+    job.replaceChildren(jobButton, aiDisclosure(true));
+  }
+  /** Always visible: what an AI click sends, and to whom. */
+  function aiDisclosure(withJob) {
+    var p = (state.providers || []).find(function (x) {
+      return x.id === state.settings.ai.provider;
+    });
+    return el('p', { class: 'ai-disclosure' }, [
+      LS.iconNode('shield', 14),
+      el('span', {
+        text: t(withJob ? 'aiSendsJob' : 'aiSends', { provider: p ? p.label : t('provider') }),
+      }),
+    ]);
   }
   function restoreAI() {
     var keys = ['analysis', 'rewrite'];
@@ -931,7 +943,22 @@
       }),
     );
   }
+  /** Ask for the chosen provider's address on the first AI click (it is not granted at install). */
+  function askProviderAccess() {
+    var id = state.settings.ai && state.settings.ai.provider;
+    var p = (state.providers || []).find(function (x) {
+      return x.id === id;
+    });
+    if (!p || !p.origin) return Promise.resolve(true);
+    return chrome.permissions.request({ origins: [p.origin] }).catch(function () {
+      return false;
+    });
+  }
   async function runAI(key, force, cacheOnly) {
+    if (!cacheOnly && !(await askProviderAccess())) {
+      U.toast(t('error.permission'), 'error');
+      return;
+    }
     var token = ((state.ai[key] && state.ai[key].token) || 0) + 1;
     state.ai[key] = { token: token, loading: !cacheOnly };
     renderAIResult(key);

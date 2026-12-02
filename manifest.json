@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "LinkSuite",
   "version": "2.0.0",
-  "description": "LinkedIn profile toolkit: score, keyword counter, job match, AI advice with your own model, and one-click endorsements.",
+  "description": "Score your LinkedIn profile, count keywords and compare it with job posts, all locally. Optional AI advice with your own key.",
   "minimum_chrome_version": "121",
   "permissions": [
     "storage",
@@ -10,16 +10,16 @@
     "sidePanel"
   ],
   "host_permissions": [
-    "https://www.linkedin.com/*",
+    "https://www.linkedin.com/*"
+  ],
+  "optional_host_permissions": [
     "https://api.groq.com/*",
     "https://openrouter.ai/*",
     "https://api.openai.com/*",
     "https://generativelanguage.googleapis.com/*",
     "https://api.anthropic.com/*",
     "https://api.deepseek.com/*",
-    "https://api.mistral.ai/*"
-  ],
-  "optional_host_permissions": [
+    "https://api.mistral.ai/*",
     "https://*/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
@@ -76,7 +76,15 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "linksuite@rahgomes.github.io",
-      "strict_min_version": "128.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "personallyIdentifyingInfo",
+          "websiteContent",
+          "authenticationInfo",
+          "locationInfo"
+        ]
+      }
     }
   },
   "side_panel": {

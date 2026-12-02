@@ -34,8 +34,6 @@ LINKSUITE.NavigationWatcher = {
     this._intervalId = setInterval(() => {
       this._checkUrlChange();
     }, 1000);
-
-    console.log('[LinkSuite] Navigation watcher started');
   },
 
   stop() {
@@ -48,7 +46,6 @@ LINKSUITE.NavigationWatcher = {
       this._intervalId = null;
     }
     this._callbacks = [];
-    console.log('[LinkSuite] Navigation watcher stopped');
   },
 
   _checkUrlChange() {

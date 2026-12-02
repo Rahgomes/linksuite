@@ -40,6 +40,11 @@ chrome.runtime.onInstalled.addListener(function (details) {
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   var handler = HANDLERS[message && message.type];
   if (!handler) return false;
+  // Only our own pages (popup, side panel, options, report) may use AI and settings handlers;
+  // content scripts on LinkedIn may only report endorsement events.
+  var fromExtensionPage = sender && sender.id === chrome.runtime.id && String(sender.url || '').indexOf(chrome.runtime.getURL('')) === 0;
+  var fromContent = sender && sender.id === chrome.runtime.id && sender.tab && CONTENT_MESSAGES[message.type];
+  if (!fromExtensionPage && !fromContent) return false;
   Promise.resolve()
     .then(function () { return handler(message.data || {}, sender); })
     .then(function (result) { sendResponse(Object.assign({ ok: true }, result)); })
@@ -49,12 +54,17 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   return true; // async
 });
 
+var CONTENT_MESSAGES = { 'linksuite:endorsement-complete': 1, 'ls:endorsed-one': 1, 'ls:endorse-quota': 1, 'linksuite:selector-failure': 1 };
+
 var HANDLERS = {
   'linksuite:endorsement-complete': function (data, sender) {
     return recordEndorsements(data, sender).then(function () { return {}; });
   },
   'ls:endorsed-one': function () {
-    return Settings.addEndorsed(1).then(function (today) { return { today: today }; });
+    // Counted one by one, as each endorsement happens, so two tabs share the same daily limit.
+    return Promise.all([Settings.addEndorsed(1), Settings.load()]).then(function (r) {
+      return { today: r[0], cap: r[1].endorse.dailyCap };
+    });
   },
   'ls:endorse-quota': async function () {
     var s = await Settings.load();
@@ -68,7 +78,7 @@ var HANDLERS = {
   'ls:ai-providers': function () {
     var list = Object.keys(PROVIDERS).map(function (id) {
       var p = PROVIDERS[id];
-      return { id: id, label: p.label, keyUrl: p.keyUrl, keyPrefix: p.keyPrefix, freeTier: !!p.freeTier, keyOptional: !!p.keyOptional, custom: id === 'custom' };
+      return { id: id, origin: id === 'custom' ? '' : originFor(id, {}), label: p.label, keyUrl: p.keyUrl, keyPrefix: p.keyPrefix, freeTier: !!p.freeTier, keyOptional: !!p.keyOptional, custom: id === 'custom' };
     });
     return { providers: list };
   },
@@ -124,6 +134,10 @@ async function runAI(kind, data) {
   // cacheOnly: the popup restores the last answer on open without spending a request.
   if (data.cacheOnly) return { result: null, provider: id, providerLabel: PROVIDERS[id].label };
 
+  var origin = originFor(id, cfg);
+  if (origin && !(await chrome.permissions.contains({ origins: [origin] }))) {
+    var e3 = new Error('Allow access to the AI provider first.'); e3.code = 'permission'; throw e3;
+  }
   var prompt = kind === 'analyze'
     ? analysisPrompt(profile, { lang: lang, goal: goal })
     : rewritePrompt(profile, { lang: lang, goal: goal, job: data.job, missing: data.missing });
@@ -195,5 +209,5 @@ async function recordEndorsements(results, sender) {
   history.push({ timestamp: Date.now(), url: sender && sender.tab ? sender.tab.url : '', results: results });
   if (history.length > 100) history = history.slice(-100);
   await chrome.storage.local.set({ endorsementHistory: history });
-  if (results && results.endorsed) await Settings.addEndorsed(results.endorsed);
+  // The daily counter was already updated per endorsement (ls:endorsed-one).
 }

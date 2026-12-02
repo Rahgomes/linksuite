@@ -12,7 +12,7 @@
 
 **LinkSuite** is a browser extension that tells you how a LinkedIn profile reads to a recruiter: a score with a fix list, how often your keywords appear, and how well the profile matches a job post. All of that runs on your computer, without AI. If you want more, plug in the AI model you already use (Groq, OpenAI, Gemini, Claude, OpenRouter, a local model) for a written analysis and headline rewrites.
 
-No build step, no server, no account. Your data stays in your browser.
+No build step, no server, no account. Your data stays in your browser, unless you choose to send it to an AI provider.
 
 <p align="center">
   <img alt="Demo: profile score 71 with its levels, keywords counted with local tips and the roles that mention them, a job post compared at 70%, then the AI advisor recommending skills." src="docs/images/demo.gif" width="420">
@@ -49,7 +49,7 @@ The store listings are on the way. Until then, install from source in a minute.
 | Microsoft Edge 121+ | yes | yes, where Edge supports the side panel API |
 | Brave, Vivaldi, Arc | yes | when the browser supports the side panel API |
 | Opera | yes | no (the panel button is hidden) |
-| Firefox 128+ | yes | yes (sidebar) |
+| Firefox 140+ | yes | yes (sidebar) |
 
 All Chromium browsers run the same build. The panel button only appears where the browser supports it.
 
@@ -60,7 +60,7 @@ All Chromium browsers run the same build. The panel button only appears where th
 3. Click **Load unpacked** and pick the `linksuite` folder.
 4. Pin LinkSuite to the toolbar.
 
-**Firefox** (version 128 or newer)
+**Firefox** (version 140 or newer)
 
 1. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**.
 2. Pick `manifest.json` inside the `linksuite` folder.
@@ -92,7 +92,7 @@ Open **Settings**, choose a provider, paste your key and click **Test connection
 | DeepSeek, Mistral | no | provider console |
 | Custom (OpenAI-compatible, e.g. Ollama or LM Studio) | your own hardware | your URL |
 
-Custom endpoints ask for permission to that address only when you save them.
+LinkSuite asks for permission to reach a provider the first time you use it; nothing is granted at install except LinkedIn. Custom endpoints ask for that one address when you save them.
 
 ## Privacy
 

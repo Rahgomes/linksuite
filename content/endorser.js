@@ -88,7 +88,7 @@ LINKSUITE.Endorser = {
             resolve(results);
           }
         }).catch(function (e) {
-          console.error('[LinkSuite] Failed to endorse "' + skill.name + '":', e);
+          console.error('[LinkSuite] Failed to endorse a skill:', e && e.message);
           results.failed++;
 
           if (index < unendorsed.length - 1 && !self._abortRequested) {

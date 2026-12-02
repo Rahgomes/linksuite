@@ -15,12 +15,10 @@ LINKSUITE.Selectors = {
       try {
         var result = strategies[i]();
         if (result && (result instanceof Element || (result.length && result.length > 0))) {
-          console.log('[LinkSuite] Found "' + elementName + '" via tier ' + (i + 1));
           return result;
         }
         // Handle arrays (non-NodeList)
         if (Array.isArray(result) && result.length > 0) {
-          console.log('[LinkSuite] Found "' + elementName + '" via tier ' + (i + 1));
           return result;
         }
       } catch (e) {
@@ -259,7 +257,7 @@ LINKSUITE.Selectors = {
     ]);
 
     if (!el) {
-      console.warn('[LinkSuite] Failed to find skill name. Card text:', (skillCard.innerText || '').substring(0, 200));
+      console.warn('[LinkSuite] Failed to find a skill name in one card');
     }
 
     return el ? el.textContent.trim() : 'Unknown Skill';

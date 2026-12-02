@@ -302,3 +302,18 @@ html.panel #content {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+
+/* What an AI click sends: always visible next to the AI buttons */
+.ai-disclosure {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.ai-disclosure svg {
+  flex: none;
+  margin-top: 2px;
+}
