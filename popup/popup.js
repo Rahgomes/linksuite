@@ -348,9 +348,9 @@
             })
             .join(''),
         }),
-        el('span', { class: 'identity', title: name + ' · ' + state.profile.headline }, [
+        el('span', { class: 'identity' }, [
           el('strong', { text: name }),
-          ' · ' + state.profile.headline,
+          state.profile.headline ? el('span', { class: 'headline', text: state.profile.headline }) : null,
         ]),
       );
       $('partial').hidden = !response.partial;
@@ -497,6 +497,8 @@
       el('h3', { text: t('checklist') }),
       U.checklist(s),
     );
+    var langCard = U.languageCard(LS.profile.languageInsight(state.profile));
+    if (langCard) panel.append(langCard);
     if (state.profile.skillsTotal > state.profile.skills.length)
       panel.append(
         el('div', { class: 'notice stack' }, [
@@ -820,6 +822,7 @@
       U.title('ai', ['AI']),
       el('label', { for: 'career-goal', text: t('careerGoal') }),
       goal,
+      U.infoTip('goalInfo'),
       el('div', { id: 'ai-controls', class: 'stack' }),
       el('div', { id: 'ai-analysis', class: 'ai-results' }),
       el('div', { id: 'ai-rewrite', class: 'ai-results' }),

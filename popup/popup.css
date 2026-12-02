@@ -26,7 +26,7 @@ header {
 }
 #profile-chip {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   padding: 8px 16px 12px;
   background: var(--surface);
@@ -44,10 +44,23 @@ header {
   color: var(--primary);
 }
 #profile-chip .identity {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
   color: var(--text-2);
+}
+#profile-chip .identity strong {
+  font-size: 13px;
+}
+/* The full headline under the name: up to 4 lines, which fits LinkedIn's 220 characters. */
+#profile-chip .headline {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 #profile-chip strong {
   color: var(--text);
@@ -90,8 +103,8 @@ header {
 }
 #content {
   overflow-y: auto;
+  flex: 1 1 auto;
   min-height: 200px;
-  max-height: 440px;
   padding: 16px;
   scrollbar-width: thin;
 }
@@ -267,8 +280,15 @@ header {
 }
 
 /* Side panel (Chrome) and sidebar (Firefox): fill the available space */
+html.panel,
+html.panel body {
+  height: 100%;
+}
 html.panel body {
   width: auto;
   max-height: none;
-  height: 100vh;
+  min-height: 100vh;
+}
+html.panel #content {
+  min-height: 0;
 }

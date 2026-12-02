@@ -262,12 +262,43 @@
           ]),
           el('div', { class: 'stack' }, [
             el(
+              'ul',
+              { class: 'kw-tips' },
+              (row.tips || []).map(function (tip) {
+                return el('li', { class: tip.code === 'strong' ? 'good' : '' }, [
+                  LS.iconNode(tip.code === 'strong' ? 'circle-check' : 'lightbulb', 16),
+                  el('span', { text: LS.i18n.t('tip.' + tip.code, { n: tip.n }) }),
+                ]);
+              }),
+            ),
+            el(
               'div',
               { class: 'section-grid' },
               result.sections.map(function (key) {
-                return el('small', { text: LS.i18n.t('section.' + key) + ': ' + row.counts[key] });
+                return el('small', {
+                  class: row.counts[key] ? '' : 'zero',
+                  text: LS.i18n.t('section.' + key) + ': ' + row.counts[key],
+                });
               }),
             ),
+            row.roles && row.roles.length
+              ? el('div', { class: 'kw-roles' }, [
+                  el('strong', { text: LS.i18n.t('inRoles') }),
+                  el(
+                    'ul',
+                    {},
+                    row.roles.map(function (role) {
+                      return el('li', {}, [
+                        el('span', {
+                          class: 'grow',
+                          text: [role.title, role.company].filter(Boolean).join(' · '),
+                        }),
+                        el('small', { text: '×' + role.count }),
+                      ]);
+                    }),
+                  ),
+                ])
+              : null,
             row.missingIn.length
               ? el('p', {
                   class: 'muted',
@@ -284,6 +315,47 @@
         ]);
       }),
     );
+  }
+  /** "Profile language" advice: LinkedIn's language versions against the language the text is written in. */
+  function languageCard(info) {
+    if (!info) return null;
+    var lang = LS.i18n.lang || document.documentElement.lang || 'en';
+    var names;
+    try {
+      names = new Intl.DisplayNames([lang], { type: 'language' });
+    } catch (_) {
+      names = {
+        of: function (c) {
+          return c;
+        },
+      };
+    }
+    function name(code) {
+      return code ? names.of(code) || code : '';
+    }
+    var ok = info.code === 'multi' || info.code === 'single';
+    return el('div', { class: 'card stack lang-card' + (info.code === 'mismatch' ? ' warn' : '') }, [
+      el('div', { class: 'row' }, [
+        LS.iconNode('globe', 18),
+        el('h3', { class: 'grow', text: LS.i18n.t('profileLanguage') }),
+        el('span', { class: 'pill', text: info.locales.map(name).join(' · ') }),
+      ]),
+      el('p', {
+        text: LS.i18n.t('lang.' + info.code, {
+          primary: name(info.primary),
+          content: name(info.content === 'mixed' ? '' : info.content),
+          list: info.locales.map(name).join(', '),
+        }),
+      }),
+      ok ? null : el('small', { class: 'muted', text: LS.i18n.t('lang.how') }),
+    ]);
+  }
+  /** A small "What is this?" disclosure: an info icon that opens one paragraph. */
+  function infoTip(key) {
+    return el('details', { class: 'info-tip' }, [
+      el('summary', {}, [LS.iconNode('info', 14), el('span', { text: LS.i18n.t('whatIsThis') })]),
+      el('p', { text: LS.i18n.t(key) }),
+    ]);
   }
   function textList(key, values, cls) {
     return el('section', { class: 'stack ' + (cls || '') }, [
@@ -401,6 +473,8 @@
     saver: saver,
     checklist: checklist,
     keywordMatrix: keywordMatrix,
+    languageCard: languageCard,
+    infoTip: infoTip,
     analysis: analysis,
     rewrite: rewrite,
   };

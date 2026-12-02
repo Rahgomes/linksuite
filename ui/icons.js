@@ -36,6 +36,10 @@
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     'eye-off': '<path d="m3 3 18 18M9 5c6-2 11 4 13 7l-3 4M6 6l-4 6s5 9 14 6M10 10l4 4"/>',
     highlighter: '<path d="m9 14 8-11 5 5-11 8ZM9 14l-3 3 3 3 3-4M2 22h9"/>',
+    globe:
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>',
+    lightbulb:
+      '<path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
     lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 4v3"/>',
     shield: '<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6Z"/>',

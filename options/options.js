@@ -298,6 +298,7 @@
             el('span', { id: 'free-tier', class: 'pill', text: t('freeTier') }),
           ]),
           chooser,
+          U.infoTip('providerInfo'),
         ]),
         el('div', { id: 'provider-fields', class: 'stack' }, [
           el('div', { class: 'field' }, [
@@ -345,15 +346,42 @@
       'endorsements',
       4,
       [
+        el('div', { class: 'notice stack pace-note' }, [
+          el('strong', { text: t('paceTitle') }),
+          el('p', { text: t('paceText') }),
+          U.button(t('paceApply'), 'check', applyRecommendedPace, 'small'),
+        ]),
         el('div', { class: 'form-grid' }, fields),
         el('p', { id: 'endorse-validation', class: 'status danger', role: 'status' }),
         el('label', { for: 'confirm-bulk', class: 'check-label' }, [checkbox, t('confirmBulk')]),
         el('small', { id: 'today' }),
-        el('h3', { text: t('history') }),
+        el('div', { class: 'row' }, [
+          el('h3', { class: 'grow', text: t('history') }),
+          U.button(t('clearHistory'), 'trash', clearHistory, 'small'),
+        ]),
         el('ul', { id: 'history', class: 'list' }),
       ],
       ['LOCAL'],
     );
+  }
+  // No published LinkedIn limit exists; these values keep the pace close to a person clicking by hand.
+  var RECOMMENDED_PACE = { dailyCap: 40, delayMin: 2000, delayMax: 5000 };
+  function applyRecommendedPace() {
+    Object.keys(RECOMMENDED_PACE).forEach(function (key) {
+      $(key).value = RECOMMENDED_PACE[key];
+    });
+    saveEndorse();
+    U.toast(t('saved'));
+  }
+  async function clearHistory() {
+    if (!(await U.confirmSheet(t('clearHistoryConfirm')))) return;
+    try {
+      // The daily counter stays: clearing the list must not reset today's limit.
+      await chrome.storage.local.set({ endorsementHistory: [] });
+      await refreshHistory();
+    } catch (e) {
+      fail(e);
+    }
   }
   function saveEndorse() {
     var cap = Number($('dailyCap').value),
@@ -513,7 +541,7 @@
             }),
           ),
         ]),
-        section('careerGoal', 3, [field('careerGoal', goal)]),
+        section('careerGoal', 3, [field('careerGoal', goal), U.infoTip('goalInfo')]),
         buildEndorse(),
         buildAppearance(),
         buildData(),
@@ -541,6 +569,12 @@
           target: '_blank',
           rel: 'noopener noreferrer',
           text: t('issue'),
+        }),
+        el('a', {
+          href: 'https://github.com/Rahgomes/linksuite#contributing',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: t('contribute'),
         }),
       );
       document.addEventListener('focusout', function () {

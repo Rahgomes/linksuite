@@ -33,6 +33,7 @@ Badge legend: `LOCAL` runs without AI · `AI` needs a provider key · `LOCAL + A
 
 ### F1 Profile reader
 - Primary source: `GET /voyager/api/identity/dash/profiles?q=memberIdentity&memberIdentity=<slug>&decorationId=com.linkedin.voyager.dash.deco.identity.profile.FullProfileWithEntities-<n>` with the page's `csrf-token` (value of the `JSESSIONID` cookie). This is the request the profile page itself makes.
+- Also read when present: patents, test scores and organizations. Seen in the RSC profile but not in this request (out of scope for now): recommendations received, Featured, Services, Causes.
 - Normalized model: name, headline, about, location, industry, photo, banner, public id, positions (title, company, dates, description), skills, education, certifications, languages, projects, volunteering, honors, publications.
 - Fallback: read the open page (name, headline, about, visible skills). The UI marks the result as partial.
 - Cache: 10 minutes per profile, cleared by the refresh button.
@@ -58,12 +59,15 @@ Weighted checklist, each item with status (done, improve, missing), weight, and 
 | Location | 3 | set |
 | Industry | 2 | set |
 
+Profile language (not scored): LinkedIn's language versions (`primaryLocale`, `supportedLocales`) against the language the text is written in (word lists, EN and PT). Advice when they differ, when the text mixes languages, or when only one version exists.
+
 Grade: 100 Champion (only when every check is done and the full profile was read), 90+ All-star, 75+ Strong, 55+ Good, below Needs work. The Overview card lists the levels on demand.
 
 ### F3 Keyword counter
 - User types keywords (chips, saved). Suggested chips come from the career goal and the last job post.
 - Matching is case and accent insensitive, respects word boundaries, keeps technical tokens intact (`C++`, `C#`, `.NET`, `Node.js`) and knows common aliases (`React` = `React.js` = `ReactJS`).
 - Output: matrix keyword × section (headline, about, experience, skills, education, certifications, projects), total, and a "coverage" line: a keyword that appears in headline, about, experience and skills is fully covered.
+- Each keyword opens into local tips (absent, only in Skills, not in headline, not in Skills, not in About, few mentions, a single role, well covered) and the list of roles that mention it.
 - Highlight on page with the CSS Custom Highlight API (no DOM changes, so LinkedIn's own scripts are not disturbed). Toggle on and off.
 
 ### F4 Job match
@@ -81,7 +85,7 @@ Headline (3 options, 220 char limit) and about (1 draft) for the career goal or 
 Report page with score, checklist, keywords, job match and AI results. Download Markdown; print to PDF with a print stylesheet.
 
 ### F8 Skill endorser
-Keeps 1.5 behavior (single, bulk, live progress, stop) and adds: confirmation before bulk, daily cap (default 40, configurable), history view, button "Open skills page" from any profile.
+Keeps 1.5 behavior (single, bulk, live progress, stop) and adds: default pace 2 to 5 s with a "use recommended values" button and an explanation, a clearable history (the daily counter is kept), confirmation before bulk, daily cap (default 40, configurable), history view, button "Open skills page" from any profile.
 
 ### F9 AI providers
 | Provider | API style | Default model rule |

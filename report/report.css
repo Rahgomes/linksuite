@@ -182,3 +182,13 @@ body {
     padding: 20px;
   }
 }
+
+.report-tips {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.report-tips li {
+  margin-bottom: 4px;
+}

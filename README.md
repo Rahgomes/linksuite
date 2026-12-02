@@ -15,15 +15,8 @@
 No build step, no server, no account. Your data stays in your browser.
 
 <p align="center">
-  <img alt="Demo: profile score 71, keywords added and counted, a job post compared at 70%, then the AI advisor recommending skills." src="docs/images/demo.gif" width="420">
+  <img alt="Demo: profile score 71 with its levels, keywords counted with local tips and the roles that mention them, a job post compared at 70%, then the AI advisor recommending skills." src="docs/images/demo.gif" width="420">
 </p>
-
-## Features
-
-| | |
-|---|---|
-| <img alt="Skill Endorser listing eight skills with endorsement counts" src="docs/images/skills.png" width="320"> | **Skill Endorser**<br>Open a connection's *Skills* page and endorse one skill or all of them in one click. Each row turns green as it is endorsed, and you can stop at any time.<br><br>• Human pace: random 0.8 to 2.5 s between clicks<br>• Detects your own profile and non-connections<br>• Loads long, lazy-loaded skill lists with *Scroll Down* |
-| <img alt="AI Skills Advisor with profile summary, strengths and recommended skills" src="docs/images/ai-advisor.png" width="320"> | **AI Skills Advisor** ★<br>Reads the profile (headline, about, positions, current skills) and returns:<br><br>• Area, seniority and a suggested focus<br>• Strengths and gaps<br>• Up to 20 recommended skills with priority, type and the reason<br><br>Works for any field, not only tech. Answers in the language of the interface. |
 
 ## Features
 
@@ -31,12 +24,14 @@ Every feature is marked in the popup: **LOCAL** runs on your computer with no AI
 
 | | Feature | Runs |
 |---|---|---|
-| <img alt="Overview tab with score ring 71 and a checklist" src="docs/images/overview.png" width="240"> | **Profile score**<br>A 0 to 100 score from 15 weighted checks (headline, About, role descriptions, skills, education, custom URL...), each with a one-line fix. Levels: Needs work, Good (55), Strong (75), All-star (90) and Champion, reserved for 100 with every check complete. | LOCAL |
-| <img alt="Keywords tab with chips and per-section counts" src="docs/images/keywords.png" width="240"> | **Keyword counter**<br>Type the terms you want to be found for. See how many times each appears in headline, About, experience and skills, and highlight them on the page. Knows aliases (React = ReactJS) and technical tokens (C#, .NET, Node.js). | LOCAL |
+| <img alt="Overview tab with score 71 and the five levels open" src="docs/images/overview.png" width="240"> | **Profile score**<br>A 0 to 100 score from 15 weighted checks (headline, About, role descriptions, skills, education, custom URL...), each with a one-line fix. Levels: Needs work, Good (55), Strong (75), All-star (90) and Champion, reserved for 100 with every check complete. Only pending items expand. | LOCAL |
+| <img alt="Profile language card: profile set to Portuguese, text written in English" src="docs/images/language.png" width="240"> | **Profile language**<br>Compares the language your profile is set to on LinkedIn with the language the text is actually written in, and tells you when to add a version in another language. | LOCAL |
+| <img alt="Keywords tab with a keyword opened: a tip, counts per section and the roles that mention it" src="docs/images/keywords.png" width="240"> | **Keyword counter**<br>Type the terms you want to be found for. See how many times each appears in headline, About, experience and skills, and highlight them on the page. Open a keyword for a tip ("not in your headline", "only listed in Skills") and the roles that mention it. Knows aliases (React = ReactJS) and technical tokens (C#, .NET, Node.js). | LOCAL |
 | <img alt="Job tab with 70% match and missing terms" src="docs/images/job.png" width="240"> | **Job match**<br>Paste a job post. Get a match percentage, the terms you already cover, and the missing ones ranked by "required" and "nice to have". One click adds a term to your keywords. | LOCAL |
 | <img alt="AI tab with recommended skills, priority and type" src="docs/images/ai.png" width="240"> | **AI advisor**<br>Give a career goal ("senior front-end, remote"). Get area, seniority, strengths, gaps and up to 20 recommended skills with priority and reason. Rewrite headline and About for the goal or for the pasted job. | AI |
-| <img alt="Endorse tab with all eight skills endorsed" src="docs/images/endorse.png" width="240"> | **Skill endorser**<br>On a connection's Skills page, endorse one skill or all of them, at a human pace, with confirmation and a daily limit. | LOCAL |
+| <img alt="Endorse tab with all eight skills endorsed" src="docs/images/endorse.png" width="240"> | **Skill endorser**<br>On a connection's Skills page, endorse one skill or all of them, at a human pace (2 to 5 s between clicks by default), with confirmation and a daily limit. | LOCAL |
 | | **Report**<br>Everything above in one page: print to PDF or download Markdown. | LOCAL |
+| <img alt="Settings page with AI provider, explanations and recommended endorsement pace" src="docs/images/settings.png" width="240"> | **Settings**<br>AI provider and key with a short explanation, career goal, endorsement pace with recommended values, history you can clear, theme, language and data tools. | LOCAL |
 
 Light and dark themes follow your system. Interface in English and Portuguese.
 
@@ -48,7 +43,17 @@ Light and dark themes follow your system. Interface in English and Portuguese.
 
 The store listings are on the way. Until then, install from source in a minute.
 
-**Chrome, Edge, Brave, Opera, Vivaldi, Arc** (version 121 or newer)
+| Browser | Popup | Side panel |
+|---|---|---|
+| Chrome 121+ | yes | yes (116+) |
+| Microsoft Edge 121+ | yes | yes, where Edge supports the side panel API |
+| Brave, Vivaldi, Arc | yes | when the browser supports the side panel API |
+| Opera | yes | no (the panel button is hidden) |
+| Firefox 128+ | yes | yes (sidebar) |
+
+All Chromium browsers run the same build. The panel button only appears where the browser supports it.
+
+**Chrome, Edge, Brave, Opera, Vivaldi, Arc**
 
 1. Download this repository (**Code → Download ZIP**) and unzip it, or `git clone https://github.com/Rahgomes/linksuite.git`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.

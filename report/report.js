@@ -91,6 +91,21 @@
       ]),
     );
   }
+  function tipText(tip) {
+    return t('tip.' + tip.code, { n: tip.n });
+  }
+  function keywordTips(result) {
+    return el(
+      'ul',
+      { class: 'report-tips' },
+      result.rows.map(function (row) {
+        return el('li', {}, [
+          el('strong', { text: row.keyword + ': ' }),
+          (row.tips || []).map(tipText).join(' '),
+        ]);
+      }),
+    );
+  }
   function render() {
     var p = snapshot.profile,
       score = snapshot.score;
@@ -110,11 +125,13 @@
         U.checklist(score, true),
       ]),
     );
+    var lang = U.languageCard(LS.profile.languageInsight(p));
+    if (lang) root.append(lang);
     root.append(
       section(
         'keywords',
         snapshot.keywords && snapshot.keywords.rows.length
-          ? [keywordTable(snapshot.keywords)]
+          ? [keywordTable(snapshot.keywords), keywordTips(snapshot.keywords)]
           : [el('p', { class: 'muted', text: t('noTerms') })],
       ),
     );
@@ -195,6 +212,9 @@
       lines.push('', '## ' + t('keywords'), '');
       snapshot.keywords.rows.forEach(function (row) {
         lines.push('### ' + md(row.keyword) + ' (' + row.total + ')', '');
+        (row.tips || []).forEach(function (tip) {
+          lines.push('> ' + tipText(tip), '');
+        });
         snapshot.keywords.sections.forEach(function (key) {
           lines.push('- ' + t('section.' + key) + ': ' + row.counts[key]);
         });

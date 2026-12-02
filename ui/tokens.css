@@ -541,3 +541,104 @@ summary .pill,
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* Keyword details: local tips and the roles that mention the keyword */
+.kw-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.kw-tips li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.kw-tips li svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--warning);
+}
+.kw-tips li.good svg {
+  color: var(--success);
+}
+.section-grid small.zero {
+  opacity: 0.55;
+}
+.kw-roles {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.kw-roles ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kw-roles li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.kw-roles li:last-child {
+  border-bottom: 0;
+}
+.kw-roles small {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Profile language card */
+.lang-card svg {
+  color: var(--primary);
+  flex: none;
+}
+.lang-card.warn {
+  border-left: 3px solid var(--warning);
+}
+.lang-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* "What is this?" disclosure */
+.info-tip {
+  border: 0;
+}
+.info-tip > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.info-tip > summary::after {
+  content: none;
+}
+.info-tip > p {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.pace-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pace-note button {
+  justify-self: start;
+}

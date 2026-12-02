@@ -131,3 +131,24 @@ test('score: 100 and Champion only when every check is done', () => {
   assert.ok(almost.score <= 99, 'score ' + almost.score);
   assert.equal(almost.grade, 'allstar');
 });
+
+test('keywords: local tips and the roles that mention a keyword', () => {
+  const r = KW.analyze(ana(), ['React', 'Kubernetes']);
+  const react = r.rows[0];
+  assert.ok(react.roles.length >= 1 && react.roles[0].count >= 1);
+  assert.equal(r.rows[1].tips[0].code, 'absent');
+  const only = KW.tips({ headline: 0, about: 0, experience: 0, skills: 1 }, 1, [], 3);
+  assert.equal(only[0].code, 'onlySkills');
+  const strong = KW.tips({ headline: 1, about: 2, experience: 3, skills: 1 }, 7, [{}, {}], 3);
+  assert.deepEqual(strong.map((t) => t.code), ['strong']);
+});
+
+test('profile language: text in English on a Portuguese profile is flagged', () => {
+  const en = 'I led the team that built our design system with React and the payments flow for years.';
+  const p = { headline: 'Front-end Engineer', about: en + ' ' + en, positions: [], locales: ['pt'] };
+  assert.equal(P.contentLanguage(p), 'en');
+  assert.equal(P.languageInsight(p).code, 'mismatch');
+  assert.equal(P.languageInsight({ ...p, locales: ['pt', 'en'] }).code, 'multi');
+  assert.equal(P.languageInsight({ ...p, locales: ['en'] }).code, 'single');
+  assert.equal(P.languageInsight({ ...p, about: 'short', locales: ['pt'] }), null);
+});
