@@ -580,6 +580,7 @@
       document.addEventListener('focusout', function () {
         save.flush().catch(fail);
       });
+      U.followAppearance({ lang: settings.lang, theme: settings.theme });
       chrome.storage.onChanged.addListener(function (changes, area) {
         if (area === 'local' && (changes.endorsementHistory || changes.ls_endorse_days))
           refreshHistory().catch(fail);

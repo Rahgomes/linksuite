@@ -317,8 +317,9 @@
     );
   }
   /** "Profile language" advice: LinkedIn's language versions against the language the text is written in. */
-  function languageCard(info) {
+  function languageCard(info, opts) {
     if (!info) return null;
+    opts = opts || {};
     var lang = LS.i18n.lang || document.documentElement.lang || 'en';
     var names;
     try {
@@ -334,11 +335,26 @@
       return code ? names.of(code) || code : '';
     }
     var ok = info.code === 'multi' || info.code === 'single';
+    var summary = info.locales.map(name).join(' · ');
+    if (info.content && info.content !== 'mixed' && info.locales.indexOf(info.content) === -1)
+      summary += ' · ' + LS.i18n.t('textIn', { lang: name(info.content) });
+    // Collapsed by the user: one quiet line that can be opened again.
+    if (opts.collapsed)
+      return el('div', { class: 'card lang-card collapsed' }, [
+        el('div', { class: 'row' }, [
+          LS.iconNode('globe', 16),
+          el('span', { class: 'grow' }, [
+            el('strong', { text: LS.i18n.t('profileLanguage') + ': ' }),
+            summary,
+          ]),
+          opts.onToggle ? button(LS.i18n.t('showTip'), null, opts.onToggle, 'link small') : null,
+        ]),
+      ]);
     return el('div', { class: 'card stack lang-card' + (info.code === 'mismatch' ? ' warn' : '') }, [
       el('div', { class: 'row' }, [
         LS.iconNode('globe', 18),
         el('h3', { class: 'grow', text: LS.i18n.t('profileLanguage') }),
-        el('span', { class: 'pill', text: info.locales.map(name).join(' · ') }),
+        el('span', { class: 'pill', text: summary }),
       ]),
       el('p', {
         text: LS.i18n.t('lang.' + info.code, {
@@ -348,7 +364,33 @@
         }),
       }),
       ok ? null : el('small', { class: 'muted', text: LS.i18n.t('lang.how') }),
+      opts.onToggle
+        ? el('div', { class: 'actions' }, [button(LS.i18n.t('ignoreTip'), null, opts.onToggle, 'link small')])
+        : null,
     ]);
+  }
+  /**
+   * Keep an open page in step with settings changed elsewhere (options page, header toggle, another panel).
+   * Theme applies in place; a language change reloads the page, unless isBusy() says a run is in progress.
+   */
+  function followAppearance(current, isBusy) {
+    var pending = false;
+    chrome.storage.onChanged.addListener(function (changes, area) {
+      if (area !== 'local' || !changes.ls_settings || !changes.ls_settings.newValue) return;
+      var next = changes.ls_settings.newValue;
+      if (next.theme && next.theme !== current.theme) {
+        current.theme = next.theme;
+        applyTheme(next.theme);
+      }
+      if (next.lang && next.lang !== current.lang) {
+        current.lang = next.lang;
+        if (isBusy && isBusy()) pending = true;
+        else location.reload();
+      }
+    });
+    return function settle() {
+      if (pending) location.reload();
+    };
   }
   /** A small "What is this?" disclosure: an info icon that opens one paragraph. */
   function infoTip(key) {
@@ -475,6 +517,7 @@
     keywordMatrix: keywordMatrix,
     languageCard: languageCard,
     infoTip: infoTip,
+    followAppearance: followAppearance,
     analysis: analysis,
     rewrite: rewrite,
   };

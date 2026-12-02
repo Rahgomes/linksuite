@@ -115,6 +115,32 @@
     });
     $('content').scrollTop = 0;
   }
+  /** EN/PT switch in the header: saves the setting; every open LinkSuite page follows it. */
+  function languageToggle() {
+    var current = LS.settings.resolveLang(state.settings, navigator.language);
+    var next = current === 'pt-BR' ? 'en' : 'pt-BR';
+    var node = el(
+      'button',
+      {
+        type: 'button',
+        class: 'icon-button lang-toggle',
+        title: t('switchLanguage'),
+        'aria-label': t('switchLanguage'),
+        onclick: async function () {
+          node.disabled = true;
+          try {
+            await LS.settings.update({ lang: next });
+            if (state.running) U.toast(t('languageAfterRun'));
+          } catch (e) {
+            node.disabled = false;
+            fail(e);
+          }
+        },
+      },
+      [LS.iconNode('globe', 16), el('span', { text: current === 'pt-BR' ? 'PT' : 'EN' })],
+    );
+    return node;
+  }
   function setupShell() {
     $('brand').prepend(LS.iconNode('logo', 28));
     $('header-actions').append(
@@ -124,6 +150,7 @@
       iconButton('settings', 'settings', openOptions),
     );
     if (!isPanel && panelApi) $('header-actions').prepend(iconButton('openPanel', 'panel', openPanel));
+    $('header-actions').prepend(languageToggle());
     $('tabs').setAttribute('aria-label', 'LinkSuite');
     tabs.forEach(function (key, index) {
       var button = U.button(t('tab.' + key), tabIcons[index], function () {
@@ -195,6 +222,7 @@
       if (info.url && info.url !== state.tab.url) reload();
     });
   }
+  var settleLanguage = function () {};
   async function initialize() {
     try {
       state.settings = await LS.settings.load();
@@ -203,6 +231,12 @@
       document.documentElement.lang = lang;
       U.applyTheme(state.settings.theme);
       setupShell();
+      settleLanguage = U.followAppearance(
+        { lang: state.settings.lang, theme: state.settings.theme },
+        function () {
+          return state.running || state.single;
+        },
+      );
       if (isPanel) watchTabs();
       await loadTab();
     } catch (e) {
@@ -497,7 +531,15 @@
       el('h3', { text: t('checklist') }),
       U.checklist(s),
     );
-    var langCard = U.languageCard(LS.profile.languageInsight(state.profile));
+    var langCard = U.languageCard(LS.profile.languageInsight(state.profile), {
+      collapsed: !!(state.settings.hidden && state.settings.hidden.languageTip),
+      onToggle: function () {
+        var hide = !(state.settings.hidden && state.settings.hidden.languageTip);
+        state.settings.hidden = Object.assign({}, state.settings.hidden, { languageTip: hide });
+        save.save({ hidden: { languageTip: hide } });
+        renderOverview();
+      },
+    });
     if (langCard) panel.append(langCard);
     if (state.profile.skillsTotal > state.profile.skills.length)
       panel.append(
@@ -1260,6 +1302,8 @@
       state.running = false;
       state.progress = null;
       renderEndorse();
+      // A language switch made during the run is applied once the result toast has been seen.
+      setTimeout(settleLanguage, 2500);
       U.toast(
         t('finished', { endorsed: data.endorsed || 0, failed: data.failed || 0, skipped: data.skipped || 0 }),
       );

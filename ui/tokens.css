@@ -642,3 +642,13 @@ summary .pill,
 .pace-note button {
   justify-self: start;
 }
+.lang-card.collapsed {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.lang-card.collapsed strong {
+  color: var(--text);
+  font-weight: 600;
+}

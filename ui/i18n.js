@@ -76,7 +76,12 @@
       inRoles: 'Roles that mention it',
       profileLanguage: 'Profile language',
       'lang.mismatch':
-        'Your profile is set to {primary}, but the text is written in {content}. LinkedIn labels and serves the profile by that setting. Add a profile version in {content} and keep the {primary} one translated, so each audience reads its own language.',
+        'Your profile is set to {primary}, but the text is in {content}. That can be a good choice: written in {content}, the profile reaches recruiters abroad and at home. Just know LinkedIn labels the profile by the setting. To serve both audiences in their own language, add a profile version in {content} and keep the {primary} one translated.',
+      textIn: 'text in {lang}',
+      showTip: 'Show tip',
+      ignoreTip: 'Ignore',
+      switchLanguage: 'Switch language (EN / PT)',
+      languageAfterRun: 'The language changes when the current run ends.',
       'lang.mixed':
         'Your text mixes languages. Keep one language per profile version: people searching in one language may not find terms written in the other.',
       'lang.single':
@@ -370,7 +375,12 @@
       inRoles: 'Cargos que citam',
       profileLanguage: 'Idioma do perfil',
       'lang.mismatch':
-        'Seu perfil está marcado como {primary}, mas o texto está em {content}. O LinkedIn rotula e mostra o perfil por essa marcação. Crie uma versão em {content} e deixe a de {primary} traduzida, para cada público ler no próprio idioma.',
+        'Seu perfil está marcado como {primary}, mas o texto está em {content}. Pode ser uma boa escolha: em {content}, o perfil chega a recrutadores de fora e também aos daqui. Só saiba que o LinkedIn rotula o perfil pela marcação. Para atender cada público no próprio idioma, crie uma versão em {content} e deixe a de {primary} traduzida.',
+      textIn: 'texto em {lang}',
+      showTip: 'Mostrar dica',
+      ignoreTip: 'Ignorar',
+      switchLanguage: 'Trocar idioma (EN / PT)',
+      languageAfterRun: 'O idioma muda quando a execução atual terminar.',
       'lang.mixed':
         'O texto mistura idiomas. Mantenha um idioma por versão do perfil: quem busca em um idioma pode não achar os termos escritos no outro.',
       'lang.single':

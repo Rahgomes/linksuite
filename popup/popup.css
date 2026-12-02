@@ -292,3 +292,13 @@ html.panel body {
 html.panel #content {
   min-height: 0;
 }
+
+/* EN / PT switch in the header */
+.lang-toggle {
+  width: auto;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
