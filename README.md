@@ -35,8 +35,15 @@ Every feature is marked in the popup: **LOCAL** runs on your computer with no AI
 
 Light and dark themes follow your system. Interface in English and Portuguese.
 
+### Endorsing, step by step
+
+1. Open the Skills page of a connection you know: `linkedin.com/in/<name>/details/skills/`. The toolbar badge turns **ON**.
+2. Open LinkSuite and go to **Endorse**. Each skill shows its endorsement count.
+3. Click **Endorse** on one skill, or **Endorse all** and confirm.
+4. Watch the progress bar. Clicks are spaced 2 to 5 seconds apart, **Stop** works at any time, and the run ends at your daily limit (40 by default).
+
 <p align="center">
-  <img alt="Endorse demo: eight skills endorsed one by one with a live progress bar" src="docs/images/demo-endorse.gif" width="360">
+  <img alt="Endorse demo: one skill endorsed by hand, then Endorse all confirmed and the other seven endorsed one by one with a progress bar" src="docs/images/demo-endorse.gif" width="360">
 </p>
 
 ## Install

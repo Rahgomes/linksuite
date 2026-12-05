@@ -30,7 +30,9 @@ Copy-ready answers for the Chrome Web Store dashboard. Edge Add-ons accepts the 
 
 Lead with the optimizer in screenshots too; the endorser is the last screenshot, if any.
 
-**Screenshots (1280×800):** `docs/store/` (generated from the demo harness with a fictional profile).
+**Screenshots (1280×800):** `docs/store/1-score.png` to `5-language.png` (generated from the demo harness with a fictional profile).
+
+**Small promo tile (440×280):** `docs/store/promo-440x280.png`.
 
 ## Single purpose
 
