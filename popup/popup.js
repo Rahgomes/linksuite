@@ -253,6 +253,10 @@
       var active = await chrome.tabs.query({ active: true, currentWindow: true });
       state.tab = active[0];
       var url = state.tab && state.tab.url ? new URL(state.tab.url) : null;
+      if (url && url.hostname === 'www.linkedin.com' && /^\/jobs\//.test(url.pathname)) {
+        await showJobPage();
+        return;
+      }
       if (!url || url.hostname !== 'www.linkedin.com' || !LS.profile.slugFromUrl(url.href)) {
         setGlobal(
           U.empty(
@@ -300,6 +304,68 @@
     } catch (e) {
       showFatal(e);
     }
+  }
+  /** On LinkedIn Jobs: read the open post and offer to compare it with the user's own profile. */
+  async function showJobPage() {
+    var version = requestVersion;
+    var job = null;
+    try {
+      job = await chrome.tabs.sendMessage(state.tab.id, { type: 'ls:get-job' });
+    } catch (_) {
+      job = null;
+    }
+    if (version !== requestVersion) return;
+    if (!job) {
+      showReload();
+      return;
+    }
+    if (!job.found) {
+      setGlobal(U.empty('briefcase', t('jobPageEmpty'), t('jobPageEmptyHint')));
+      return;
+    }
+    var label = [job.title, job.company].filter(Boolean).join(' · ');
+    var saved = state.settings.lastJob.trim() === job.text.trim();
+    setGlobal(
+      el('div', { class: 'job-found stack' }, [
+        U.empty(
+          'briefcase',
+          t('jobFound'),
+          label || t('jobFoundUntitled'),
+          U.button(
+            t('compareWithMine'),
+            'user',
+            async function () {
+              try {
+                await useJob(job, label, true);
+                await chrome.tabs.create({ url: 'https://www.linkedin.com/in/me/' });
+                if (!isPanel) window.close();
+              } catch (e) {
+                fail(e);
+              }
+            },
+            'primary',
+          ),
+        ),
+        el('p', { class: 'muted center', text: t('jobFoundHint', { n: job.text.length }) }),
+        el('div', { class: 'actions center' }, [
+          U.button(saved ? t('jobSaved') : t('saveJobOnly'), saved ? 'check' : 'plus', async function () {
+            try {
+              await useJob(job, label, false);
+              U.toast(t('jobSavedHint'));
+            } catch (e) {
+              fail(e);
+            }
+          }),
+        ]),
+      ]),
+    );
+  }
+  async function useJob(job, label, pending) {
+    state.settings.lastJob = job.text;
+    state.settings.lastJobTitle = label;
+    state.settings.jobPending = pending;
+    save.save({ lastJob: job.text, lastJobTitle: label, jobPending: pending });
+    await flush();
   }
   function showFatal(e) {
     setGlobal(
@@ -404,6 +470,11 @@
       renderKeywords();
       renderJob();
       renderEndorse();
+      if (state.settings.jobPending && state.job) {
+        state.selected = 'job';
+        state.settings.jobPending = false;
+        save.save({ jobPending: false });
+      }
       selectTab(state.selected);
       U.request('ls:ai-providers')
         .then(function (r) {
@@ -755,8 +826,9 @@
     });
     input.addEventListener('input', function () {
       state.settings.lastJob = input.value;
+      state.settings.lastJobTitle = '';
       state.job = null;
-      save.save({ lastJob: input.value });
+      save.save({ lastJob: input.value, lastJobTitle: '' });
       invalidateAI(['jobRewrite']);
       renderJob();
       renderKeywords();
@@ -764,6 +836,7 @@
     $('panel-job').append(
       U.title('job', ['LOCAL', 'AI']),
       el('label', { for: 'job-input', text: t('jobInput') }),
+      el('small', { id: 'job-source', class: 'job-source' }),
       input,
       el('small', { id: 'job-count' }),
       el('div', { class: 'actions' }, [
@@ -792,6 +865,11 @@
   }
   function renderJob() {
     $('job-count').textContent = t('characters', { n: state.settings.lastJob.length });
+    $('job-source').hidden = !state.settings.lastJobTitle;
+    $('job-source').replaceChildren(
+      LS.iconNode('briefcase', 14),
+      el('span', { text: t('jobFrom', { job: state.settings.lastJobTitle }) }),
+    );
     var root = $('job-results');
     root.replaceChildren();
     if (!state.job) root.append(U.empty('briefcase', t('jobEmpty'), t('jobEmptyHint')));
@@ -810,6 +888,14 @@
         var items = result[group].slice().sort(function (a, b) {
           return Number(b.required) - Number(a.required);
         });
+        if (group === 'matched' && items.length) {
+          root.append(
+            el('h3', { text: t('matchedTerms') }),
+            el('small', { class: 'muted', text: t('matchedHint') }),
+            matchedDetails(items),
+          );
+          return;
+        }
         root.append(
           el('h3', { text: t(group + 'Terms') }),
           el(
@@ -847,6 +933,29 @@
       });
     }
     renderAIControls();
+  }
+  /** Each matched term opens into where it appears on the profile, with a local tip. */
+  function matchedDetails(items) {
+    var matrix = U.keywordMatrix(
+      LS.keywords.analyze(
+        state.profile,
+        items.map(function (term) {
+          return term.name;
+        }),
+      ),
+    );
+    Array.prototype.forEach.call(matrix.children, function (details, i) {
+      var term = items[i],
+        summary = details.querySelector('summary');
+      if (!term || !summary) return;
+      var pill = term.required
+        ? el('span', { class: 'pill danger', text: t('required') })
+        : term.bonus
+          ? el('span', { class: 'pill', text: t('bonus') })
+          : null;
+      if (pill) summary.insertBefore(pill, summary.children[1] || null);
+    });
+    return matrix;
   }
   function setupAI() {
     var goal = el('input', {

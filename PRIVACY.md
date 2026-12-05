@@ -4,10 +4,11 @@ LinkSuite has no server, no account and no analytics. This policy covers version
 
 ## What the extension reads
 
-Only on LinkedIn profile pages (`linkedin.com/in/*`), in the tab you are using:
+Only on LinkedIn, in the tab you are using:
 
 - **The profile you are viewing**, when you open the popup, when you click refresh, or when the side panel is open and you move to another profile: name, headline, About, location, industry, profile language, positions, skills, education, certifications, languages, projects, volunteering, honors, publications, courses, patents, test scores and organizations. LinkSuite requests this from LinkedIn the same way LinkedIn's own profile pages do, with the session already open in your browser. If that fails, it reads what the page shows.
 - **On a Skills page** (`/in/<name>/details/skills/`), when the page loads: the profile name, skill names, endorsement counts and endorse buttons, so the endorser is ready when you open the popup. This stays in the memory of that tab and is gone when you leave the page.
+- **On a job page** (`linkedin.com/jobs/*`), only when you open LinkSuite there: the job title, company and description shown on the page, so you can compare the job with your profile. It is saved only if you click **Compare with my profile** or **Only save the job**.
 - **What you type**: keywords, career goal and job descriptions you paste.
 
 LinkSuite does not read other websites, other tabs or your browsing history.
@@ -17,7 +18,7 @@ LinkSuite does not read other websites, other tabs or your browsing history.
 | Data | Where and for how long |
 |---|---|
 | The open profile | memory of the LinkedIn tab while it is open (refreshed after 10 minutes); never written to disk |
-| Settings: keywords, career goal, last job post, language, theme, endorsement limits, collapsed tips | `chrome.storage.local`, until you change them or remove the extension |
+| Settings: keywords, career goal, last job post (with its title and company when it came from a LinkedIn job page), language, theme, endorsement limits, collapsed tips | `chrome.storage.local`, until you change them or remove the extension |
 | Your AI provider keys and chosen models | `chrome.storage.local`, until you remove them or the extension |
 | AI answers | `chrome.storage.local`, 6 hours (expired answers are deleted), up to 20 |
 | Endorsement log: last 100 runs (date, page address, profile name, number endorsed) and daily counters for 30 days | `chrome.storage.local`, until you clear it in Settings or remove the extension |

@@ -317,3 +317,22 @@ html.panel #content {
   flex: none;
   margin-top: 2px;
 }
+
+/* Job page: the post found on LinkedIn Jobs */
+.job-found .center {
+  text-align: center;
+  justify-content: center;
+}
+.job-found > p {
+  font-size: 12px;
+  margin: 0 16px;
+}
+.job-source {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--text-2);
+}
+.job-source[hidden] {
+  display: none;
+}
