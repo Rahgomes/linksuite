@@ -24,17 +24,33 @@
     });
     return node;
   }
-  function toast(msg, kind) {
+  /** action: optional { label, onClick } shown as a button inside the toast. */
+  function toast(msg, kind, action) {
     var region = document.getElementById('toasts');
     if (!region) {
       region = el('div', { id: 'toasts', class: 'toast-region', 'aria-live': 'polite', role: 'status' });
       document.body.append(region);
     }
-    var item = el('div', { class: 'toast ' + (kind || ''), text: msg });
+    var item = el('div', { class: 'toast ' + (kind || '') }, [el('span', { text: msg })]);
+    if (action)
+      item.append(
+        el('button', {
+          type: 'button',
+          class: 'toast-action',
+          text: action.label,
+          onclick: function () {
+            item.remove();
+            action.onClick();
+          },
+        }),
+      );
     region.append(item);
-    setTimeout(function () {
-      item.remove();
-    }, 4000);
+    setTimeout(
+      function () {
+        item.remove();
+      },
+      action ? 6000 : 4000,
+    );
   }
   async function copy(text) {
     try {

@@ -48,12 +48,16 @@
     return null;
   }
 
-  /** When LinkedIn renames its classes: find the "About the job" heading and take its block. */
+  /**
+   * When LinkedIn renames its classes: find the "About the job" text, wherever it is (h2, span,
+   * div...), and climb to the block that holds the description.
+   */
   function byHeading() {
-    var heads = document.querySelectorAll('h1, h2, h3');
-    for (var i = 0; i < heads.length; i++) {
-      if (!HEADING.test(textOf(heads[i]))) continue;
-      var box = heads[i].parentElement;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!HEADING.test(node.nodeValue.trim())) continue;
+      var box = node.parentElement;
       while (box && textOf(box).length < 200 && box !== document.body) box = box.parentElement;
       if (box && box !== document.body) return box;
     }
@@ -80,14 +84,37 @@
     };
   }
 
+  var last = { id: '', text: '' };
+
+  /**
+   * In the job list LinkedIn swaps the description a moment after the URL changes. Wait (up to 6 s)
+   * until a description is on screen and, when the job changed, until the text changed too.
+   */
+  function readWhenReady() {
+    return new Promise(function (resolve) {
+      var started = Date.now();
+      (function attempt() {
+        var r;
+        try {
+          r = read();
+        } catch (e) {
+          r = { found: false };
+        }
+        var stale = r.found && r.id && last.id && r.id !== last.id && r.text === last.text;
+        if ((r.found && !stale) || Date.now() - started > 6000) {
+          if (r.found && !stale) last = { id: r.id, text: r.text };
+          resolve(stale ? { found: false } : r);
+          return;
+        }
+        setTimeout(attempt, 300);
+      })();
+    });
+  }
+
   chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     if (!message || message.type !== 'ls:get-job') return false;
     if (sender.id !== chrome.runtime.id) return false;
-    try {
-      sendResponse(read());
-    } catch (e) {
-      sendResponse({ found: false });
-    }
-    return false;
+    readWhenReady().then(sendResponse);
+    return true; // answered asynchronously
   });
 })();

@@ -74,7 +74,9 @@
             try {
               await flush();
               await chrome.tabs.reload(state.tab.id);
-              window.close();
+              // The side panel stays open and reads the tab again once it has loaded.
+              if (isPanel) setTimeout(loadTab, 2500);
+              else window.close();
             } catch (e) {
               fail(e);
             }
@@ -101,7 +103,8 @@
       await chrome.tabs.update(state.tab.id, {
         url: 'https://www.linkedin.com/in/' + encodeURIComponent(state.context.slug) + '/details/skills/',
       });
-      window.close();
+      // The popup closes when the page changes; the side panel stays and follows the tab.
+      if (!isPanel) window.close();
     } catch (e) {
       fail(e);
     }
@@ -320,7 +323,14 @@
       return;
     }
     if (!job.found) {
-      setGlobal(U.empty('briefcase', t('jobPageEmpty'), t('jobPageEmptyHint')));
+      setGlobal(
+        U.empty(
+          'briefcase',
+          t('jobPageEmpty'),
+          t('jobPageEmptyHint'),
+          U.button(t('readAgain'), 'refresh', loadTab, 'primary'),
+        ),
+      );
       return;
     }
     var label = [job.title, job.company].filter(Boolean).join(' · ');
@@ -690,6 +700,73 @@
       el('div', { id: 'highlight-controls', class: 'stack' }),
     );
   }
+  /** Missing terms of the job go to the keyword list, remembered as the job plan. */
+  function addFromJob(names) {
+    var known = state.settings.keywords.map(function (w) {
+      return w.toLowerCase();
+    });
+    var fresh = names.filter(function (n) {
+      return known.indexOf(n.toLowerCase()) === -1;
+    });
+    state.settings.jobKeywords = LS.keywords.parseInput(state.settings.jobKeywords.concat(names).join(','));
+    save.save({ jobKeywords: state.settings.jobKeywords });
+    addKeywords(names.join(','));
+    renderJob();
+    U.toast(
+      t(fresh.length > 1 ? 'addedManyToKeywords' : 'addedToKeywords', { n: fresh.length || names.length }),
+      '',
+      {
+        label: t('seeKeywords'),
+        onClick: function () {
+          selectTab('keywords');
+        },
+      },
+    );
+  }
+  function isJobKeyword(word) {
+    return state.settings.jobKeywords.some(function (w) {
+      return w.toLowerCase() === word.toLowerCase();
+    });
+  }
+  function inKeywords(word) {
+    return state.settings.keywords.some(function (w) {
+      return w.toLowerCase() === word.toLowerCase();
+    });
+  }
+  /** Keywords tab: the terms that came from the job and are still missing on the profile. */
+  function jobPlan() {
+    var rows = (state.keywords ? state.keywords.rows : []).filter(function (row) {
+      return isJobKeyword(row.keyword);
+    });
+    if (!rows.length) return null;
+    var missing = rows.filter(function (row) {
+      return row.total === 0;
+    });
+    var title = state.settings.lastJobTitle;
+    return el('div', { class: 'card job-plan stack' }, [
+      el('div', { class: 'row' }, [
+        LS.iconNode('briefcase', 18),
+        el('strong', { class: 'grow', text: t('jobPlan') }),
+        el('span', { class: 'pill', text: t('jobPlanCount', { n: missing.length, total: rows.length }) }),
+      ]),
+      el('small', {
+        class: 'muted',
+        text: title ? t('jobPlanFrom', { job: title }) : t('jobPlanFromPasted'),
+      }),
+      el('p', {
+        text: missing.length
+          ? t('jobPlanMissing', {
+              terms: missing
+                .map(function (row) {
+                  return row.keyword;
+                })
+                .join(', '),
+            })
+          : t('jobPlanDone'),
+      }),
+      missing.length ? el('small', { class: 'muted', text: t('jobPlanHow') }) : null,
+    ]);
+  }
   function addKeywords(value) {
     state.settings.keywords = LS.keywords.parseInput(
       state.settings.keywords.concat(LS.keywords.parseInput(value)).join(','),
@@ -709,14 +786,24 @@
           state.settings.keywords = words.filter(function (w) {
             return w !== word;
           });
-          save.save({ keywords: state.settings.keywords });
+          state.settings.jobKeywords = state.settings.jobKeywords.filter(function (w) {
+            return w.toLowerCase() !== word.toLowerCase();
+          });
+          save.save({ keywords: state.settings.keywords, jobKeywords: state.settings.jobKeywords });
           renderKeywords();
           $('keyword-input').focus();
           if (state.context.highlightActive) updateHighlight(true);
         });
         remove.setAttribute('aria-label', t('remove', { name: word }));
         remove.title = t('remove', { name: word });
-        return el('span', { class: 'chip' }, [word, remove]);
+        var fromJob = isJobKeyword(word);
+        var chip = el('span', { class: 'chip' + (fromJob ? ' from-job' : '') }, [
+          fromJob ? LS.iconNode('briefcase', 12) : null,
+          word,
+          remove,
+        ]);
+        if (fromJob) chip.title = t('fromJob');
+        return chip;
       }),
     );
     var candidates = (
@@ -779,7 +866,7 @@
           ),
         ),
       );
-    } else $('keyword-results').replaceChildren(U.keywordMatrix(state.keywords));
+    } else $('keyword-results').replaceChildren(jobPlan() || '', U.keywordMatrix(state.keywords));
     renderHighlight();
   }
   function renderHighlight() {
@@ -896,8 +983,30 @@
           );
           return;
         }
+        var pending = items.filter(function (term) {
+          return !inKeywords(term.name);
+        });
         root.append(
-          el('h3', { text: t(group + 'Terms') }),
+          el('div', { class: 'row' }, [
+            el('h3', { class: 'grow', text: t(group + 'Terms') }),
+            group === 'missing' && pending.length > 1
+              ? U.button(
+                  t('addAllMissing', { n: pending.length }),
+                  'plus',
+                  function () {
+                    addFromJob(
+                      pending.map(function (term) {
+                        return term.name;
+                      }),
+                    );
+                  },
+                  'small',
+                )
+              : null,
+          ]),
+          group === 'missing' && items.length
+            ? el('small', { class: 'muted', text: t('missingHint') })
+            : null,
           el(
             'ul',
             { class: 'list' },
@@ -908,12 +1017,23 @@
                   ]);
                   if (term.required) row.append(el('span', { class: 'pill danger', text: t('required') }));
                   if (term.bonus) row.append(el('span', { class: 'pill', text: t('bonus') }));
-                  if (group === 'missing') {
+                  if (group === 'missing' && inKeywords(term.name)) {
+                    row.append(
+                      U.button(
+                        t('inKeywords'),
+                        'check',
+                        function () {
+                          selectTab('keywords');
+                        },
+                        'small',
+                      ),
+                    );
+                  } else if (group === 'missing') {
                     var button = iconButton('add', 'plus', function () {
-                      addKeywords(term.name);
-                      U.toast(t('saved'));
+                      addFromJob([term.name]);
                     });
                     button.setAttribute('aria-label', t('add', { name: term.name }));
+                    button.title = t('add', { name: term.name });
                     row.append(button);
                   } else
                     row.append(

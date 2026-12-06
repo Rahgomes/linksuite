@@ -336,3 +336,19 @@ html.panel #content {
 .job-source[hidden] {
   display: none;
 }
+
+/* Job plan: keywords added from a job */
+.chip.from-job {
+  border-color: var(--primary);
+  gap: 5px;
+}
+.chip.from-job svg {
+  color: var(--primary);
+}
+.job-plan {
+  border-left: 3px solid var(--primary);
+}
+.job-plan p {
+  margin: 0;
+  font-size: 13px;
+}

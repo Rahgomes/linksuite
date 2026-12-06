@@ -74,6 +74,8 @@ Grade: 100 Champion (only when every check is done and the full profile was read
 - Paste the job description. Terms come from a curated dictionary (tech, data, design, product, marketing, sales, finance, HR, soft skills; with aliases) plus repeated phrases of the post itself.
 - Result: match %, matched terms with the sections where they appear, missing terms ranked by weight (frequency, "required" context), one click to add missing terms to the keyword counter.
 - From LinkedIn Jobs (`/jobs/view/<id>` or `?currentJobId=`): opening LinkSuite there reads the post on screen (title, company, description; known classes, then the "About the job" heading as fallback). **Compare with my profile** saves it and opens `/in/me/` with the Job tab selected; **Only save the job** keeps it for any profile.
+- Missing terms: add one or **Add all** to Keywords. They are remembered as the job plan (`jobKeywords`): a briefcase on their chips and a **Job plan** card in Keywords listing what is still missing on the profile. A toast with **See** jumps to Keywords.
+- In the job list, the reader waits up to 6 s for LinkedIn to swap the description after the URL changes, and never returns the previous job's text for a new id.
 - Matched terms open like the Keywords tab: counts per section, local tips (only in one place, not in the headline...) and the roles that mention them.
 - With AI (optional): headline and about rewrite aimed at the post (F6).
 
