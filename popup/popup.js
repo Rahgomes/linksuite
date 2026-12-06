@@ -34,6 +34,7 @@
   var restoringAI = Promise.resolve();
 
   function fail(error) {
+    if (error && error.handled) return; // a full screen (reload, empty) already explains it
     U.toast(U.errorText(error), 'error');
   }
   async function flush() {
@@ -88,13 +89,47 @@
   }
   /** Missing content scripts get a dedicated reload action, never a silent failure. */
   async function content(type, data) {
+    var message = { type: type, data: data || {} };
     try {
-      var response = await chrome.tabs.sendMessage(state.tab.id, { type: type, data: data || {} });
+      var response = await chrome.tabs.sendMessage(state.tab.id, message);
       if (!response) throw new Error('missing');
       return response;
     } catch (_) {
+      // Tabs opened before LinkSuite was installed or updated have no content scripts yet.
+      if (await injectScripts()) {
+        try {
+          var again = await chrome.tabs.sendMessage(state.tab.id, message);
+          if (again) return again;
+        } catch (__) {
+          /* fall through to the reload screen */
+        }
+      }
       showReload();
-      throw { code: 'network' };
+      throw { code: 'network', handled: true };
+    }
+  }
+  var injected = {};
+  /** Adds the manifest's content scripts to the current tab, once per tab and page. */
+  async function injectScripts() {
+    if (!chrome.scripting || !state.tab || !state.tab.url) return false;
+    var key = state.tab.id + ' ' + state.tab.url;
+    if (injected[key]) return false;
+    injected[key] = true;
+    var groups = (chrome.runtime.getManifest().content_scripts || []).filter(function (group) {
+      return group.matches.some(function (pattern) {
+        var re = new RegExp('^' + pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+        return re.test(state.tab.url);
+      });
+    });
+    try {
+      for (var i = 0; i < groups.length; i++)
+        await chrome.scripting.executeScript({ target: { tabId: state.tab.id }, files: groups[i].js });
+      await new Promise(function (resolve) {
+        setTimeout(resolve, 300);
+      });
+      return groups.length > 0;
+    } catch (_) {
+      return false;
     }
   }
   async function openSkills() {
@@ -117,6 +152,35 @@
       $('panel-' + key).hidden = key !== name;
     });
     $('content').scrollTop = 0;
+  }
+  /** Light / dark switch in the header; Settings still offers "follow the system". */
+  function themeToggle() {
+    function dark() {
+      return document.documentElement.dataset.theme === 'dark';
+    }
+    var node = el('button', {
+      type: 'button',
+      class: 'icon-button',
+      onclick: function () {
+        var next = dark() ? 'light' : 'dark';
+        state.settings.theme = next;
+        save.save({ theme: next });
+        U.applyTheme(next);
+        paint();
+      },
+    });
+    function paint() {
+      node.replaceChildren(LS.iconNode(dark() ? 'sun' : 'moon', 18));
+      var label = t(dark() ? 'lightTheme' : 'darkTheme');
+      node.title = label;
+      node.setAttribute('aria-label', label);
+    }
+    paint();
+    new MutationObserver(paint).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return node;
   }
   /** EN/PT switch in the header: saves the setting; every open LinkSuite page follows it. */
   function languageToggle() {
@@ -153,7 +217,7 @@
       iconButton('settings', 'settings', openOptions),
     );
     if (!isPanel && panelApi) $('header-actions').prepend(iconButton('openPanel', 'panel', openPanel));
-    $('header-actions').prepend(languageToggle());
+    $('header-actions').prepend(languageToggle(), themeToggle());
     $('tabs').setAttribute('aria-label', 'LinkSuite');
     tabs.forEach(function (key, index) {
       var button = U.button(t('tab.' + key), tabIcons[index], function () {
@@ -225,6 +289,31 @@
       if (info.url && info.url !== state.tab.url) reload();
     });
   }
+  /** Settings saved in another page (provider, key, model, goal) apply here at once. */
+  function followSettings() {
+    chrome.storage.onChanged.addListener(async function (changes, area) {
+      if (area !== 'local' || !changes.ls_settings || !state.settings) return;
+      var next = await LS.settings.load();
+      var aiChanged = JSON.stringify(next.ai) !== JSON.stringify(state.settings.ai);
+      var goalChanged = next.careerGoal !== state.settings.careerGoal;
+      if (!aiChanged && !goalChanged) return;
+      state.settings.ai = next.ai;
+      if (goalChanged && document.activeElement !== $('career-goal')) {
+        state.settings.careerGoal = next.careerGoal;
+        if ($('career-goal')) $('career-goal').value = next.careerGoal;
+      }
+      if (aiChanged) {
+        try {
+          state.providers = (await U.request('ls:ai-providers')).providers;
+        } catch (_) {
+          /* keep the list we have */
+        }
+        invalidateAI();
+        if (state.profile) restoreAI();
+      }
+      renderAIControls();
+    });
+  }
   var settleLanguage = function () {};
   async function initialize() {
     try {
@@ -241,6 +330,7 @@
         },
       );
       if (isPanel) watchTabs();
+      followSettings();
       await loadTab();
     } catch (e) {
       showFatal(e);
@@ -315,7 +405,11 @@
     try {
       job = await chrome.tabs.sendMessage(state.tab.id, { type: 'ls:get-job' });
     } catch (_) {
-      job = null;
+      job = (await injectScripts())
+        ? await chrome.tabs.sendMessage(state.tab.id, { type: 'ls:get-job' }).catch(function () {
+            return null;
+          })
+        : null;
     }
     if (version !== requestVersion) return;
     if (!job) {
@@ -629,7 +723,7 @@
           U.button(t('readAll'), 'external', openSkills, 'link'),
         ]),
       );
-    panel.append(U.button(t('export'), 'download', exportReport));
+    panel.append(U.button(t('export'), 'download', exportReport), U.feedbackLinks());
   }
   async function exportReport() {
     try {

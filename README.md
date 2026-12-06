@@ -33,7 +33,7 @@ Every feature is marked in the popup: **LOCAL** runs on your computer with no AI
 | | **Report**<br>Everything above in one page: print to PDF or download Markdown. | LOCAL |
 | <img alt="Settings page with AI provider, explanations and recommended endorsement pace" src="docs/images/settings.png" width="240"> | **Settings**<br>AI provider and key with a short explanation, career goal, endorsement pace with recommended values, history you can clear, theme, language and data tools. | LOCAL |
 
-Light and dark themes follow your system. Interface in English and Portuguese.
+Light and dark themes follow your system, or switch them in the header next to EN/PT. Interface in English and Portuguese.
 
 ### Endorsing, step by step
 
@@ -147,6 +147,10 @@ LinkedIn changes often. Each data source has a fallback, so a change turns a fea
 - [ ] Score history over time
 
 Ideas and pull requests are welcome.
+
+## Ideas and problems
+
+No developer skills needed. In LinkSuite, at the end of **Overview** or in **Settings**, click **Suggest an improvement** or **Report a problem**: it opens a short form here on GitHub (a free account is enough), in English or Portuguese. The form already carries the LinkSuite version and browser, and nothing from your profile.
 
 ## Contributing
 

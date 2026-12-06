@@ -389,6 +389,44 @@
    * Keep an open page in step with settings changed elsewhere (options page, header toggle, another panel).
    * Theme applies in place; a language change reloads the page, unless isBusy() says a run is in progress.
    */
+  /**
+   * GitHub issue forms, pre-filled with the version and browser only (never profile data).
+   * kind: 'idea' | 'bug'
+   */
+  function feedbackUrl(kind) {
+    var ua = navigator.userAgent;
+    var browser = /Edg\//.test(ua)
+      ? 'Edge'
+      : /Firefox\//.test(ua)
+        ? 'Firefox'
+        : /OPR\//.test(ua)
+          ? 'Opera'
+          : 'Chrome';
+    var params = new URLSearchParams({
+      template: kind === 'bug' ? 'bug.yml' : 'idea.yml',
+      version: chrome.runtime.getManifest().version,
+      browser: browser,
+    });
+    return 'https://github.com/Rahgomes/linksuite/issues/new?' + params.toString();
+  }
+  /** "Have an idea? Suggest an improvement · Report a problem" */
+  function feedbackLinks() {
+    function link(kind, icon) {
+      return el(
+        'a',
+        { href: feedbackUrl(kind), target: '_blank', rel: 'noopener noreferrer', class: 'feedback-link' },
+        [
+          LS.iconNode(icon, 14),
+          el('span', { text: LS.i18n.t(kind === 'bug' ? 'reportProblem' : 'suggestImprovement') }),
+        ],
+      );
+    }
+    return el('div', { class: 'feedback' }, [
+      el('small', { class: 'muted', text: LS.i18n.t('feedbackTitle') }),
+      el('div', { class: 'feedback-links' }, [link('idea', 'lightbulb'), link('bug', 'circle-alert')]),
+      el('small', { class: 'muted', text: LS.i18n.t('feedbackHint') }),
+    ]);
+  }
   function followAppearance(current, isBusy) {
     var pending = false;
     chrome.storage.onChanged.addListener(function (changes, area) {
@@ -534,6 +572,8 @@
     languageCard: languageCard,
     infoTip: infoTip,
     followAppearance: followAppearance,
+    feedbackUrl: feedbackUrl,
+    feedbackLinks: feedbackLinks,
     analysis: analysis,
     rewrite: rewrite,
   };

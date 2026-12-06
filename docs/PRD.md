@@ -128,6 +128,7 @@ Popup 400 × up to 600 px, or the browser side panel (Chrome `side_panel`, Firef
 |---|---|
 | `storage` | settings, cache, history |
 | `activeTab` | read the current tab URL from the popup |
+| `scripting` | add the packaged content scripts to a LinkedIn tab opened before install/update or reached without a reload (files only) |
 | host `www.linkedin.com` | read the profile, endorse |
 | optional host for each listed AI provider | requested on the first use of that provider; call the model the user configured |
 | optional host `https://*/*`, `http://localhost/*` | only for a custom endpoint, requested when the user saves it |

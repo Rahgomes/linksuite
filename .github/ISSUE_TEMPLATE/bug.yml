@@ -1,0 +1,45 @@
+name: Report a problem / Relatar problema
+description: Something did not work or looked wrong.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Portuguese. A screenshot helps a lot (drag it into the box), but hide names and photos of other people.
+        Escreva em português ou inglês. Um print ajuda muito (arraste para a caixa), mas esconda nomes e fotos de outras pessoas.
+
+        Never paste API keys. / Nunca cole chaves de API.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / O que aconteceu?
+      placeholder: "Example: on a job in the list, LinkSuite said 'Open a job to compare it'. / Exemplo: numa vaga da lista, o LinkSuite disse 'Abra uma vaga para comparar'."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing? / O que você estava fazendo?
+      placeholder: "1. Opened LinkedIn Jobs  2. Clicked a job  3. Opened LinkSuite"
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where? / Onde?
+      options:
+        - Overview / Geral
+        - Keywords / Palavras-chave
+        - Job / Vaga
+        - AI / IA
+        - Endorse / Recomendar
+        - Settings / Configurações
+        - Report / Relatório
+        - Other / Outro
+  - type: input
+    id: version
+    attributes:
+      label: LinkSuite version / Versão
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Navegador

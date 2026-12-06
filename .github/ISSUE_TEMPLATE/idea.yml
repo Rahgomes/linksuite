@@ -1,0 +1,42 @@
+name: Suggest an improvement / Sugerir melhoria
+description: An idea, a feature you miss or something that could be clearer. No technical knowledge needed.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping LinkSuite get better. Write in English or Portuguese, in your own words.
+        Obrigado por ajudar o LinkSuite a melhorar. Escreva em português ou inglês, do seu jeito.
+
+        Please do not paste API keys or anyone's personal data. / Não cole chaves de API nem dados pessoais de ninguém.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? / O que você gostaria?
+      placeholder: "Example: save the last 5 jobs so I can switch between them. / Exemplo: guardar as últimas 5 vagas para alternar entre elas."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you? / Como isso ajudaria você?
+      placeholder: "Example: I apply to several jobs a week. / Exemplo: me candidato a várias vagas por semana."
+  - type: dropdown
+    id: role
+    attributes:
+      label: You use LinkSuite mostly as / Você usa o LinkSuite principalmente como
+      options:
+        - Job seeker / Quem busca vaga
+        - Recruiter or HR / Recrutador ou RH
+        - Career coach / Mentor de carreira
+        - Developer / Desenvolvedor
+        - Other / Outro
+  - type: input
+    id: version
+    attributes:
+      label: LinkSuite version / Versão
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Navegador

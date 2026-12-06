@@ -44,6 +44,7 @@ Lead with the optimizer in screenshots too; the endorser is the last screenshot,
 |---|---|
 | `storage` | Saves the user's settings, keywords, AI key and cached AI answers locally in `chrome.storage.local`. |
 | `activeTab` | Reads the address of the current tab when the user opens the popup, to know whether it is a LinkedIn profile. |
+| `scripting` | When the user opens LinkSuite on a LinkedIn tab that was open before the extension was installed or updated, or that LinkedIn reached without reloading, it adds the extension's own packaged content scripts to that tab (`chrome.scripting.executeScript` with `files`, never code strings). Avoids asking the user to reload the page. |
 | `sidePanel` | Lets the user open LinkSuite in the side panel so it stays open while browsing LinkedIn. |
 | Host `https://www.linkedin.com/*` | Content scripts on `linkedin.com/in/*` read the open profile (the same request the profile page makes) and, on the user's click, endorse skills. A small reader on the rest of linkedin.com answers only when the user opens LinkSuite on a job page, to read that job's description for the job match (LinkedIn moves to job pages without reloading, so it cannot be limited to `/jobs/*`). |
 | Optional hosts `api.groq.com`, `openrouter.ai`, `api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, `api.deepseek.com`, `api.mistral.ai` | Not granted at install. Requested on the user's click for the one AI provider the user chose, then used only when the user clicks an AI button, with the user's own key. |

@@ -165,6 +165,32 @@
       fail(e);
     }
   }
+  /** After a successful test: go back to the LinkedIn tab and close Settings. */
+  function backButton() {
+    return U.button(
+      t('backToLinkedIn'),
+      'check',
+      async function () {
+        try {
+          await save.flush();
+          var tabs = await chrome.tabs.query({ url: 'https://www.linkedin.com/*' });
+          var here = await chrome.tabs.getCurrent();
+          if (tabs.length) {
+            tabs.sort(function (a, b) {
+              return (b.lastAccessed || 0) - (a.lastAccessed || 0);
+            });
+            await chrome.tabs.update(tabs[0].id, { active: true });
+            if (tabs[0].windowId)
+              await chrome.windows.update(tabs[0].windowId, { focused: true }).catch(function () {});
+          } else await chrome.tabs.create({ url: 'https://www.linkedin.com/in/me/' });
+          if (here) await chrome.tabs.remove(here.id);
+        } catch (e) {
+          fail(e);
+        }
+      },
+      'primary small',
+    );
+  }
   async function providerOperation(kind) {
     var p = provider();
     if (!p) return;
@@ -205,7 +231,10 @@
         modelsOptions(result.models, chosen);
         saveProvider();
         $('connection-status').textContent = t('saved');
-      } else $('connection-status').textContent = t('testSuccess', result);
+      } else {
+        $('connection-status').textContent = t('testSuccess', result);
+        $('connection-status').append(' ', backButton());
+      }
     } catch (e) {
       if (version === providerVersion && operation === operationVersion)
         $('connection-status').textContent = U.errorText(e);
@@ -323,6 +352,7 @@
             el('p', { id: 'endpoint-status', class: 'status', role: 'status' }),
           ]),
           el('div', { class: 'form-grid' }, [field('model', model), field('otherModel', other)]),
+          U.infoTip('modelInfo'),
           el('div', { class: 'actions' }, [load, test]),
           el('p', { id: 'connection-status', class: 'status', role: 'status' }),
         ]),
@@ -575,10 +605,16 @@
           text: t('privacy'),
         }),
         el('a', {
-          href: 'https://github.com/Rahgomes/linksuite/issues',
+          href: U.feedbackUrl('idea'),
           target: '_blank',
           rel: 'noopener noreferrer',
-          text: t('issue'),
+          text: t('suggestImprovement'),
+        }),
+        el('a', {
+          href: U.feedbackUrl('bug'),
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: t('reportProblem'),
         }),
         el('a', {
           href: 'https://github.com/Rahgomes/linksuite#contributing',

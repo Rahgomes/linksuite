@@ -352,3 +352,33 @@ html.panel #content {
   margin: 0;
   font-size: 13px;
 }
+
+/* Header: language, theme, panel, refresh and settings fit in 400px */
+header {
+  padding: 8px 12px;
+  gap: 6px;
+}
+#header-actions {
+  gap: 6px;
+}
+
+/* Suggest an improvement / report a problem */
+.feedback {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.feedback-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.feedback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}

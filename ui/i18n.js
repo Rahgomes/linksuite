@@ -253,6 +253,16 @@
         'Use a cap from 1 to 200 and delays of at least 300 ms. Maximum must be at least minimum.',
       privacy: 'Privacy policy',
       issue: 'Report an issue',
+      lightTheme: 'Switch to light theme',
+      darkTheme: 'Switch to dark theme',
+      suggestImprovement: 'Suggest an improvement',
+      reportProblem: 'Report a problem',
+      feedbackTitle: 'Have an idea or found something odd?',
+      feedbackHint:
+        'Opens a short form on GitHub (free account). Write it in your own words, no technical detail needed.',
+      backToLinkedIn: 'Done, back to LinkedIn',
+      modelInfo:
+        'The model is the "brain" of the provider. The list already has a good default. Click Load models to see every model your key can use, or type a name in Other model if you know which one you want. Any model that writes text works.',
       contribute: 'Contribute on GitHub',
       whatIsThis: 'What is this?',
       providerInfo:
@@ -585,6 +595,16 @@
         'Use limite de 1 a 200 e intervalos de pelo menos 300 ms. O máximo deve ser igual ou maior que o mínimo.',
       privacy: 'Política de privacidade',
       issue: 'Relatar problema',
+      lightTheme: 'Mudar para o tema claro',
+      darkTheme: 'Mudar para o tema escuro',
+      suggestImprovement: 'Sugerir melhoria',
+      reportProblem: 'Relatar problema',
+      feedbackTitle: 'Tem uma ideia ou viu algo estranho?',
+      feedbackHint:
+        'Abre um formulário curto no GitHub (conta gratuita). Escreva do seu jeito, sem precisar de detalhe técnico.',
+      backToLinkedIn: 'Pronto, voltar ao LinkedIn',
+      modelInfo:
+        'O modelo é o "cérebro" do provedor. A lista já vem com um bom padrão. Clique em Carregar modelos para ver todos os que a sua chave pode usar, ou digite um nome em Outro modelo se já souber qual quer. Qualquer modelo que escreve texto funciona.',
       contribute: 'Contribua no GitHub',
       whatIsThis: 'O que é isso?',
       providerInfo:
